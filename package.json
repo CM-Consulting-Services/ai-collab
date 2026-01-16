@@ -1,0 +1,22 @@
+{
+  "name": "ai-collab",
+  "version": "1.0.0",
+  "description": "Local-first VS Code extension and companion service for orchestrating multi-model planning, critique, verification, and patch workflows for software development.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "npm -ws run test",
+    "typecheck": "npm -ws run typecheck",
+    "lint": "npm -ws run lint"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "private": true
+}
