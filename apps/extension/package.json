@@ -1,0 +1,89 @@
+{
+  "name": "ai-collab-vscode",
+  "displayName": "AI Collaboration",
+  "description": "Multi-model AI collaboration for planning, critique, decision-making, and code patching",
+  "version": "0.1.0",
+  "publisher": "ai-collab",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ai-collab.createSession",
+        "title": "AI Collab: Create Session"
+      },
+      {
+        "command": "ai-collab.startOrchestration",
+        "title": "AI Collab: Start Orchestration"
+      },
+      {
+        "command": "ai-collab.viewArtifact",
+        "title": "AI Collab: View Artifact"
+      },
+      {
+        "command": "ai-collab.applyPatch",
+        "title": "AI Collab: Apply Patch"
+      },
+      {
+        "command": "ai-collab.showConnectionStatus",
+        "title": "AI Collab: Show Connection Status"
+      }
+    ],
+    "configuration": {
+      "title": "AI Code Collaboration",
+      "properties": {
+        "ai-collab.serviceUrl": {
+          "type": "string",
+          "default": "http://localhost:3333",
+          "description": "URL of the AI Code Collaboration service"
+        },
+        "ai-collab.timeout": {
+          "type": "number",
+          "default": 30000,
+          "description": "Request timeout in milliseconds"
+        },
+        "ai-collab.autoRefresh": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically refresh session and artifact lists"
+        },
+        "ai-collab.maxContextFiles": {
+          "type": "number",
+          "default": 20,
+          "description": "Maximum number of context files to include in orchestration requests"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest watch",
+    "build": "tsc -p ./tsconfig.json"
+  },
+  "dependencies": {
+    "@ai-collab/protocol": "file:../../packages/protocol",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.0",
+    "@types/node": "^20.19.33",
+    "@types/vscode": "^1.109.0",
+    "@vscode/test-electron": "^2.3.0",
+    "@vscode/vsce": "^2.22.0",
+    "glob": "^10.3.0",
+    "mocha": "^10.2.0",
+    "typescript": "^5.9.3",
+    "vitest": "^1.2.0"
+  }
+}

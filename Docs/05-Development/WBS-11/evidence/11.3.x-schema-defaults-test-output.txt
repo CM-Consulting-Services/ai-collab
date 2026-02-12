@@ -1,0 +1,15 @@
+
+> ai-collab-vscode@0.1.0 test
+> vitest run src/config/schema-defaults.test.ts
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v1.6.1 /home/casey/projects/ai-collab/apps/extension
+
+ ✓ src/config/schema-defaults.test.ts  (1 test) 9ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  17:19:44
+   Duration  1.37s (transform 122ms, setup 0ms, collect 111ms, tests 9ms, environment 1ms, prepare 330ms)
+
