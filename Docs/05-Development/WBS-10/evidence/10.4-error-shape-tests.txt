@@ -1,0 +1,58 @@
+
+> @ai-collab/service@1.0.0 test
+> vitest run error-shape
+
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/home/casey/projects/ai-collab/apps/service[39m
+
+ [31m❯[39m src/routes/error-shape.test.ts [2m([22m[2m18 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 400[2mms[22m[39m
+       [32m✓[39m POST /artifacts/plan — empty body → valid ErrEnvelope[32m 193[2mms[22m[39m
+       [32m✓[39m POST /artifacts/critique — empty body → valid ErrEnvelope[32m 15[2mms[22m[39m
+       [32m✓[39m POST /artifacts/decision — empty body → valid ErrEnvelope[32m 9[2mms[22m[39m
+       [32m✓[39m POST /artifacts/patch — empty body → valid ErrEnvelope[32m 18[2mms[22m[39m
+       [32m✓[39m POST /sessions — extra field (strict) → valid ErrEnvelope[32m 11[2mms[22m[39m
+       [32m✓[39m GET /artifacts/:id — invalid UUID → valid ErrEnvelope[32m 6[2mms[22m[39m
+       [32m✓[39m GET /artifacts/:id/versions/:v — invalid params → valid ErrEnvelope[32m 10[2mms[22m[39m
+       [32m✓[39m GET /sessions/:id — not found → valid ErrEnvelope[32m 8[2mms[22m[39m
+       [32m✓[39m GET /sessions/:id/artifacts — session not found → valid ErrEnvelope[32m 17[2mms[22m[39m
+       [32m✓[39m Unknown route — 404 handler → valid ErrEnvelope[32m 17[2mms[22m[39m
+       [32m✓[39m Malformed JSON — error handler → valid ErrEnvelope[32m 14[2mms[22m[39m
+       [32m✓[39m ES-ORCH-1: POST /orchestrate/sync — empty body → valid ErrEnvelope[32m 11[2mms[22m[39m
+       [32m✓[39m ES-ORCH-2: POST /orchestrate/sync — invalid sessionId → valid ErrEnvelope[32m 7[2mms[22m[39m
+       [32m✓[39m ES-ORCH-3: POST /orchestrate/sync — missing problemDescription → valid ErrEnvelope[32m 7[2mms[22m[39m
+       [32m✓[39m validation error response omits details key entirely[32m 12[2mms[22m[39m
+[31m       [31m×[31m 'VALIDATION_ERROR → 400'[39m[32m 29[2mms[22m[39m
+       [32m✓[39m 'NOT_FOUND → 404 (service path)'[32m 6[2mms[22m[39m
+       [32m✓[39m 'NOT_FOUND → 404 (app 404 handler)'[32m 6[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/routes/error-shape.test.ts[2m > [22mError Shape Consistency (INV-12, TR-7.2, FR-8)[2m > [22mES-3: HTTP status matches errorCode mapping for representative codes[2m > [22m'VALIDATION_ERROR → 400'
+[31m[1mAssertionError[22m: expected 'INTERNAL_ERROR' to be 'VALIDATION_ERROR' // Object.is equality[39m
+
+Expected: [32m"[7mVALIDATION[27m_ERROR"[39m
+Received: [31m"[7mINTERNAL[27m_ERROR"[39m
+
+[36m [2m❯[22m src/routes/error-shape.test.ts:[2m104:36[22m[39m
+    [90m102| [39m      [35mconst[39m response [33m=[39m [35mawait[39m app[33m.[39m[34minject[39m({ method[33m,[39m url })[33m;[39m
+    [90m103| [39m      [35mconst[39m body [33m=[39m response[33m.[39m[34mjson[39m()[33m;[39m
+    [90m104| [39m      [34mexpect[39m(body[33m.[39merror[33m.[39merrorCode)[33m.[39m[34mtoBe[39m(expectedCode)[33m;[39m
+    [90m   | [39m                                   [31m^[39m
+    [90m105| [39m      [34mexpect[39m(response[33m.[39mstatusCode)[33m.[39m[34mtoBe[39m(expectedStatus)[33m;[39m
+    [90m106| [39m    })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m17 passed[39m[22m[90m (18)[39m
+[2m   Start at [22m 04:21:06
+[2m   Duration [22m 1.55s[2m (transform 514ms, setup 0ms, import 891ms, tests 400ms, environment 0ms)[22m
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /home/casey/projects/ai-collab/apps/service
+npm error workspace @ai-collab/service@1.0.0
+npm error location /home/casey/projects/ai-collab/apps/service
+npm error command failed
+npm error command sh -c vitest run error-shape

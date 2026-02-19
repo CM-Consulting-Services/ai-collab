@@ -1,0 +1,2 @@
+53:        "ai-collab.autoRefresh": {
+58:        "ai-collab.maxContextFiles": {

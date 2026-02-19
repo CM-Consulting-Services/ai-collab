@@ -1,0 +1,50 @@
+
+> ai-collab@1.0.0 test
+> npm -ws run test
+
+
+> @ai-collab/service@1.0.0 test
+> vitest run
+
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/home/casey/projects/ai-collab/apps/service[39m
+
+ [32m✓[39m src/repository/session-repository.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m src/service/reference-service.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts [2m([22m[2m35 tests[22m[2m)[22m[32m 87[2mms[22m[39m
+ [32m✓[39m src/routes/shared.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/service/version-service.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 36[2mms[22m[39m
+ [32m✓[39m src/service/session-service.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+ [32m✓[39m src/service/plan-service.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 47[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 63[2mms[22m[39m
+ [32m✓[39m src/service/critique-service.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 131[2mms[22m[39m
+ [32m✓[39m src/routes/health.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 220[2mms[22m[39m
+ [32m✓[39m src/routes/sessions.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 706[2mms[22m[39m
+     [33m[2m✓[22m[39m creates session and returns 201 [33m 323[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts [2m([22m[2m36 tests[22m[2m)[22m[33m 1065[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+[2m      Tests [22m [1m[32m202 passed[39m[22m[90m (202)[39m
+[2m   Start at [22m 04:51:00
+[2m   Duration [22m 2.85s[2m (transform 5.17s, setup 0ms, import 9.73s, tests 2.46s, environment 3ms)[22m
+
+
+> @ai-collab/protocol@0.1.0 test
+> vitest run
+
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/home/casey/projects/ai-collab/packages/protocol[39m
+
+ [32m✓[39m src/schemas/index.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 79[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts [2m([22m[2m37 tests[22m[2m)[22m[32m 142[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts [2m([22m[2m39 tests[22m[2m)[22m[32m 99[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts [2m([22m[2m41 tests[22m[2m)[22m[32m 139[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts [2m([22m[2m56 tests[22m[2m)[22m[32m 96[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts [2m([22m[2m55 tests[22m[2m)[22m[32m 112[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts [2m([22m[2m162 tests[22m[2m)[22m[32m 246[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m      Tests [22m [1m[32m412 passed[39m[22m[90m (412)[39m
+[2m   Start at [22m 04:51:04
+[2m   Duration [22m 1.79s[2m (transform 4.00s, setup 0ms, import 6.60s, tests 914ms, environment 2ms)[22m
+

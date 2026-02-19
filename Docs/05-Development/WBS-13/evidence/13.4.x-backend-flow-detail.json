@@ -1,0 +1,69 @@
+{
+  "comment": "Gate 0.55 Step 5: Flow Detail Shape Verification",
+  "source": "apps/service/src/service/flow-service.ts:28-30",
+  
+  "interface_definition": {
+    "extends": "OrchestrationFlowSummary",
+    "additional_field": {
+      "request": "Omit<OrchestrationRequestType, 'idempotencyKey'>"
+    }
+  },
+  
+  "request_fields_available": [
+    "sessionId",
+    "problemDescription",
+    "workspaceContext",
+    "modelConfig",
+    "providers",
+    "flowPolicy"
+  ],
+  
+  "request_fields_excluded": [
+    "idempotencyKey (stripped for security - line 166)"
+  ],
+  
+  "example_from_test": {
+    "flowId": "f3333333-3333-3333-3333-333333333333",
+    "sessionId": "s1234567-1234-1234-1234-123456789012",
+    "status": "completed",
+    "startTime": "2026-02-16T07:00:00.000Z",
+    "endTime": "2026-02-16T07:05:00.000Z",
+    "problemDescription": "Detail API test",
+    "artifactCount": 1,
+    "errorMessage": null,
+    "request": {
+      "sessionId": "s1234567-1234-1234-1234-123456789012",
+      "problemDescription": "Detail API test",
+      "workspaceContext": {
+        "files": [
+          {
+            "path": "test.ts",
+            "content": "test"
+          }
+        ]
+      }
+    }
+  },
+  
+  "verification_notes": [
+    "Flow detail extends flow summary with 'request' field",
+    "Request includes all fields needed for re-orchestration",
+    "idempotencyKey is explicitly stripped before returning (security)",
+    "Request data verified to exist; 500 error if missing",
+    "sessionId in request matches sessionId in flow summary"
+  ],
+  
+  "re_orchestration_readiness": {
+    "problemDescription": "✅ Available for prefill",
+    "workspaceContext": "✅ Available for prefill",
+    "modelConfig": "✅ Available for prefill",
+    "providers": "✅ Available for prefill",
+    "flowPolicy": "✅ Available for prefill",
+    "sessionId": "✅ Available (will be reused)",
+    "idempotencyKey": "❌ Excluded (will be regenerated on submit)"
+  },
+  
+  "verification_status": "✅ PASSED",
+  "test_reference": "flows.test.ts lines 183-240",
+  "security_verified": "idempotencyKey stripped at line 166, verified at test line 239"
+}

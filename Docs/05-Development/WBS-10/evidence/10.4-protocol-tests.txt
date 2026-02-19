@@ -1,0 +1,23 @@
+
+> @ai-collab/protocol@0.1.0 test
+> vitest run
+
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/home/casey/projects/ai-collab/packages/protocol[39m
+
+ [32m✓[39m src/schemas/session.test.ts [2m([22m[2m39 tests[22m[2m)[22m[32m 64[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts [2m([22m[2m41 tests[22m[2m)[22m[32m 70[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts [2m([22m[2m49 tests[22m[2m)[22m[32m 85[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts [2m([22m[2m37 tests[22m[2m)[22m[32m 71[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts [2m([22m[2m55 tests[22m[2m)[22m[32m 99[2mms[22m[39m
+ [32m✓[39m src/schemas/index.test.ts [2m([22m[2m27 tests[22m[2m)[22m[32m 66[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts [2m([22m[2m56 tests[22m[2m)[22m[32m 61[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts [2m([22m[2m62 tests[22m[2m)[22m[32m 81[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts [2m([22m[2m167 tests[22m[2m)[22m[32m 171[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts [2m([22m[2m37 tests[22m[2m)[22m[32m 55[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m      Tests [22m [1m[32m570 passed[39m[22m[90m (570)[39m
+[2m   Start at [22m 04:18:49
+[2m   Duration [22m 1.06s[2m (transform 2.65s, setup 0ms, import 4.86s, tests 824ms, environment 9ms)[22m
+

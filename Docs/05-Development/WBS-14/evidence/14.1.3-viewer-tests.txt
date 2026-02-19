@@ -1,0 +1,44 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v1.6.1 /home/casey/projects/ai-collab/apps/extension
+
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > error handling > handles navigation failure with error message
+Artifact navigation failed: Error: Failed to fetch artifact: Network error
+    at ArtifactViewerBase.show (/home/casey/projects/ai-collab/apps/extension/src/views/artifact-viewer-base.ts:41:13)
+
+ ✓ src/views/artifact-viewer-base.test.ts  (25 tests) 57ms
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects message with missing kind field
+Invalid artifact webview message: { artifactId: 'test-002' }
+
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects message with missing required field (artifactId)
+Invalid artifact webview message: { kind: 'navigate' }
+
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects navigate message missing version field (14.1.3-nav-no-version)
+Invalid artifact webview message: { kind: 'navigate', artifactId: 'test-002' }
+
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects message with extra fields (14.1.3-nav-extra-field)
+Invalid artifact webview message: {
+  kind: 'navigate',
+  artifactId: 'test-002',
+  version: 1,
+  extra: 'field'
+}
+
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects message with wrong type for field
+Invalid artifact webview message: { kind: 'navigate', artifactId: 123 }
+
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects null message
+Invalid artifact webview message: null
+
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects non-object message
+Invalid artifact webview message: string message
+
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects message with unknown kind
+Invalid artifact webview message: { kind: 'unknown' }
+
+
+ Test Files  1 passed (1)
+      Tests  25 passed (25)
+   Start at  05:28:07
+   Duration  1.38s (transform 150ms, setup 48ms, collect 122ms, tests 57ms, environment 0ms, prepare 430ms)
+

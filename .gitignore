@@ -18,3 +18,4 @@ coverage/
 
 # Tool output
 .ai-review/
+.ai-collab-backups/

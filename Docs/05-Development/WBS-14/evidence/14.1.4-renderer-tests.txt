@@ -1,0 +1,34 @@
+WBS 14.1.4: Version Navigation — Renderer Tests Evidence
+Date: 2026-02-19
+
+Command: npm run test -w ai-collab-vscode -- artifact-renderer
+
+> ai-collab-vscode@0.1.0 test
+> vitest run artifact-renderer
+
+ RUN  v1.6.1 /home/casey/projects/ai-collab/apps/extension
+
+ ✓ src/views/artifact-renderer.test.ts  (55 tests) 41ms
+
+ Test Files  1 passed (1)
+      Tests  55 passed (55)
+   Start at  04:13:38
+   Duration  1.81s (transform 274ms, setup 80ms, collect 223ms, tests 41ms, environment 1ms, prepare 736ms)
+
+Tests included in this file:
+  - WBS 14.1.4 version navigation controls (14.1.4-dropdown, 14.1.4-dropdown-selected,
+    14.1.4-button-ids, 14.1.4-prev-disabled-lowest, 14.1.4-next-disabled-highest,
+    14.1.4-single-version, 14.1.4-middle-version)
+  - WBS 14.1.4 diff indicator (14.1.4-diff-initial, 14.1.4-diff-supersedes,
+    14.1.4-diff-missing)
+  - WBS 14.1.4 unverified indicator (14.1.4-unverified, 14.1.4-verified)
+  - WBS 14.1.4 no onclick= (14.1.4-no-onclick)
+  - WBS 14.1.4 script block wiring (14.1.4-script-select, 14.1.4-script-prev,
+    14.1.4-script-next, 14.1.4-script-versionlist, 14.1.4-script-artifactid,
+    14.1.4-default-context)
+  - WBS 14.1.3 renderArtifactRef tests (known/missing/unverified/XSS)
+  - WBS 14.1.3 no onclick= (14.1.3-no-onclick)
+  - WBS 14.1.3 script version (14.1.3-script-version)
+  - WBS 14.3.x chain visualization tests
+  - renderPlanArtifact, renderCritiqueArtifact, renderDecisionArtifact,
+    renderPatchArtifact, renderArtifactContent, renderArtifactHtml tests

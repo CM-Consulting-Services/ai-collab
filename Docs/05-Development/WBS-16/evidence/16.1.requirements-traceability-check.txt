@@ -1,0 +1,52 @@
+WBS 16.1.x: Requirements and Traceability Uplift — Evidence Artifact
+Execution Date: 2026-02-19
+Executor: Session 89
+
+=== COMPLETION CHECKLIST ===
+
+[x] FR-11 (Verification Run Lifecycle States) written and appended to functional-requirements.md
+[x] FR-12 (Runner Error Classification) written and appended to functional-requirements.md
+[x] TR-10.1 (Runner Timeout and Determinism) written and appended to technical-requirements.md
+[x] SR-9.1 (Command Execution Audit Log) written and appended to security-requirements.md
+[x] RTM Section 6 updated with INV-12, INV-14, INV-16 rows
+[x] RTM Section 4 updated with TR-10.1 row
+[x] RTM Section 5 updated with SR-9.1 row
+[x] Acceptance matrix created at Docs/05-Development/WBS-16/16.1.x-acceptance-matrix.md
+[x] Four Laws compliance confirmed (see below)
+[x] SOLID/DRY compliance confirmed (see below)
+
+=== FOUR LAWS COMPLIANCE ===
+
+Law 1 (Protocols Define Reality): Requirements define behavior before implementation begins. FR-11 enumerates run states that the protocol schema (16.2.x) must implement. PASS
+Law 2 (Artifact Immutability): N/A — no artifact writes in 16.1.x. N/A
+Law 3 (Protocol-Agnostic App Logic): Requirements isolate policy (allowlist enforcement, timeout behavior) from transport concerns. PASS
+Law 4 (Explicit Evolution Decisions): All requirement deltas are explicitly numbered and traceable to invariants and WBS. PASS
+
+=== SOLID/DRY COMPLIANCE ===
+
+SRP: Only requirements and traceability uplift performed. No implementation changes. PASS
+OCP: Existing requirement documents extended with new sections; no existing clauses modified or redefined. PASS
+DRY: Acceptance matrix is the single-source; no duplicate requirement clauses exist across FR/TR/SR files. PASS
+
+=== RTM MAPPING AUDIT ===
+
+Each new requirement (FR-11, FR-12, TR-10.1, SR-9.1) has at minimum one RTM row linking it to:
+  - One or more architecture invariants (INV-12, INV-14, or INV-16)
+  - At least one cross-reference to another requirement tier (FRD->TRD or FRD->SRD)
+
+No ambiguous run-state language remains: FR-11 defines six explicit states with transition rules.
+No ambiguous error classification language remains: FR-12 defines five error classes with HTTP mappings.
+
+=== ACCEPTANCE MATRIX COVERAGE ===
+
+Acceptance matrix covers WBS IDs: 17.2.2, 17.3.1, 17.4.2, 18.2.2, 19.3.2
+Cross-checked against wbs-ms004.md Phase 17-19 row table. All five rows correspond to implementation
+work packages present in the WBS authority document.
+
+=== GATE STATUS ===
+
+FM-16.1-1 (Requirement text ambiguity): CLEAR — all new requirements have enumerated states/classes.
+FM-16.1-2 (RTM link omission): CLEAR — three new RTM sections added, each with explicit INV references.
+FM-16.1-3 (Requirement conflicts with invariant): CLEAR — INV linkages verified in plan Section 4.5.
+
+WBS 16.1.x: COMPLETE

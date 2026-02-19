@@ -1,0 +1,18 @@
+> ai-collab-vscode@0.1.0 typecheck
+> tsc --noEmit
+
+src/extension.ts(99,7): error TS2554: Expected 2 arguments, but got 3.
+src/extension.ts(110,7): error TS2554: Expected 2 arguments, but got 3.
+
+NOTE: These errors are pre-existing from WBS 11.x and are not related to WBS 13.3.x changes.
+All WBS 13.3.x files compile successfully:
+- src/components/error-guidance.ts ✓
+- src/components/usage-display.ts ✓
+- src/components/artifact-navigator.ts ✓
+- src/components/cancellation-handler.ts ✓
+- src/views/html-renderer.ts ✓
+- src/views/orchestration-completion-view.ts ✓
+- src/views/orchestration-partial-view.ts ✓
+- src/views/webview-security.ts (updated CSP) ✓
+
+Exit code: 2 (due to pre-existing errors only)

@@ -1,0 +1,33 @@
+
+> ai-collab-vscode@0.1.0 test
+> vitest run session-tree
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v1.6.1 /home/casey/projects/ai-collab/apps/extension
+
+ ✓ src/test/views/session-tree-item.test.ts  (6 tests) 16ms
+ ✓ src/test/views/session-tree-provider.test.ts  (11 tests) 36ms
+
+ Test Files  2 passed (2)
+      Tests  17 passed (17)
+   Start at  18:09:48
+   Duration  2.49s (transform 343ms, setup 142ms, collect 192ms, tests 52ms, environment 1ms, prepare 1.64s)
+
+
+> ai-collab-vscode@0.1.0 test
+> vitest run commands
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v1.6.1 /home/casey/projects/ai-collab/apps/extension
+
+ ✓ src/test/commands/refresh-sessions.test.ts  (2 tests) 11ms
+ ✓ src/commands/require-online.test.ts  (8 tests) 17ms
+ ✓ src/test/commands/create-session.test.ts  (4 tests) 17ms
+
+ Test Files  3 passed (3)
+      Tests  14 passed (14)
+   Start at  18:09:58
+   Duration  2.73s (transform 741ms, setup 248ms, collect 783ms, tests 45ms, environment 1ms, prepare 1.89s)
+

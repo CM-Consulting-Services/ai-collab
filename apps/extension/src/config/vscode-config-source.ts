@@ -19,6 +19,23 @@ export class VSCodeConfigSource implements ConfigReader, ConfigChangeSource {
     return vscode.workspace.getConfiguration().get<boolean>(key, defaultValue);
   }
 
+  /**
+   * F-001 Fix: Implement getObject method.
+   * Returns deep copy to prevent config state mutation.
+   */
+  getObject<T>(key: string, defaultValue: T): T {
+    const config = vscode.workspace.getConfiguration();
+    const value = config.get<T>(key);
+
+    if (value === undefined) {
+      // Return deep copy of default
+      return JSON.parse(JSON.stringify(defaultValue));
+    }
+
+    // Return deep copy of config value
+    return JSON.parse(JSON.stringify(value));
+  }
+
   onDidChange(listener: (keys: string[]) => void): Disposable {
     return vscode.workspace.onDidChangeConfiguration((e) => {
       const relevantKeys = Object.values(SettingKeys).filter((key) =>

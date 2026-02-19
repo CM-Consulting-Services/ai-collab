@@ -1,0 +1,529 @@
+
+> @ai-collab/protocol@0.1.0 test
+> vitest run --reporter=verbose
+
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/home/casey/projects/ai-collab/packages/protocol[39m
+
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mvalid artifact base[2m > [22maccepts valid artifact base version 1[32m 9[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mvalid artifact base[2m > [22maccepts valid artifact base version 2 with supersedesVersion[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mvalid artifact base[2m > [22maccepts all artifact types from schema enum[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mrequired field presence (INV-3, TR-3.1)[2m > [22mrejects missing artifactId[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mrequired field presence (INV-3, TR-3.1)[2m > [22mrejects missing artifactType[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mrequired field presence (INV-3, TR-3.1)[2m > [22mrejects missing sessionId[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mrequired field presence (INV-3, TR-3.1)[2m > [22mrejects missing version[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mrequired field presence (INV-3, TR-3.1)[2m > [22mrejects missing createdAt[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mrequired field presence (INV-3, TR-3.1)[2m > [22mrejects missing model[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mfield type constraints (TR-3.1, FR-3)[2m > [22mrejects artifactId - not a UUID[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mfield type constraints (TR-3.1, FR-3)[2m > [22mrejects artifactType - invalid enum value[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mfield type constraints (TR-3.1, FR-3)[2m > [22mrejects sessionId - empty string[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mfield type constraints (TR-3.1, FR-3)[2m > [22mrejects sessionId - whitespace only[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mfield type constraints (TR-3.1, FR-3)[2m > [22mrejects version - not an integer (float)[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mfield type constraints (TR-3.1, FR-3)[2m > [22mrejects version - zero[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mfield type constraints (TR-3.1, FR-3)[2m > [22mrejects version - negative[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mfield type constraints (TR-3.1, FR-3)[2m > [22mrejects createdAt - invalid datetime[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mfield type constraints (TR-3.1, FR-3)[2m > [22mrejects model - missing vendor[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mfield type constraints (TR-3.1, FR-3)[2m > [22mrejects model - missing name[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mstrict mode (INV-12)[2m > [22mrejects extra unknown field[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mversion supersession (INV-5, TR-3.3)[2m > [22mversion 1 rules[2m > [22mversion 1 without supersedesVersion accepted[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mversion supersession (INV-5, TR-3.3)[2m > [22mversion 1 rules[2m > [22mversion 1 with supersedesVersion rejected[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mversion supersession (INV-5, TR-3.3)[2m > [22mversion 1 rules[2m > [22mversion 1 rejection message mentions "absent when version is 1"[32m 7[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mversion supersession (INV-5, TR-3.3)[2m > [22mversion 2+ rules[2m > [22mversion 2 with supersedesVersion=1 accepted[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mversion supersession (INV-5, TR-3.3)[2m > [22mversion 2+ rules[2m > [22mversion 2 without supersedesVersion rejected[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mversion supersession (INV-5, TR-3.3)[2m > [22mversion 2+ rules[2m > [22mversion 2 rejection message mentions "required when version is 2"[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mversion supersession (INV-5, TR-3.3)[2m > [22mversion 2+ rules[2m > [22mversion 3 with supersedesVersion=2 accepted[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mversion supersession (INV-5, TR-3.3)[2m > [22msupersession chain validation[2m > [22msupersedesVersion equal to version rejected[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mversion supersession (INV-5, TR-3.3)[2m > [22msupersession chain validation[2m > [22msupersedesVersion greater than version rejected[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mversion supersession (INV-5, TR-3.3)[2m > [22msupersession chain validation[2m > [22minvalid chain rejection message mentions "less than version"[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mversion supersession (INV-5, TR-3.3)[2m > [22mnumeric constraints[2m > [22msupersedesVersion=0 rejected by min(1) constraint[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mtags array (FR-3)[2m > [22mtags omitted defaults to empty array[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mtags array (FR-3)[2m > [22mempty tags array accepted[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mtags array (FR-3)[2m > [22mvalid tags array accepted[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mtags array (FR-3)[2m > [22mtags with empty string rejected[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mtags array (FR-3)[2m > [22mtags with whitespace-only string rejected[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mmetadata map (FR-3)[2m > [22mmetadata omitted (undefined) accepted[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mmetadata map (FR-3)[2m > [22mempty metadata object accepted[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mmetadata map (FR-3)[2m > [22mmetadata with string values accepted[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mmetadata map (FR-3)[2m > [22mmetadata with nested objects accepted[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts[2m > [22mArtifactBase Schema[2m > [22mmetadata map (FR-3)[2m > [22mmetadata as primitive string rejected[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mUuid Schema[2m > [22maccepts valid UUID v4[32m 4[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mUuid Schema[2m > [22mrejects invalid - not a UUID[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mUuid Schema[2m > [22mrejects invalid - empty string[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mUuid Schema[2m > [22mrejects invalid - number[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mUuid Schema[2m > [22mrejects invalid - null[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mIsoDateTime Schema[2m > [22maccepts valid ISO datetime[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mIsoDateTime Schema[2m > [22maccepts valid with milliseconds[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mIsoDateTime Schema[2m > [22mrejects invalid - date only[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mIsoDateTime Schema[2m > [22mrejects invalid - arbitrary string[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mIsoDateTime Schema[2m > [22mrejects invalid - empty[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mNonEmptyString Schema[2m > [22maccepts valid - single char[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mNonEmptyString Schema[2m > [22maccepts valid - long string[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mNonEmptyString Schema[2m > [22mrejects invalid - empty string[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mNonEmptyString Schema[2m > [22mrejects whitespace only - single space[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mNonEmptyString Schema[2m > [22mrejects whitespace only - multiple spaces[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mNonEmptyString Schema[2m > [22mrejects whitespace only - tabs[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mNonEmptyString Schema[2m > [22mrejects whitespace only - mixed[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mNonEmptyString Schema[2m > [22maccepts string with non-whitespace (preserves value)[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mNonEmptyString Schema[2m > [22mrejects invalid - number[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mPrimitive Composition[2m > [22maccepts valid composite[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mPrimitive Composition[2m > [22mrejects composite with malformed UUID[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mPrimitive Composition[2m > [22mrejects composite with invalid datetime[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mArtifactType Schema[2m > [22maccepts valid - plan[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mArtifactType Schema[2m > [22maccepts valid - critique[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mArtifactType Schema[2m > [22maccepts valid - decision[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mArtifactType Schema[2m > [22maccepts valid - patch[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mArtifactType Schema[2m > [22mrejects invalid - unknown type[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mArtifactType Schema[2m > [22mrejects invalid - empty string[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mArtifactType Schema[2m > [22mrejects invalid - number[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mArtifactType Schema[2m > [22mrejects invalid - null[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mArtifactType Schema[2m > [22mrejects invalid - case mismatch[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mArtifactType Schema[2m > [22mrejects invalid - trailing whitespace[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mArtifactType Schema[2m > [22mrejects invalid - leading whitespace[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mArtifactType Schema[2m > [22merror structure contains expected fields[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mSessionState Schema[2m > [22maccepts valid - open[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mSessionState Schema[2m > [22maccepts valid - closed[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mSessionState Schema[2m > [22mrejects invalid - unknown state[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mSessionState Schema[2m > [22mrejects invalid - empty string[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mSessionState Schema[2m > [22mrejects invalid - number[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mSessionState Schema[2m > [22mrejects invalid - null[32m 3[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mSessionState Schema[2m > [22mrejects invalid - case mismatch[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mSessionState Schema[2m > [22mrejects invalid - trailing whitespace[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mSessionState Schema[2m > [22mrejects invalid - leading whitespace[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mSessionState Schema[2m > [22merror structure contains expected fields[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorCode Schema[2m > [22maccepts valid - VALIDATION_ERROR[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorCode Schema[2m > [22maccepts valid - NOT_FOUND[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorCode Schema[2m > [22maccepts valid - CONFLICT[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorCode Schema[2m > [22maccepts valid - INTERNAL_ERROR[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorCode Schema[2m > [22maccepts valid - SESSION_CLOSED[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorCode Schema[2m > [22maccepts valid - REFERENCE_INVALID[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorCode Schema[2m > [22maccepts valid - VERSION_CONFLICT[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorCode Schema[2m > [22mrejects invalid - unknown code[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorCode Schema[2m > [22mrejects invalid - lowercase variant[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorCode Schema[2m > [22mrejects invalid - empty string[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorCode Schema[2m > [22mrejects invalid - number[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorCode Schema[2m > [22mrejects invalid - null[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorCode Schema[2m > [22mrejects invalid - whitespace[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorCode Schema[2m > [22merror structure contains expected fields[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mModelRef Schema[2m > [22maccepts valid - with version (shape check)[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mModelRef Schema[2m > [22maccepts valid - without version (shape check)[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mModelRef Schema[2m > [22mrejects invalid - empty version string[32m 10[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mModelRef Schema[2m > [22mrejects invalid - whitespace-only version[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mModelRef Schema[2m > [22mrejects invalid - missing vendor[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mModelRef Schema[2m > [22mrejects invalid - missing name (path check)[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mModelRef Schema[2m > [22mrejects invalid - empty vendor[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mModelRef Schema[2m > [22mrejects invalid - empty name[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mModelRef Schema[2m > [22mrejects invalid - whitespace-only vendor[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mModelRef Schema[2m > [22mrejects invalid - whitespace-only name[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mModelRef Schema[2m > [22mrejects invalid - vendor not string[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mModelRef Schema[2m > [22mrejects invalid - name not string[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mModelRef Schema[2m > [22mrejects invalid - extra field (strict)[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mModelRef Schema[2m > [22mrejects invalid - null[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mModelRef Schema[2m > [22mrejects invalid - empty object[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mArtifactRef Schema[2m > [22maccepts valid - version 1 (shape check)[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mArtifactRef Schema[2m > [22maccepts valid - higher version[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mArtifactRef Schema[2m > [22mrejects invalid - missing artifactId[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mArtifactRef Schema[2m > [22mrejects invalid - missing version[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mArtifactRef Schema[2m > [22mrejects invalid - version 0 (path check)[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mArtifactRef Schema[2m > [22mrejects invalid - negative version[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mArtifactRef Schema[2m > [22mrejects invalid - non-integer version[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mArtifactRef Schema[2m > [22mrejects invalid - version as string[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mArtifactRef Schema[2m > [22mrejects invalid - version is NaN[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mArtifactRef Schema[2m > [22mrejects invalid - version is Infinity[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mArtifactRef Schema[2m > [22mrejects invalid - malformed artifactId[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mArtifactRef Schema[2m > [22mrejects invalid - extra field (strict)[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mArtifactRef Schema[2m > [22mrejects invalid - null[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mArtifactRef Schema[2m > [22mrejects invalid - empty object[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mJsonValue Schema[2m > [22maccepts valid - string[32m 4[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mJsonValue Schema[2m > [22maccepts valid - number[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mJsonValue Schema[2m > [22maccepts valid - boolean true[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mJsonValue Schema[2m > [22maccepts valid - boolean false[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mJsonValue Schema[2m > [22maccepts valid - null[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mJsonValue Schema[2m > [22maccepts valid - empty array[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mJsonValue Schema[2m > [22maccepts valid - array of primitives[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mJsonValue Schema[2m > [22maccepts valid - nested array[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mJsonValue Schema[2m > [22maccepts valid - empty object[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mJsonValue Schema[2m > [22maccepts valid - object with primitives[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mJsonValue Schema[2m > [22maccepts valid - deeply nested[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mJsonValue Schema[2m > [22mrejects invalid - undefined[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mJsonValue Schema[2m > [22mrejects invalid - function[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mJsonValue Schema[2m > [22mrejects invalid - symbol[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mJsonValue Schema[2m > [22mrejects invalid - BigInt[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mJsonValue Schema[2m > [22mrejects invalid - Infinity[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mJsonValue Schema[2m > [22mrejects invalid - negative Infinity[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mJsonValue Schema[2m > [22mrejects invalid - NaN[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mJsonValue Schema[2m > [22mrejects invalid - object with undefined value[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mJsonValue Schema[2m > [22mrejects invalid - array with undefined[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mJsonValue Schema[2m > [22mrejects invalid - nested function[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mJsonValue Schema[2m > [22mrejects invalid - nested Infinity[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mJsonValue Schema[2m > [22mrejects invalid - array with NaN[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorBody Schema[2m > [22maccepts valid - minimal (shape check)[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorBody Schema[2m > [22maccepts valid - with details[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorBody Schema[2m > [22maccepts valid - details is empty object[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorBody Schema[2m > [22maccepts valid - details with nested JSON[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorBody Schema[2m > [22mrejects invalid - missing errorCode (path check)[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorBody Schema[2m > [22mrejects invalid - missing message (path check)[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorBody Schema[2m > [22mrejects invalid - empty errorCode[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorBody Schema[2m > [22mrejects invalid - empty message[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorBody Schema[2m > [22mrejects invalid - whitespace-only errorCode[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorBody Schema[2m > [22mrejects invalid - errorCode not in enum[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorBody Schema[2m > [22mrejects invalid - whitespace-only message[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorBody Schema[2m > [22mrejects invalid - errorCode not string[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorBody Schema[2m > [22mrejects invalid - message not string[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorBody Schema[2m > [22mrejects invalid - details not object[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorBody Schema[2m > [22mrejects invalid - details is array[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorBody Schema[2m > [22mrejects invalid - details contains function[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorBody Schema[2m > [22mrejects invalid - details contains undefined[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorBody Schema[2m > [22mrejects invalid - details contains symbol[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorBody Schema[2m > [22mrejects invalid - details contains Infinity[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorBody Schema[2m > [22mrejects invalid - details contains NaN[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorBody Schema[2m > [22mrejects invalid - extra field (strict)[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorBody Schema[2m > [22mrejects invalid - null[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrorBody Schema[2m > [22mrejects invalid - empty object[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrEnvelope Schema[2m > [22maccepts valid - discriminator ok: false (shape check)[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrEnvelope Schema[2m > [22mrejects invalid - missing ok (discriminator required)[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrEnvelope Schema[2m > [22mrejects invalid - missing error[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrEnvelope Schema[2m > [22mrejects invalid - discriminator ok: true (wrong variant)[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrEnvelope Schema[2m > [22mrejects invalid - ok is string "false"[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrEnvelope Schema[2m > [22mrejects invalid - ok is number 0[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrEnvelope Schema[2m > [22mrejects invalid - error is invalid ErrorBody[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrEnvelope Schema[2m > [22mrejects invalid - extra field (strict)[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mErrEnvelope Schema[2m > [22mrejects invalid - null[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mOkEnvelope Schema[2m > [22maccepts valid - with object data (shape check)[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mOkEnvelope Schema[2m > [22maccepts valid - with primitive data (string)[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mOkEnvelope Schema[2m > [22maccepts valid - with primitive data (number)[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueFinding Schema[2m > [22mvalid finding[2m > [22maccepts valid minimal finding[32m 15[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueFinding Schema[2m > [22mvalid finding[2m > [22maccepts valid finding with all optional fields[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueFinding Schema[2m > [22mvalid finding[2m > [22mmultiple findings accepted in critique[32m 4[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueFinding Schema[2m > [22mrequired fields[2m > [22mrejects missing id[32m 3[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueFinding Schema[2m > [22mrequired fields[2m > [22mrejects empty id[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueFinding Schema[2m > [22mrequired fields[2m > [22mrejects missing category[32m 6[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueFinding Schema[2m > [22mrequired fields[2m > [22mrejects missing statement[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueFinding Schema[2m > [22mrequired fields[2m > [22mrejects empty statement[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueFinding Schema[2m > [22mrequired fields[2m > [22mrejects whitespace-only statement[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueFinding Schema[2m > [22mcategory enumeration[2m > [22maccepts valid category: gap[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueFinding Schema[2m > [22mcategory enumeration[2m > [22maccepts valid category: risk[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueFinding Schema[2m > [22mcategory enumeration[2m > [22maccepts valid category: assumption[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueFinding Schema[2m > [22mcategory enumeration[2m > [22maccepts valid category: logic[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueFinding Schema[2m > [22mcategory enumeration[2m > [22maccepts valid category: scope[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueFinding Schema[2m > [22mcategory enumeration[2m > [22maccepts valid category: security[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueFinding Schema[2m > [22mcategory enumeration[2m > [22maccepts valid category: performance[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueFinding Schema[2m > [22mcategory enumeration[2m > [22maccepts valid category: other[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueFinding Schema[2m > [22mcategory enumeration[2m > [22mrejects invalid category[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueFinding Schema[2m > [22mcategory enumeration[2m > [22mrejects empty string category[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueFinding Schema[2m > [22moptional fields[2m > [22mevidence omitted accepted[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueFinding Schema[2m > [22moptional fields[2m > [22mevidence can be empty string[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueFinding Schema[2m > [22moptional fields[2m > [22mrecommendation omitted accepted[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueFinding Schema[2m > [22moptional fields[2m > [22mrecommendation can be empty string[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueFinding Schema[2m > [22mseverity default and values[2m > [22mseverity omitted defaults to medium[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueFinding Schema[2m > [22mseverity default and values[2m > [22maccepts explicit severity: low[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueFinding Schema[2m > [22mseverity default and values[2m > [22maccepts explicit severity: medium[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueFinding Schema[2m > [22mseverity default and values[2m > [22maccepts explicit severity: high[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueFinding Schema[2m > [22mseverity default and values[2m > [22maccepts explicit severity: critical[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueFinding Schema[2m > [22mseverity default and values[2m > [22mrejects invalid severity[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueFinding Schema[2m > [22mstrict mode[2m > [22mrejects extra field on finding[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueArtifact Schema[2m > [22mvalid critique artifact[2m > [22maccepts minimal valid critique[32m 3[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueArtifact Schema[2m > [22mvalid critique artifact[2m > [22maccepts full valid critique with all optional fields[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueArtifact Schema[2m > [22mextends ArtifactBase[2m > [22minherits base field requirements - missing artifactId rejected[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueArtifact Schema[2m > [22mextends ArtifactBase[2m > [22minherits version supersession rules - version 2 without supersedesVersion rejected[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueArtifact Schema[2m > [22mextends ArtifactBase[2m > [22martifactType must be literal "critique"[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueArtifact Schema[2m > [22mextends ArtifactBase[2m > [22mversion 2 with supersedesVersion 1 accepted (positive control)[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueArtifact Schema[2m > [22mextends ArtifactBase[2m > [22mversion 1 with supersedesVersion present rejected (superRefine rule 1)[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueArtifact Schema[2m > [22mextends ArtifactBase[2m > [22msupersedesVersion >= version rejected (superRefine rule 3)[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueArtifact Schema[2m > [22minherits ArtifactBase defaults[2m > [22mtags defaults to empty array when omitted[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueArtifact Schema[2m > [22mrequired fields[2m > [22mrejects missing target[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueArtifact Schema[2m > [22mrequired fields[2m > [22mrejects missing summary[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueArtifact Schema[2m > [22mrequired fields[2m > [22mrejects empty summary[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueArtifact Schema[2m > [22mrequired fields[2m > [22mrejects whitespace-only summary[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueArtifact Schema[2m > [22mrequired fields[2m > [22mrejects missing findings[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueArtifact Schema[2m > [22mrequired fields[2m > [22mrejects empty findings array[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueArtifact Schema[2m > [22mtarget reference (INV-6, TR-3.4)[2m > [22mvalid target reference accepted[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueArtifact Schema[2m > [22mtarget reference (INV-6, TR-3.4)[2m > [22mtarget missing artifactId rejected[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueArtifact Schema[2m > [22mtarget reference (INV-6, TR-3.4)[2m > [22mtarget missing version rejected[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueArtifact Schema[2m > [22mtarget reference (INV-6, TR-3.4)[2m > [22mtarget artifactId must be UUID[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueArtifact Schema[2m > [22mtarget reference (INV-6, TR-3.4)[2m > [22mtarget version must be positive integer (0 rejected)[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueArtifact Schema[2m > [22mtarget reference (INV-6, TR-3.4)[2m > [22mtarget version must be positive integer (negative rejected)[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueArtifact Schema[2m > [22mfindings array[2m > [22mrejects finding with invalid structure[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueArtifact Schema[2m > [22mfindings array[2m > [22mempty findings array triggers too_small issue[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueArtifact Schema[2m > [22mstrict mode[2m > [22mrejects extra field on CritiqueArtifact[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueArtifact Schema[2m > [22mstrict mode[2m > [22mrejects extra field on target[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts[2m > [22mCritiqueArtifact Schema[2m > [22mstrict mode[2m > [22mrejects extra field on nested finding[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mvalid decision artifact[2m > [22maccepts minimal valid decision[32m 12[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mvalid decision artifact[2m > [22maccepts full valid decision with all optional fields[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mextends ArtifactBase[2m > [22minherits base field requirements - missing artifactId rejected[32m 5[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mextends ArtifactBase[2m > [22minherits version supersession rules - version 2 without supersedesVersion rejected[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mextends ArtifactBase[2m > [22martifactType must be literal "decision" - other types rejected[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mextends ArtifactBase[2m > [22mversion 2 with supersedesVersion 1 accepted[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mextends ArtifactBase[2m > [22mversion 1 with supersedesVersion present rejected[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mextends ArtifactBase[2m > [22msupersedesVersion >= version rejected[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22minherits ArtifactBase defaults[2m > [22mwhen tags omitted, parsed output includes tags: [][32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mrequired fields: decision[2m > [22mmissing decision rejected[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mrequired fields: decision[2m > [22mempty decision rejected[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mrequired fields: decision[2m > [22mwhitespace-only decision rejected[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mrequired fields: rationale[2m > [22mmissing rationale rejected[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mrequired fields: rationale[2m > [22mempty rationale rejected[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mrequired fields: rationale[2m > [22mwhitespace-only rationale rejected[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mrequired fields: considered[2m > [22mmissing considered rejected[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mrequired fields: considered[2m > [22mempty considered array rejected[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mconsidered array (INV-6)[2m > [22msingle valid ArtifactRef in considered accepted[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mconsidered array (INV-6)[2m > [22mmultiple valid ArtifactRefs in considered accepted[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mconsidered array (INV-6)[2m > [22mconsidered ref missing artifactId rejected[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mconsidered array (INV-6)[2m > [22mconsidered ref missing version rejected[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mconsidered array (INV-6)[2m > [22mconsidered ref artifactId must be UUID - invalid rejected[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mconsidered array (INV-6)[2m > [22mconsidered ref version must be positive integer - 0 rejected[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mconsidered array (INV-6)[2m > [22mconsidered ref version must be positive integer - negative rejected[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mconsidered array (INV-6)[2m > [22mconsidered ref with extra field rejected (ArtifactRef strict)[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mclosesSession field[2m > [22mdefault value[2m > [22mwhen closesSession omitted, parsed output includes closesSession: false[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mclosesSession field[2m > [22mdefault value[2m > [22mexplicitly setting closesSession: false returns false[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mclosesSession field[2m > [22mexplicit boolean values[2m > [22mclosesSession: true accepted and preserved[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mclosesSession field[2m > [22mexplicit boolean values[2m > [22mclosesSession: false accepted and preserved[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mclosesSession field[2m > [22mtype validation[2m > [22mstring "true" rejected - must be boolean[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mclosesSession field[2m > [22mtype validation[2m > [22mstring "false" rejected - must be boolean[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mclosesSession field[2m > [22mtype validation[2m > [22mnumber 1 rejected - must be boolean[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mclosesSession field[2m > [22mtype validation[2m > [22mnumber 0 rejected - must be boolean[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mclosesSession field[2m > [22mtype validation[2m > [22mnull rejected - must be boolean[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mstrict mode[2m > [22mextra field on DecisionArtifact rejected[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mstrict mode[2m > [22mextra field on considered ref rejected (ArtifactRef strict)[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts[2m > [22mDecisionArtifact Schema[2m > [22mstrict mode[2m > [22mextra field on model rejected (ModelRef strict)[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mvalid session[2m > [22maccepts minimal valid open session[32m 8[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mvalid session[2m > [22maccepts minimal valid closed session with closedAt[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mvalid session[2m > [22maccepts open session with metadata[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mvalid session[2m > [22maccepts closed session with metadata[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mrequired fields: sessionId[2m > [22mrejects missing sessionId[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mrequired fields: sessionId[2m > [22mrejects empty sessionId[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mrequired fields: sessionId[2m > [22mrejects whitespace-only sessionId[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mrequired fields: sessionId[2m > [22maccepts valid sessionId[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mrequired fields: state[2m > [22mrejects missing state[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mrequired fields: state[2m > [22mrejects invalid state value[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mrequired fields: state[2m > [22mrejects empty string state[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mrequired fields: createdAt[2m > [22mrejects missing createdAt[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mrequired fields: createdAt[2m > [22mrejects invalid datetime format[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mrequired fields: createdAt[2m > [22mrejects empty string createdAt[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mrequired fields: createdAt[2m > [22maccepts valid ISO datetime[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mstate enumeration[2m > [22maccepts state open[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mstate enumeration[2m > [22maccepts state closed with closedAt[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mstate enumeration[2m > [22mrejects invalid state pending[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mstate enumeration[2m > [22maccepts all state values from schema enum[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22moptional fields[2m > [22maccepts session without metadata[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22moptional fields[2m > [22maccepts session with valid metadata object[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22moptional fields[2m > [22maccepts session with nested values in metadata[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22moptional fields[2m > [22maccepts open session without closedAt[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mstrict mode[2m > [22mrejects extra field on Session[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mstrict mode[2m > [22mrejects extra field even with valid base fields[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mstrict mode[2m > [22maccepts unknown nested field in metadata (metadata is record)[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mstate-dependent closedAt validation (INV-8)[2m > [22mstate open + closedAt rules[2m > [22maccepts open session without closedAt[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mstate-dependent closedAt validation (INV-8)[2m > [22mstate open + closedAt rules[2m > [22mrejects open session with closedAt = valid ISO datetime (superRefine)[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mstate-dependent closedAt validation (INV-8)[2m > [22mstate open + closedAt rules[2m > [22maccepts open session with closedAt present but undefined[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mstate-dependent closedAt validation (INV-8)[2m > [22mstate open + closedAt rules[2m > [22mrejects open session with closedAt = null (base schema type error)[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mstate-dependent closedAt validation (INV-8)[2m > [22mstate open + closedAt rules[2m > [22mrejects open session with closedAt = empty string (IsoDateTime validation)[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mstate-dependent closedAt validation (INV-8)[2m > [22mstate closed + closedAt rules[2m > [22maccepts closed session with valid closedAt[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mstate-dependent closedAt validation (INV-8)[2m > [22mstate closed + closedAt rules[2m > [22mrejects closed session without closedAt (superRefine)[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mstate-dependent closedAt validation (INV-8)[2m > [22mstate closed + closedAt rules[2m > [22mrejects closed session with closedAt = undefined (superRefine)[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mstate-dependent closedAt validation (INV-8)[2m > [22mstate closed + closedAt rules[2m > [22mrejects closed session with closedAt = invalid datetime (IsoDateTime validation)[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mstate-dependent closedAt validation (INV-8)[2m > [22mstate closed + closedAt rules[2m > [22mrejects closed session with closedAt = empty string (IsoDateTime validation)[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mstate-dependent closedAt validation (INV-8)[2m > [22medge cases[2m > [22maccepts closedAt before createdAt (temporal order not enforced by schema)[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mstate-dependent closedAt validation (INV-8)[2m > [22medge cases[2m > [22maccepts closedAt equal to createdAt[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts[2m > [22mSession Schema[2m > [22mstate-dependent closedAt validation (INV-8)[2m > [22medge cases[2m > [22mconfirms superRefine sees raw value before IsoDateTime validation transforms it[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mOkEnvelope Schema[2m > [22maccepts valid - with array data[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mOkEnvelope Schema[2m > [22maccepts valid - null schema accepts null data[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mOkEnvelope Schema[2m > [22mrejects invalid - object schema rejects null data[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mOkEnvelope Schema[2m > [22mrejects invalid - missing ok (path check)[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mOkEnvelope Schema[2m > [22mrejects invalid - missing data (path check)[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mOkEnvelope Schema[2m > [22mrejects invalid - discriminator ok: false (wrong variant)[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mOkEnvelope Schema[2m > [22mrejects invalid - ok is string "true"[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mOkEnvelope Schema[2m > [22mrejects invalid - ok is number 1[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mOkEnvelope Schema[2m > [22mrejects invalid - data fails inner schema validation[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mOkEnvelope Schema[2m > [22mrejects invalid - extra field (strict)[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mOkEnvelope Schema[2m > [22mrejects invalid - null envelope[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mOkEnvelope Schema[2m > [22mrejects invalid - empty object[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mDiscriminated Union (EnvelopeFor)[2m > [22munion accepts OkEnvelope variant[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mDiscriminated Union (EnvelopeFor)[2m > [22munion accepts ErrEnvelope variant[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mDiscriminated Union (EnvelopeFor)[2m > [22munion rejects ok: true with error field[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mDiscriminated Union (EnvelopeFor)[2m > [22munion rejects ok: false with data field[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts[2m > [22mDiscriminated Union (EnvelopeFor)[2m > [22munion rejects missing ok (path check)[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchHunk[2m > [22mvalid inputs[2m > [22maccepts valid hunk with all required fields[32m 6[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchHunk[2m > [22mvalid inputs[2m > [22maccepts hunk with empty content strings[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchHunk[2m > [22mvalid inputs[2m > [22maccepts hunk with zero counts[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchHunk[2m > [22mrequired fields[2m > [22mrejects missing oldRange[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchHunk[2m > [22mrequired fields[2m > [22mrejects missing newRange[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchHunk[2m > [22mrequired fields[2m > [22mrejects missing oldContent[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchHunk[2m > [22mrequired fields[2m > [22mrejects missing newContent[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchHunk[2m > [22mrange constraints[2m > [22mrejects negative start in oldRange[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchHunk[2m > [22mrange constraints[2m > [22mrejects negative count in oldRange[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchHunk[2m > [22mrange constraints[2m > [22mrejects negative start in newRange[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchHunk[2m > [22mrange constraints[2m > [22mrejects negative count in newRange[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchHunk[2m > [22mrange constraints[2m > [22mrejects float start in oldRange[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchHunk[2m > [22mrange constraints[2m > [22mrejects float count in newRange[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchHunk[2m > [22mstrict mode[2m > [22mrejects extra key on PatchHunk[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchHunk[2m > [22mstrict mode[2m > [22mrejects extra key on oldRange[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchHunk[2m > [22mstrict mode[2m > [22mrejects extra key on newRange[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchFile[2m > [22mvalid inputs[2m > [22maccepts valid file with required fields[32m 9[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchFile[2m > [22mvalid inputs[2m > [22maccepts file with optional language[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchFile[2m > [22mvalid inputs[2m > [22maccepts file with multiple hunks[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchFile[2m > [22mrequired fields[2m > [22mrejects missing path[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchFile[2m > [22mrequired fields[2m > [22mrejects empty path[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchFile[2m > [22mrequired fields[2m > [22mrejects whitespace-only path[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchFile[2m > [22mrequired fields[2m > [22mrejects missing hunks[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchFile[2m > [22mrequired fields[2m > [22mrejects empty hunks array[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchFile[2m > [22mhunk bounds[2m > [22mrejects more than 100 hunks per file[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchFile[2m > [22mhunk bounds[2m > [22maccepts exactly 100 hunks per file[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchFile[2m > [22mstrict mode[2m > [22mrejects extra key on PatchFile[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mvalid inputs[2m > [22maccepts valid minimal patch[32m 3[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mvalid inputs[2m > [22maccepts valid patch with optional language on file[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mvalid inputs[2m > [22maccepts valid patch with tags and metadata[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mvalid inputs[2m > [22maccepts valid patch with multiple files[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mextends ArtifactBase[2m > [22minherits artifactId, sessionId, version, createdAt, model[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mextends ArtifactBase[2m > [22msupports version supersession[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mextends ArtifactBase[2m > [22menforces supersedesVersion rule (version=1 cannot have supersedesVersion)[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mextends ArtifactBase[2m > [22menforces supersedesVersion rule (version>=2 requires supersedesVersion)[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mextends ArtifactBase[2m > [22mliteral discriminator is patch[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mrequired fields[2m > [22mrejects missing appliesTo[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mrequired fields[2m > [22mrejects missing summary[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mrequired fields[2m > [22mrejects empty summary[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mrequired fields[2m > [22mrejects whitespace-only summary[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mrequired fields[2m > [22mrejects missing targetFiles[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mappliesTo reference validation[2m > [22mrejects appliesTo with missing artifactId[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mappliesTo reference validation[2m > [22mrejects appliesTo with missing version[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mappliesTo reference validation[2m > [22mrejects appliesTo with invalid UUID[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mappliesTo reference validation[2m > [22mrejects appliesTo with version 0[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mtargetFiles array bounds[2m > [22mrejects empty targetFiles array[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mtargetFiles array bounds[2m > [22mrejects more than 50 files[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mtargetFiles array bounds[2m > [22maccepts exactly 50 files[32m 3[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mpayload content size bound[2m > [22maccepts patch under 100KB total content[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mpayload content size bound[2m > [22mrejects patch exceeding 100KB total content[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mpayload content size bound[2m > [22maccepts patch at exactly 100KB boundary[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mpayload content size bound[2m > [22mrejects patch at 100KB + 1 byte[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mpayload content size bound[2m > [22mcontent size computed across multiple files and hunks[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mpayload content size bound[2m > [22msize check handles multi-byte UTF-8 characters correctly[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mstrict mode[2m > [22mrejects extra key on PatchArtifact[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mstrict mode[2m > [22mrejects extra key on nested PatchFile[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mstrict mode[2m > [22mrejects extra key on nested PatchHunk[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mstrict mode[2m > [22mrejects extra key on nested oldRange[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mstrict mode[2m > [22mrejects extra key on nested newRange[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mportability[2m > [22mschema validation does not depend on Node Buffer global[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mportability[2m > [22msize enforcement works with ASCII content[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts[2m > [22mPatchArtifact[2m > [22mportability[2m > [22msize enforcement works with multi-byte UTF-8 content[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/index.test.ts[2m > [22mArtifact Discriminated Union[2m > [22mPlan discrimination[2m > [22maccepts valid Plan artifact with required fields[32m 9[2mms[22m[39m
+ [32m✓[39m src/schemas/index.test.ts[2m > [22mArtifact Discriminated Union[2m > [22mPlan discrimination[2m > [22maccepts valid Plan artifact with optional fields[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/index.test.ts[2m > [22mArtifact Discriminated Union[2m > [22mCritique discrimination[2m > [22maccepts valid Critique artifact with required fields[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/index.test.ts[2m > [22mArtifact Discriminated Union[2m > [22mCritique discrimination[2m > [22maccepts valid Critique artifact with optional fields[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/index.test.ts[2m > [22mArtifact Discriminated Union[2m > [22mDecision discrimination[2m > [22maccepts valid Decision artifact with required fields[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/index.test.ts[2m > [22mArtifact Discriminated Union[2m > [22mDecision discrimination[2m > [22maccepts valid Decision artifact with optional fields[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/index.test.ts[2m > [22mArtifact Discriminated Union[2m > [22mPatch discrimination[2m > [22maccepts valid Patch artifact with required fields[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/index.test.ts[2m > [22mArtifact Discriminated Union[2m > [22mPatch discrimination[2m > [22maccepts valid Patch artifact with optional fields[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/index.test.ts[2m > [22mArtifact Discriminated Union[2m > [22mRejection cases[2m > [22mrejects missing artifactType field[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/index.test.ts[2m > [22mArtifact Discriminated Union[2m > [22mRejection cases[2m > [22mrejects unknown artifactType value[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/index.test.ts[2m > [22mArtifact Discriminated Union[2m > [22mRejection cases[2m > [22mrejects Plan payload with artifactType="critique"[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/index.test.ts[2m > [22mArtifact Discriminated Union[2m > [22mRejection cases[2m > [22mrejects null input[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/index.test.ts[2m > [22mArtifact Discriminated Union[2m > [22mRejection cases[2m > [22mrejects non-object input[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/index.test.ts[2m > [22mArtifact Discriminated Union[2m > [22mStrictness at Artifact entry point[2m > [22mrejects extra key on Plan routed through Artifact union[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/index.test.ts[2m > [22mArtifact Discriminated Union[2m > [22mStrictness at Artifact entry point[2m > [22mrejects extra key on Critique routed through Artifact union[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/index.test.ts[2m > [22mArtifact Discriminated Union[2m > [22mStrictness at Artifact entry point[2m > [22mrejects extra key on Decision routed through Artifact union[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/index.test.ts[2m > [22mArtifact Discriminated Union[2m > [22mStrictness at Artifact entry point[2m > [22mrejects extra key on Patch routed through Artifact union[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/index.test.ts[2m > [22mArtifact Discriminated Union[2m > [22mStrictness of member schemas directly[2m > [22mPlanArtifact rejects extra key[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/index.test.ts[2m > [22mArtifact Discriminated Union[2m > [22mStrictness of member schemas directly[2m > [22mCritiqueArtifact rejects extra key[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/index.test.ts[2m > [22mArtifact Discriminated Union[2m > [22mStrictness of member schemas directly[2m > [22mDecisionArtifact rejects extra key[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/index.test.ts[2m > [22mArtifact Discriminated Union[2m > [22mStrictness of member schemas directly[2m > [22mPatchArtifact rejects extra key[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/index.test.ts[2m > [22mExport Verification[2m > [22mSchema exports are defined and callable[2m > [22mArtifact discriminated union is exported and callable[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/index.test.ts[2m > [22mExport Verification[2m > [22mSchema exports are defined and callable[2m > [22mArtifact member schemas are exported[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/index.test.ts[2m > [22mExport Verification[2m > [22mSchema exports are defined and callable[2m > [22mPatch sub-schemas are exported[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/index.test.ts[2m > [22mExport Verification[2m > [22mSchema exports are defined and callable[2m > [22mCommon primitive schemas are exported[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/index.test.ts[2m > [22mExport Verification[2m > [22mSchema exports are defined and callable[2m > [22mEnum schemas are exported[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/index.test.ts[2m > [22mExport Verification[2m > [22mSchema exports are defined and callable[2m > [22mComposite schemas are exported[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanHypothesis Schema[2m > [22mvalid hypothesis[2m > [22maccepts valid hypothesis[32m 5[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanHypothesis Schema[2m > [22mrequired fields[2m > [22mrejects missing id[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanHypothesis Schema[2m > [22mrequired fields[2m > [22mrejects missing statement[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanHypothesis Schema[2m > [22mrequired fields[2m > [22mrejects empty statement[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanHypothesis Schema[2m > [22mrequired fields[2m > [22mrejects whitespace-only statement[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanHypothesis Schema[2m > [22mfalsification structure[2m > [22mrejects missing falsification[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanHypothesis Schema[2m > [22mfalsification structure[2m > [22mrejects missing falsification.test[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanHypothesis Schema[2m > [22mfalsification structure[2m > [22mrejects missing falsification.expectedIfTrue[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanHypothesis Schema[2m > [22mfalsification structure[2m > [22mrejects missing falsification.expectedIfFalse[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanHypothesis Schema[2m > [22mfalsification structure[2m > [22mrejects empty falsification.test[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanHypothesis Schema[2m > [22mfalsification structure[2m > [22mrejects whitespace-only falsification.test[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanHypothesis Schema[2m > [22mstrict mode[2m > [22mrejects extra field on hypothesis[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanHypothesis Schema[2m > [22mstrict mode[2m > [22mrejects extra field on falsification[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanStep Schema[2m > [22mvalid step[2m > [22maccepts minimal valid step[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanStep Schema[2m > [22mvalid step[2m > [22maccepts full valid step[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanStep Schema[2m > [22mrequired fields[2m > [22mrejects missing id[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanStep Schema[2m > [22mrequired fields[2m > [22mrejects missing title[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanStep Schema[2m > [22mrequired fields[2m > [22mrejects empty title[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanStep Schema[2m > [22mrequired fields[2m > [22mrejects whitespace-only title[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanStep Schema[2m > [22moptional fields[2m > [22mdetails can be absent[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanStep Schema[2m > [22moptional fields[2m > [22mdetails can be empty string[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanStep Schema[2m > [22moptional fields[2m > [22mdetails rejects null[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanStep Schema[2m > [22moptional fields[2m > [22mdetails rejects number[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanStep Schema[2m > [22moptional fields[2m > [22mproduces defaults to empty array[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanStep Schema[2m > [22moptional fields[2m > [22mproduces rejects empty string in array[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanStep Schema[2m > [22mstrict mode[2m > [22mrejects extra field on step[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanArtifact Schema[2m > [22mvalid plan artifact[2m > [22maccepts minimal valid plan[32m 3[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanArtifact Schema[2m > [22mvalid plan artifact[2m > [22maccepts full valid plan with all fields[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanArtifact Schema[2m > [22mextends ArtifactBase[2m > [22minherits base field requirements - missing artifactId rejected[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanArtifact Schema[2m > [22mextends ArtifactBase[2m > [22minherits version supersession rules - version 2 without supersedesVersion rejected[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanArtifact Schema[2m > [22mextends ArtifactBase[2m > [22martifactType must be literal "plan"[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanArtifact Schema[2m > [22mextends ArtifactBase[2m > [22mversion 2 with supersedesVersion 1 accepted (superRefine positive control)[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanArtifact Schema[2m > [22mextends ArtifactBase[2m > [22mversion 1 with supersedesVersion present rejected (superRefine rule 1)[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanArtifact Schema[2m > [22mextends ArtifactBase[2m > [22msupersedesVersion >= version rejected (superRefine rule 3)[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanArtifact Schema[2m > [22mrequired fields[2m > [22mrejects missing problemSummary[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanArtifact Schema[2m > [22mrequired fields[2m > [22mrejects empty problemSummary[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanArtifact Schema[2m > [22mrequired fields[2m > [22mrejects whitespace-only problemSummary[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanArtifact Schema[2m > [22mhypotheses array[2m > [22mrejects empty hypotheses array[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanArtifact Schema[2m > [22mhypotheses array[2m > [22mempty hypotheses array triggers too_small issue with minimum 1[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanArtifact Schema[2m > [22mhypotheses array[2m > [22maccepts multiple hypotheses[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanArtifact Schema[2m > [22mhypotheses array[2m > [22mrejects hypothesis with invalid structure[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanArtifact Schema[2m > [22moptional fields[2m > [22massumptions defaults to empty array[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanArtifact Schema[2m > [22moptional fields[2m > [22munknowns defaults to empty array[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanArtifact Schema[2m > [22moptional fields[2m > [22msteps defaults to empty array[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanArtifact Schema[2m > [22moptional fields[2m > [22mvalid assumptions array accepted[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanArtifact Schema[2m > [22moptional fields[2m > [22mempty string in assumptions rejected[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanArtifact Schema[2m > [22moptional fields[2m > [22mwhitespace-only in unknowns rejected[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanArtifact Schema[2m > [22moptional fields[2m > [22massumptions rejects non-array[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanArtifact Schema[2m > [22moptional fields[2m > [22munknowns rejects array containing non-string[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanArtifact Schema[2m > [22moptional fields[2m > [22mvalid steps array accepted[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanArtifact Schema[2m > [22moptional fields[2m > [22mstep with invalid structure rejected[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanArtifact Schema[2m > [22mstrict mode[2m > [22mrejects extra field on plan artifact[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanArtifact Schema[2m > [22mstrict mode[2m > [22mrejects extra field on nested hypothesis[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanArtifact Schema[2m > [22mstrict mode[2m > [22mrejects extra field on nested step[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts[2m > [22mPlanArtifact Schema[2m > [22mstrict mode[2m > [22mrejects extra field on nested falsification[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-1: Maintained schema registry — strict mode rejects unknown fields[2m > [22mPlanArtifact rejects extra field[32m 8[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-1: Maintained schema registry — strict mode rejects unknown fields[2m > [22mCritiqueArtifact rejects extra field[32m 8[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-1: Maintained schema registry — strict mode rejects unknown fields[2m > [22mDecisionArtifact rejects extra field[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-1: Maintained schema registry — strict mode rejects unknown fields[2m > [22mArtifactBase rejects extra field[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-1: Maintained schema registry — strict mode rejects unknown fields[2m > [22mSession rejects extra field[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-1: Maintained schema registry — strict mode rejects unknown fields[2m > [22mModelRef rejects extra field[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-1: Maintained schema registry — strict mode rejects unknown fields[2m > [22mArtifactRef rejects extra field[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-1: Maintained schema registry — strict mode rejects unknown fields[2m > [22mErrorBody rejects extra field[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-1: Maintained schema registry — strict mode rejects unknown fields[2m > [22mPlanHypothesis rejects extra field[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-1: Maintained schema registry — strict mode rejects unknown fields[2m > [22mPlanStep rejects extra field[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-1: Maintained schema registry — strict mode rejects unknown fields[2m > [22mCritiqueFinding rejects extra field[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-1: Maintained schema registry — strict mode rejects unknown fields[2m > [22mErrEnvelope rejects extra field[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-1: Maintained schema registry — strict mode rejects unknown fields[2m > [22mOkEnvelope rejects extra field[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-2: Missing required fields produce success: false, not partial data[2m > [22mPlanArtifact without hypotheses returns success: false[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-2: Missing required fields produce success: false, not partial data[2m > [22mPlanArtifact without problemSummary returns success: false[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-2: Missing required fields produce success: false, not partial data[2m > [22mCritiqueArtifact without findings returns success: false[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-2: Missing required fields produce success: false, not partial data[2m > [22mCritiqueArtifact without target returns success: false[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-2: Missing required fields produce success: false, not partial data[2m > [22mDecisionArtifact without decision returns success: false[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-2: Missing required fields produce success: false, not partial data[2m > [22mDecisionArtifact without considered returns success: false[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-2: Missing required fields produce success: false, not partial data[2m > [22mempty string in NonEmptyString field rejected[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-2: Missing required fields produce success: false, not partial data[2m > [22mwhitespace-only string rejected by regex /\S/ rule[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-2: Missing required fields produce success: false, not partial data[2m > [22mcustom superRefine: ArtifactBase v1 with supersedesVersion rejected[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-2: Missing required fields produce success: false, not partial data[2m > [22mcustom superRefine: Session closed without closedAt rejected[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-3: Discriminated union rejects invalid artifactType[2m > [22minvalid artifactType returns success: false[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-3: Discriminated union rejects invalid artifactType[2m > [22mmissing artifactType returns success: false[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-4: safeParse does not throw even for hostile inputs[2m > [22mPlanArtifact.safeParse does not throw for any hostile input[32m 4[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-4: safeParse does not throw even for hostile inputs[2m > [22mCritiqueArtifact.safeParse does not throw for any hostile input[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-4: safeParse does not throw even for hostile inputs[2m > [22mDecisionArtifact.safeParse does not throw for any hostile input[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-4: safeParse does not throw even for hostile inputs[2m > [22mArtifactBase.safeParse does not throw for any hostile input[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-4: safeParse does not throw even for hostile inputs[2m > [22mSession.safeParse does not throw for any hostile input[32m 2[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-4: safeParse does not throw even for hostile inputs[2m > [22mModelRef.safeParse does not throw for any hostile input[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-4: safeParse does not throw even for hostile inputs[2m > [22mArtifactRef.safeParse does not throw for any hostile input[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-4: safeParse does not throw even for hostile inputs[2m > [22mErrorBody.safeParse does not throw for any hostile input[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-4: safeParse does not throw even for hostile inputs[2m > [22mPlanHypothesis.safeParse does not throw for any hostile input[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-4: safeParse does not throw even for hostile inputs[2m > [22mPlanStep.safeParse does not throw for any hostile input[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-4: safeParse does not throw even for hostile inputs[2m > [22mCritiqueFinding.safeParse does not throw for any hostile input[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts[2m > [22mFail-Closed: Protocol Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-P-4: safeParse does not throw even for hostile inputs[2m > [22mErrEnvelope.safeParse does not throw for any hostile input[32m 1[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m      Tests [22m [1m[32m516 passed[39m[22m[90m (516)[39m
+[2m   Start at [22m 14:28:33
+[2m   Duration [22m 880ms[2m (transform 2.33s, setup 0ms, import 3.82s, tests 524ms, environment 4ms)[22m
+

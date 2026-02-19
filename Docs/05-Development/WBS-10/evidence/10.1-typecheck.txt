@@ -1,0 +1,78 @@
+
+> ai-collab@1.0.0 typecheck
+> npm -ws run typecheck
+
+
+> @ai-collab/service@1.0.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+src/routes/artifacts.ts(12,3): error TS2740: Type 'ZodString' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(13,3): error TS2740: Type 'ZodString' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(16,3): error TS2740: Type 'ZodObject<{ vendor: ZodString; name: ZodString; version: ZodOptional<ZodString>; }, $strict>' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(17,3): error TS2740: Type 'ZodString' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(18,24): error TS2345: Argument of type 'ZodString' is not assignable to parameter of type 'ZodTypeAny'.
+  Type 'ZodString' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(19,21): error TS2345: Argument of type 'ZodString' is not assignable to parameter of type 'ZodTypeAny'.
+  Type 'ZodString' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(20,23): error TS2345: Argument of type 'ZodObject<{ id: ZodString; statement: ZodString; falsification: ZodObject<{ test: ZodString; expectedIfTrue: ZodString; expectedIfFalse: ZodString; }, $strict>; }, $strict>' is not assignable to parameter of type 'ZodTypeAny'.
+  Type 'ZodObject<{ id: ZodString; statement: ZodString; falsification: ZodObject<{ test: ZodString; expectedIfTrue: ZodString; expectedIfFalse: ZodString; }, $strict>; }, $strict>' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(21,18): error TS2345: Argument of type 'ZodObject<{ id: ZodString; title: ZodString; details: ZodOptional<ZodString>; produces: ZodDefault<ZodArray<ZodString>>; }, $strict>' is not assignable to parameter of type 'ZodTypeAny'.
+  Type 'ZodObject<{ id: ZodString; title: ZodString; details: ZodOptional<ZodString>; produces: ZodDefault<ZodArray<ZodString>>; }, $strict>' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(22,17): error TS2345: Argument of type 'ZodString' is not assignable to parameter of type 'ZodTypeAny'.
+  Type 'ZodString' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(27,3): error TS2740: Type 'ZodString' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(28,3): error TS2740: Type 'ZodString' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(31,3): error TS2740: Type 'ZodObject<{ vendor: ZodString; name: ZodString; version: ZodOptional<ZodString>; }, $strict>' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(32,3): error TS2740: Type 'ZodObject<{ artifactId: ZodString; version: ZodNumber; }, $strict>' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(33,3): error TS2740: Type 'ZodString' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(34,21): error TS2345: Argument of type 'ZodObject<{ id: ZodString; category: ZodEnum<{ gap: "gap"; risk: "risk"; assumption: "assumption"; logic: "logic"; scope: "scope"; security: "security"; performance: "performance"; other: "other"; }>; statement: ZodString; evidence: ZodOptional<...>; recommendation: ZodOptional<...>; severity: ZodDefault<...>; }, $s...' is not assignable to parameter of type 'ZodTypeAny'.
+  Type 'ZodObject<{ id: ZodString; category: ZodEnum<{ gap: "gap"; risk: "risk"; assumption: "assumption"; logic: "logic"; scope: "scope"; security: "security"; performance: "performance"; other: "other"; }>; statement: ZodString; evidence: ZodOptional<...>; recommendation: ZodOptional<...>; severity: ZodDefault<...>; }, $s...' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(35,17): error TS2345: Argument of type 'ZodString' is not assignable to parameter of type 'ZodTypeAny'.
+  Type 'ZodString' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(40,3): error TS2740: Type 'ZodString' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(41,3): error TS2740: Type 'ZodString' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(44,3): error TS2740: Type 'ZodObject<{ vendor: ZodString; name: ZodString; version: ZodOptional<ZodString>; }, $strict>' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(45,3): error TS2740: Type 'ZodString' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(46,3): error TS2740: Type 'ZodString' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(47,23): error TS2345: Argument of type 'ZodObject<{ artifactId: ZodString; version: ZodNumber; }, $strict>' is not assignable to parameter of type 'ZodTypeAny'.
+  Type 'ZodObject<{ artifactId: ZodString; version: ZodNumber; }, $strict>' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(49,17): error TS2345: Argument of type 'ZodString' is not assignable to parameter of type 'ZodTypeAny'.
+  Type 'ZodString' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(54,3): error TS2740: Type 'ZodString' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(55,3): error TS2740: Type 'ZodString' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(58,3): error TS2740: Type 'ZodObject<{ vendor: ZodString; name: ZodString; version: ZodOptional<ZodString>; }, $strict>' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(59,3): error TS2740: Type 'ZodObject<{ artifactId: ZodString; version: ZodNumber; }, $strict>' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(60,3): error TS2740: Type 'ZodString' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(61,24): error TS2345: Argument of type 'ZodObject<{ path: ZodString; language: ZodOptional<ZodString>; hunks: ZodArray<ZodObject<{ oldRange: ZodObject<{ start: ZodNumber; count: ZodNumber; }, $strict>; newRange: ZodObject<...>; oldContent: ZodString; newContent: ZodString; }, $strict>>; }, $strict>' is not assignable to parameter of type 'ZodTypeAny'.
+  Type 'ZodObject<{ path: ZodString; language: ZodOptional<ZodString>; hunks: ZodArray<ZodObject<{ oldRange: ZodObject<{ start: ZodNumber; count: ZodNumber; }, $strict>; newRange: ZodObject<...>; oldContent: ZodString; newContent: ZodString; }, $strict>>; }, $strict>' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(62,17): error TS2345: Argument of type 'ZodString' is not assignable to parameter of type 'ZodTypeAny'.
+  Type 'ZodString' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(67,3): error TS2740: Type 'ZodString' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(71,3): error TS2740: Type 'ZodString' is missing the following properties from type 'ZodType<any, any, any>': _type, _parse, _getType, _getOrReturnCtx, and 7 more.
+src/routes/artifacts.ts(99,7): error TS2345: Argument of type '{ [x: string]: any; }' is not assignable to parameter of type 'CreatePlanInput'.
+  Type '{ [x: string]: any; }' is missing the following properties from type 'CreatePlanInput': sessionId, artifactId, version, model, and 2 more.
+src/routes/artifacts.ts(122,7): error TS2345: Argument of type '{ [x: string]: any; }' is not assignable to parameter of type 'CreateCritiqueInput'.
+  Type '{ [x: string]: any; }' is missing the following properties from type 'CreateCritiqueInput': sessionId, artifactId, version, model, and 3 more.
+src/routes/artifacts.ts(145,7): error TS2345: Argument of type '{ [x: string]: any; }' is not assignable to parameter of type 'CreateDecisionInput'.
+  Type '{ [x: string]: any; }' is missing the following properties from type 'CreateDecisionInput': sessionId, artifactId, version, model, and 3 more.
+src/routes/artifacts.ts(168,7): error TS2345: Argument of type '{ [x: string]: any; }' is not assignable to parameter of type 'CreatePatchInput'.
+  Type '{ [x: string]: any; }' is missing the following properties from type 'CreatePatchInput': sessionId, artifactId, version, model, and 3 more.
+src/service/orchestration-service.test.ts(57,5): error TS2741: Property 'locks' is missing in type '{ acquire: Mock<Procedure>; release: Mock<Procedure>; check: Mock<Procedure>; }' but required in type 'SessionFlowLock'.
+src/service/orchestration-service.test.ts(414,21): error TS2339: Property 'data' does not exist on type 'ServiceResult<FlowResult>'.
+  Property 'data' does not exist on type '{ readonly ok: false; readonly error: ServiceError; }'.
+npm error Lifecycle script `typecheck` failed with error:
+npm error code 2
+npm error path /home/casey/projects/ai-collab/apps/service
+npm error workspace @ai-collab/service@1.0.0
+npm error location /home/casey/projects/ai-collab/apps/service
+npm error command failed
+npm error command sh -c tsc -p tsconfig.json --noEmit
+
+
+> @ai-collab/prompts@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> @ai-collab/protocol@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+

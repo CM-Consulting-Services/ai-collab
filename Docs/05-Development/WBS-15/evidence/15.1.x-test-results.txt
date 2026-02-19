@@ -1,0 +1,941 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v1.6.1 /home/casey/projects/ai-collab/apps/extension
+
+ ✓ src/services/orchestration-service.test.ts > OrchestrationService > FM-SUCCESS: Returns success on done event with success=true
+ ✓ src/services/orchestration-service.test.ts > OrchestrationService > FM-3: Returns error on error event
+ ✓ src/services/orchestration-service.test.ts > OrchestrationService > FM-1: Returns timeout error when timeout reached
+ ✓ src/services/orchestration-service.test.ts > OrchestrationService > FM-2: Returns error when stream ends without terminal event
+ ✓ src/services/orchestration-service.test.ts > OrchestrationService > FM-4: Returns error when done event has success=false
+ ✓ src/services/orchestration-service.test.ts > OrchestrationService > F-008: Timeout is cleared on success
+ ✓ src/services/orchestration-service.test.ts > OrchestrationService > F-008: Timeout is cleared on error
+ ✓ src/services/orchestration-service.test.ts > OrchestrationService > F-009: Builds response with multiple artifacts
+ ✓ src/views/progress-ordering-policy.test.ts > ProgressOrderingPolicy > PROG-13.2-SEQ-1: In-order application before degradation > applies events in sequence order
+ ✓ src/views/progress-ordering-policy.test.ts > ProgressOrderingPolicy > PROG-13.2-SEQ-1: In-order application before degradation > drains consecutive buffered events
+ ✓ src/views/progress-ordering-policy.test.ts > ProgressOrderingPolicy > PROG-13.2-GAP-1: Gap triggers permanent degraded mode > triggers degraded mode when gap exceeds maxMissingSeqRun
+ ✓ src/views/progress-ordering-policy.test.ts > ProgressOrderingPolicy > PROG-13.2-GAP-1: Gap triggers permanent degraded mode > does not trigger degraded mode when gap is within limit
+ ✓ src/views/progress-ordering-policy.test.ts > ProgressOrderingPolicy > PROG-13.2-DEG-1: After degraded mode, arrival order only > applies all events in arrival order after degraded mode
+ ✓ src/views/progress-ordering-policy.test.ts > ProgressOrderingPolicy > PROG-13.2-DEG-1: After degraded mode, arrival order only > never resets expectedSeq after degraded mode
+ ✓ src/views/progress-ordering-policy.test.ts > ProgressOrderingPolicy > PROG-13.2-BUF-1: Buffer bounds enforced > drops oldest event when buffer exceeds maxBufferedEvents
+ ✓ src/views/progress-ordering-policy.test.ts > ProgressOrderingPolicy > PROG-13.2-BUF-1: Buffer bounds enforced > prevents unbounded memory growth
+ ✓ src/views/progress-ordering-policy.test.ts > ProgressOrderingPolicy > Configuration > uses default configuration values
+ ✓ src/views/progress-ordering-policy.test.ts > ProgressOrderingPolicy > Configuration > accepts custom configuration
+ ✓ src/views/progress-ordering-policy.test.ts > ProgressOrderingPolicy > Edge cases > handles single event correctly
+ ✓ src/views/progress-ordering-policy.test.ts > ProgressOrderingPolicy > Edge cases > handles empty buffer drain
+ ✓ src/views/progress-ordering-policy.test.ts > ProgressOrderingPolicy > Edge cases > handles duplicate seq values gracefully
+ ✓ src/test/commands/artifact-quick-open.test.ts > artifactQuickOpen > empty artifact list > shows info message when no artifacts exist
+ ✓ src/test/commands/artifact-quick-open.test.ts > artifactQuickOpen > empty artifact list > does not open QuickPick when artifact list is empty
+ ✓ src/test/commands/artifact-quick-open.test.ts > artifactQuickOpen > QUICK-OPEN-SORT-1: Artifacts sorted newest first > sorts artifacts by createdAt descending
+ ✓ src/test/commands/artifact-quick-open.test.ts > artifactQuickOpen > QUICK-OPEN-SORT-1: Artifacts sorted newest first > handles 500+ artifacts sorted correctly
+ ✓ src/test/commands/artifact-quick-open.test.ts > artifactQuickOpen > FUZZY-SEARCH-ID-1: artifactId is in the label text > includes the full artifactId in the label for VS Code fuzzy matching
+ ✓ src/test/commands/artifact-quick-open.test.ts > artifactQuickOpen > FUZZY-SEARCH-ID-1: artifactId is in the label text > includes type-based codicon in label
+ ✓ src/test/commands/artifact-quick-open.test.ts > artifactQuickOpen > QuickPick item count > shows correct number of items
+ ✓ src/test/commands/artifact-quick-open.test.ts > artifactQuickOpen > Selecting an item > calls openArtifact with correct ID and version when item is selected
+ ✓ src/test/commands/artifact-quick-open.test.ts > artifactQuickOpen > Selecting an item > does not call openArtifact when user cancels QuickPick
+ ✓ src/test/commands/artifact-quick-open.test.ts > artifactQuickOpen > Item description and detail > description contains version number
+ ✓ src/test/commands/artifact-quick-open.test.ts > artifactQuickOpen > Item description and detail > detail contains artifact type
+ ✓ src/views/bucket-detail-component.test.ts > BucketDetailComponent > PROG-13.2-DETAIL-1: Bucket details render > renders bucket with artifact observed
+ ✓ src/views/bucket-detail-component.test.ts > BucketDetailComponent > PROG-13.2-DETAIL-1: Bucket details render > renders bucket with error observed
+ ✓ src/views/bucket-detail-component.test.ts > BucketDetailComponent > PROG-13.2-DETAIL-1: Bucket details render > renders active bucket
+ ✓ src/views/bucket-detail-component.test.ts > BucketDetailComponent > PROG-13.2-DETAIL-1: Bucket details render > renders pending bucket
+ ✓ src/views/bucket-detail-component.test.ts > BucketDetailComponent > PROG-13.2-DETAIL-1: Bucket details render > renders no artifact observed when done
+ ✓ src/views/bucket-detail-component.test.ts > BucketDetailComponent > PROG-13.2-DETAIL-1: Bucket details render > renders unclassified bucket
+ ✓ src/views/bucket-detail-component.test.ts > BucketDetailComponent > PROG-13.2-DETAIL-1: Bucket details render > escapes HTML in bucket details
+ ✓ src/views/bucket-detail-component.test.ts > BucketDetailComponent > PROG-13.2-DETAIL-2: Render all buckets > renders all bucket types in order
+ ✓ src/views/bucket-detail-component.test.ts > BucketDetailComponent > PROG-13.2-DETAIL-2: Render all buckets > marks active bucket
+ ✓ src/views/bucket-detail-component.test.ts > BucketDetailComponent > Styles > provides CSS styles
+ ✓ src/views/bucket-detail-component.test.ts > BucketDetailComponent > Styles > includes animation for active bucket
+ ✓ src/views/bucket-detail-component.test.ts > BucketDetailComponent > Edge cases > handles bucket with only phase, no message
+ ✓ src/views/bucket-detail-component.test.ts > BucketDetailComponent > Edge cases > handles bucket with error details as object
+ ✓ src/views/bucket-detail-component.test.ts > BucketDetailComponent > Edge cases > handles bucket with error details as string
+ ✓ src/views/progress-notifications.test.ts > ProgressNotificationService > PROG-13.2-NOTIF-1: Notifications appear > shows information notification for started milestone
+ ✓ src/views/progress-notifications.test.ts > ProgressNotificationService > PROG-13.2-NOTIF-1: Notifications appear > shows information notification for completed milestone with artifact count
+ ✓ src/views/progress-notifications.test.ts > ProgressNotificationService > PROG-13.2-NOTIF-1: Notifications appear > shows information notification for completed milestone with no artifacts
+ ✓ src/views/progress-notifications.test.ts > ProgressNotificationService > PROG-13.2-NOTIF-1: Notifications appear > shows information notification for completed milestone with single artifact
+ ✓ src/views/progress-notifications.test.ts > ProgressNotificationService > PROG-13.2-NOTIF-1: Notifications appear > shows warning notification for partial milestone
+ ✓ src/views/progress-notifications.test.ts > ProgressNotificationService > PROG-13.2-NOTIF-1: Notifications appear > shows error notification for failed milestone
+ ✓ src/views/progress-notifications.test.ts > ProgressNotificationService > PROG-13.2-NOTIF-1: Notifications appear > shows error notification for failed milestone without error message
+ ✓ src/views/progress-notifications.test.ts > ProgressNotificationService > PROG-13.2-NOTIF-2: Notification actions navigate > passes action labels to notification
+ ✓ src/views/progress-notifications.test.ts > ProgressNotificationService > PROG-13.2-NOTIF-2: Notification actions navigate > executes action callback when user selects action
+ ✓ src/views/progress-notifications.test.ts > ProgressNotificationService > PROG-13.2-NOTIF-2: Notification actions navigate > handles async action callback
+ ✓ src/views/progress-notifications.test.ts > ProgressNotificationService > PROG-13.2-NOTIF-2: Notification actions navigate > does not throw if user dismisses notification
+ ✓ src/views/progress-notifications.test.ts > ProgressNotificationService > PROG-13.2-NOTIF-2: Notification actions navigate > logs error if notification fails but does not throw
+ ✓ src/views/progress-notifications.test.ts > MilestoneDetector > PROG-13.2-MILESTONE-1: Detects state transitions > detects started milestone on initializing -> running transition
+ ✓ src/views/progress-notifications.test.ts > MilestoneDetector > PROG-13.2-MILESTONE-1: Detects state transitions > detects completed milestone on running -> completed transition
+ ✓ src/views/progress-notifications.test.ts > MilestoneDetector > PROG-13.2-MILESTONE-1: Detects state transitions > detects partial milestone on running -> partial transition
+ ✓ src/views/progress-notifications.test.ts > MilestoneDetector > PROG-13.2-MILESTONE-1: Detects state transitions > detects failed milestone on running -> failed transition
+ ✓ src/views/progress-notifications.test.ts > MilestoneDetector > PROG-13.2-MILESTONE-1: Detects state transitions > detects failed milestone on initializing -> failed transition
+ ✓ src/views/progress-notifications.test.ts > MilestoneDetector > PROG-13.2-MILESTONE-1: Detects state transitions > does not detect milestone for non-terminal transitions
+ ✓ src/views/progress-notifications.test.ts > MilestoneDetector > PROG-13.2-MILESTONE-1: Detects state transitions > handles multiple flows independently
+ ✓ src/views/progress-notifications.test.ts > MilestoneDetector > PROG-13.2-MILESTONE-2: Clears flow state > clears flow state on clearFlow
+ ✓ src/views/progress-notifications.test.ts > Action helpers > createViewProgressAction > creates action with View Progress label
+ ✓ src/views/progress-notifications.test.ts > Action helpers > createViewDetailsAction > creates action with View Details label
+ ✓ src/views/progress-notifications.test.ts > Action helpers > createRetryAction > creates action with Retry label
+ ✓ src/services/health-check-service.test.ts > HealthCheckService > initialization > starts with Disconnected status
+ ✓ src/services/health-check-service.test.ts > HealthCheckService > start > performs immediate health check on start
+ ✓ src/services/health-check-service.test.ts > HealthCheckService > start > updates status to Connected when health check succeeds
+ ✓ src/services/health-check-service.test.ts > HealthCheckService > start > updates status to Disconnected when health check fails
+ ✓ src/services/health-check-service.test.ts > HealthCheckService > start > updates status to Disconnected when health check throws
+ ✓ src/services/health-check-service.test.ts > HealthCheckService > start > schedules periodic health checks
+ ✓ src/services/health-check-service.test.ts > HealthCheckService > start > does not start multiple intervals if called multiple times
+ ✓ src/services/health-check-service.test.ts > HealthCheckService > stop > stops periodic health checks
+ ✓ src/services/health-check-service.test.ts > HealthCheckService > status change events > emits event when status changes from Disconnected to Connected
+ ✓ src/services/health-check-service.test.ts > HealthCheckService > status change events > emits event when status changes from Connected to Disconnected
+ ✓ src/services/health-check-service.test.ts > HealthCheckService > status change events > does not emit event when status remains the same
+ ✓ src/services/health-check-service.test.ts > HealthCheckService > reconnection notification > shows notification on reconnection
+ ✓ src/services/health-check-service.test.ts > HealthCheckService > reconnection notification > does not show notification when connecting for the first time
+ ✓ src/services/health-check-service.test.ts > HealthCheckService > reconnection notification > does not show notification when disconnecting
+ ✓ src/views/orchestration-progress-view.test.ts > OrchestrationProgressView > showProgress > creates webview panel with correct configuration (MAN-13.2-OPEN-1)
+ ✓ src/views/orchestration-progress-view.test.ts > OrchestrationProgressView > showProgress > reveals existing panel if already open
+ ✓ src/views/progress-event-handler.test.ts > ProgressEventHandler > PROG-13.2-PHASE-1: Known phase prefixes > maps plan.* phases to plan bucket
+ ✓ src/views/progress-event-handler.test.ts > ProgressEventHandler > PROG-13.2-PHASE-1: Known phase prefixes > maps critique.* phases to critique bucket
+ ✓ src/views/progress-event-handler.test.ts > ProgressEventHandler > PROG-13.2-PHASE-1: Known phase prefixes > maps decision.* phases to decision bucket
+ ✓ src/views/progress-event-handler.test.ts > ProgressEventHandler > PROG-13.2-PHASE-1: Known phase prefixes > maps patch.* phases to patch bucket
+ ✓ src/views/progress-event-handler.test.ts > ProgressEventHandler > PROG-13.2-PHASE-2: Unknown phases to unclassified > maps unknown phases to unclassified bucket
+ ✓ src/views/progress-event-handler.test.ts > ProgressEventHandler > PROG-13.2-PHASE-2: Unknown phases to unclassified > treats unclassified as first-class bucket
+ ✓ src/views/progress-event-handler.test.ts > ProgressEventHandler > PROG-13.2-SSE-1: Mock events update view state > updates bucket status on progress event
+ ✓ src/views/progress-event-handler.test.ts > ProgressEventHandler > PROG-13.2-SSE-1: Mock events update view state > tracks artifact observation
+ ✓ src/views/progress-event-handler.test.ts > ProgressEventHandler > PROG-13.2-SSE-1: Mock events update view state > tracks error observation
+ ✓ src/views/progress-event-handler.test.ts > ProgressEventHandler > PROG-13.2-HB-1: Heartbeat silent > does not update visible state on heartbeat
+ ✓ src/views/progress-event-handler.test.ts > ProgressEventHandler > PROG-13.2-HB-1: Heartbeat silent > heartbeat does not affect bucket status
+ ✓ src/views/progress-event-handler.test.ts > ProgressEventHandler > PROG-13.2-DONE-1: Completion = done.success true > transitions to completed when done.success is true
+ ✓ src/views/progress-event-handler.test.ts > ProgressEventHandler > PROG-13.2-DONE-1: Completion = done.success true > completes even if no artifacts observed
+ ✓ src/views/progress-event-handler.test.ts > ProgressEventHandler > PROG-13.2-PARTIAL-1: Partial completion shows artifacts > transitions to partial when done.success=false and artifacts exist
+ ✓ src/views/progress-event-handler.test.ts > ProgressEventHandler > PROG-13.2-PARTIAL-1: Partial completion shows artifacts > transitions to failed when done.success=false and no artifacts
+ ✓ src/views/progress-event-handler.test.ts > ProgressEventHandler > PROG-13.2-DERIVED-1: Bucket labeled artifact observed only if artifact event received > does not mark artifact observed without artifact event
+ ✓ src/views/progress-event-handler.test.ts > ProgressEventHandler > PROG-13.2-DERIVED-1: Bucket labeled artifact observed only if artifact event received > marks artifact observed only after artifact event
+ ✓ src/views/progress-event-handler.test.ts > ProgressEventHandler > PROG-13.2-DERIVED-2: No artifact observed at completion > shows no artifact observed when done and no artifact event
+ ✓ src/views/progress-event-handler.test.ts > ProgressEventHandler > PROG-13.2-INIT-1: Artifact event before progress event > transitions to running on first non-heartbeat event
+ ✓ src/views/progress-event-handler.test.ts > ProgressEventHandler > PROG-13.2-ERR-2: Error events display without breaking UI > continues processing after error event
+ ✓ src/views/progress-event-handler.test.ts > ProgressEventHandler > PROG-13.2-DONE-2: Multiple done events > ignores done events in terminal states
+ ✓ src/views/progress-event-handler.test.ts > ProgressEventHandler > Stream error handling > transitions to disconnected on stream error
+ ✓ src/views/progress-event-handler.test.ts > ProgressEventHandler > Stream error handling > does not change terminal state on stream error
+ ✓ src/views/progress-event-handler.test.ts > ProgressEventHandler > Multiple bucket tracking > tracks status across multiple buckets
+ ✓ src/views/progress-event-handler.test.ts > ProgressEventHandler > Initial state > creates correct initial state
+ ✓ src/views/progress-event-handler.test.ts > ProgressEventHandler > Event counting > increments eventsProcessed counter
+ ✓ src/views/orchestration-progress-view.test.ts > OrchestrationProgressView > showProgress > passes AbortSignal to OrchestrationClient
+ ✓ src/test/views/session-tree-provider.test.ts > SessionTreeProvider > getChildren > should return state groups at root level
+ ✓ src/test/views/session-tree-provider.test.ts > SessionTreeProvider > getChildren > should return sessions for active state group
+ ✓ src/test/views/session-tree-provider.test.ts > SessionTreeProvider > getChildren > should sort sessions by creation time (newest first) per UF-12.1-4
+ ✓ src/test/views/session-tree-provider.test.ts > SessionTreeProvider > getChildren > should return error tree item on API failure (per UF-12.1-1)
+ ✓ src/test/views/session-tree-provider.test.ts > SessionTreeProvider > getChildren > should return empty array for session items (no children)
+ ✓ src/test/views/session-tree-provider.test.ts > SessionTreeProvider > getTreeItem > should return the tree item as-is
+ ✓ src/test/views/session-tree-provider.test.ts > SessionTreeProvider > refresh > should fire tree data change event
+ ✓ src/test/views/session-tree-provider.test.ts > SessionTreeProvider > refresh > should log refresh action
+ ✓ src/test/views/session-tree-provider.test.ts > SessionTreeProvider > dispose > should clear auto-refresh timer if enabled
+ ✓ src/test/views/session-tree-provider.test.ts > SessionTreeProvider > auto-refresh setup > should not start timer when autoRefresh is disabled
+ ✓ src/test/views/session-tree-provider.test.ts > SessionTreeProvider > auto-refresh setup > should start timer when autoRefresh is enabled
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > renderArtifactRef (14.1.3) > renders known ref as clickable button with correct classes and data attributes (14.1.3-known)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > renderArtifactRef (14.1.3) > renders missing ref as span with artifact-ref-missing class (14.1.3-missing)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > renderArtifactRef (14.1.3) > renders unverified ref as clickable button with artifact-ref-unverified class (14.1.3-unverified)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > renderArtifactRef (14.1.3) > escapes XSS in artifactId for known ref (14.1.3-xss-known)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > renderArtifactRef (14.1.3) > escapes XSS in artifactId for missing ref (14.1.3-xss-missing)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > renderArtifactRef (14.1.3) > escapes XSS in artifactId for unverified ref (14.1.3-xss-unverified)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > renderArtifactRef (14.1.3) > interpolates version as number without escaping (14.1.3-version-numeric)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > renderPlanArtifact > renders plan artifact with all fields
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > renderPlanArtifact > renders plan artifact with minimal fields
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > renderPlanArtifact > escapes XSS payloads in plan fields
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > renderCritiqueArtifact > renders critique artifact with all fields
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > renderCritiqueArtifact > renders critique artifact with optional fields missing
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > renderCritiqueArtifact > escapes XSS payloads in critique fields
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > renderDecisionArtifact > renders decision artifact with all fields
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > renderDecisionArtifact > renders decision artifact without session closure
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > renderDecisionArtifact > escapes XSS payloads in decision fields
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > renderPatchArtifact > renders patch artifact with all fields
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > renderPatchArtifact > renders patch artifact without language
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > renderPatchArtifact > escapes XSS payloads in patch fields
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > renderArtifactContent > dispatches to correct renderer for plan
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > renderArtifactContent > dispatches to correct renderer for critique
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > renderArtifactContent > dispatches to correct renderer for decision
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > renderArtifactContent > dispatches to correct renderer for patch
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > renderArtifactHtml > generates complete HTML document with CSP
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > renderArtifactHtml > escapes artifact ID in title
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > renderArtifactHtml > uses generateCsp utility for CSP header
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > renderArtifactHtml > contains no onclick= attributes in rendered HTML (14.1.3-no-onclick)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > renderArtifactHtml > script block contains version in posted message (14.1.3-script-version)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > renderArtifactHtml > renders all artifact types through complete flow
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > version navigation controls (14.1.4) > renders version dropdown with correct ids and options from versionOptions (14.1.4-dropdown)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > version navigation controls (14.1.4) > marks the current version as selected in dropdown (14.1.4-dropdown-selected)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > version navigation controls (14.1.4) > renders Previous and Next button ids (14.1.4-button-ids)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > version navigation controls (14.1.4) > disables Previous at lowest version and enables Next (14.1.4-prev-disabled-lowest)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > version navigation controls (14.1.4) > enables Previous and disables Next at highest version (14.1.4-next-disabled-highest)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > version navigation controls (14.1.4) > both Previous and Next disabled when only one version exists (14.1.4-single-version)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > version navigation controls (14.1.4) > enables both Previous and Next at middle version (14.1.4-middle-version)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > version navigation controls (14.1.4) > diff indicator (14.1.4-diff) > shows "v1 (initial)" for version 1 (14.1.4-diff-initial)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > version navigation controls (14.1.4) > diff indicator (14.1.4-diff) > shows "vN (supersedes vM)" when supersedesVersion present (14.1.4-diff-supersedes)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > version navigation controls (14.1.4) > diff indicator (14.1.4-diff) > shows "vN (missing supersedes metadata)" for version>1 without supersedesVersion (14.1.4-diff-missing)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > version navigation controls (14.1.4) > renders version-list-unverified indicator when versionListUnverified is true (14.1.4-unverified)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > version navigation controls (14.1.4) > does not render unverified indicator when versionListUnverified is false (14.1.4-verified)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > version navigation controls (14.1.4) > contains no onclick= attributes in rendered HTML (14.1.4-no-onclick)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > version navigation controls (14.1.4) > script block wires select change to navigate with numeric version (14.1.4-script-select)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > version navigation controls (14.1.4) > script block wires prev button click to navigate to adjacent lower version (14.1.4-script-prev)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > version navigation controls (14.1.4) > script block wires next button click to navigate to adjacent higher version (14.1.4-script-next)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > version navigation controls (14.1.4) > versionList JSON in script matches versionOptions input (14.1.4-script-versionlist)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > version navigation controls (14.1.4) > artifactId is embedded correctly in script for navigate payloads (14.1.4-script-artifactid)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > version navigation controls (14.1.4) > uses default single-version context when no context provided (14.1.4-default-context)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > chain visualization (14.3.x) > renders chain-visualization nav element when chain and currentArtifactId provided (14.3.x-chain-renders)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > chain visualization (14.3.x) > does not render chain nav element when no chain in context (14.3.x-no-chain)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > chain visualization (14.3.x) > highlights current artifact with chain-node--current class (14.3.x-current-highlight)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > chain visualization (14.3.x) > renders data-artifact-id and data-artifact-version on chain nodes (14.3.x-data-attrs)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > chain visualization (14.3.x) > script block contains chain-node click delegation posting navigate message (14.3.x-script-navigate)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > chain visualization (14.3.x) > chain-node navigate payload uses parseInt for version (14.3.x-script-version-int)
+ ✓ src/views/artifact-renderer.test.ts > artifact-renderer > chain visualization (14.3.x) > does not render chain nav element when only currentArtifactId without chain (14.3.x-no-partial)
+ ✓ src/test/utils/patch-applicator.test.ts > validateWorkspacePath > returns true for a simple relative path
+ ✓ src/test/utils/patch-applicator.test.ts > validateWorkspacePath > returns false for an absolute path
+ ✓ src/test/utils/patch-applicator.test.ts > validateWorkspacePath > returns false for a path traversal attempt
+ ✓ src/test/utils/patch-applicator.test.ts > validateWorkspacePath > returns false for a path that starts inside workspace but escapes
+ ✓ src/test/utils/patch-applicator.test.ts > validateWorkspacePath > returns true for a nested relative path
+ ✓ src/test/utils/patch-applicator.test.ts > PatchApplicator > applyPatch > PATCH-APPLY-ATOMIC-1: writes all files on success
+ ✓ src/test/utils/patch-applicator.test.ts > PatchApplicator > applyPatch > PATCH-APPLY-ATOMIC-1: rolls back written files on write failure
+ ✓ src/test/utils/patch-applicator.test.ts > PatchApplicator > applyPatch > PATCH-APPLY-ERROR-NOT-FOUND-1: returns error when file not found
+ ✓ src/test/utils/patch-applicator.test.ts > PatchApplicator > applyPatch > PATCH-APPLY-ERROR-PERMISSION-1: returns error on permission denied
+ ✓ src/test/utils/patch-applicator.test.ts > PatchApplicator > applyPatch > PATCH-APPLY-ERROR-INVALID-HUNK-1: returns error for out-of-bounds hunk
+ ✓ src/test/utils/patch-applicator.test.ts > PatchApplicator > applyPatch > PATCH-APPLY-TRAVERSAL-1: returns error for path traversal attempt
+ ✓ src/test/utils/patch-applicator.test.ts > PatchApplicator > applyPatch > PATCH-OFFSET-CALC-1: correctly applies offset when multiple hunks applied
+ ✓ src/test/utils/patch-applicator.test.ts > PatchApplicator > applyPatch > skips files not in selection
+stdout | src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > Truncation to maxContextBytes > truncates to maxContextBytes
+Discovered 2 files for context capture
+Context assembled: 1 files, 600 bytes, 1 files truncated
+
+stdout | src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > Deterministic truncation > produces deterministic results (F-007)
+Discovered 3 files for context capture
+Context assembled: 3 files, 27 bytes
+Discovered 3 files for context capture
+Context assembled: 3 files, 27 bytes
+
+stdout | src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > Per-file byte cap (F-007) — stat-check-and-skip semantics (WBS 15.3.x) > excludes oversized file (stat > maxBytesPerFile) — not truncated-and-included
+Discovered 1 files for context capture
+Context assembled: 0 files, 0 bytes
+
+stderr | src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > Per-file byte cap (F-007) — stat-check-and-skip semantics (WBS 15.3.x) > excludes oversized file (stat > maxBytesPerFile) — not truncated-and-included
+Skipped 1 files during content reading
+
+stdout | src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > Per-file byte cap (F-007) — stat-check-and-skip semantics (WBS 15.3.x) > does not split multi-byte characters (F-007)
+Discovered 1 files for context capture
+Context assembled: 1 files, 8 bytes
+
+stdout | src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > F-002: Metadata field handling > does not populate metadata field on WorkspaceContextType
+Discovered 1 files for context capture
+Context assembled: 1 files, 12 bytes
+
+stdout | src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > F-006: Filesystem port injection > uses injected filesystem port
+Discovered 1 files for context capture
+Context assembled: 1 files, 16 bytes
+
+stdout | src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > Language inference > infers language from file extension
+Discovered 3 files for context capture
+Context assembled: 3 files, 47 bytes
+
+stdout | src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > File sorting and inclusion > includes files within context byte limit
+Discovered 3 files for context capture
+Context assembled: 2 files, 150 bytes, 1 files truncated
+
+stdout | src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > Error handling > skips unreadable files
+Discovered 3 files for context capture
+Context assembled: 2 files, 29 bytes
+
+stderr | src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > Error handling > skips unreadable files
+Skipped 1 files during content reading
+
+stdout | src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > Context Capture Configuration (WBS 15.3.x) > Settings integration > passes settings.includeExtensions to discoverFiles
+Discovered 1 files for context capture
+Context assembled: 1 files, 10 bytes
+
+stdout | src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > Context Capture Configuration (WBS 15.3.x) > Settings integration > uses settings.maxFileSizeBytes to exclude oversized files
+Discovered 1 files for context capture
+Context assembled: 0 files, 0 bytes
+
+stderr | src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > Context Capture Configuration (WBS 15.3.x) > Settings integration > uses settings.maxFileSizeBytes to exclude oversized files
+Skipped 1 files during content reading
+
+ ✓ src/test/views/chain-navigator.test.ts > ChainNavigator > getNextRef > returns null for plan artifacts (terminal node)
+ ✓ src/test/views/chain-navigator.test.ts > ChainNavigator > getNextRef > returns target ref for critique artifacts
+ ✓ src/test/views/chain-navigator.test.ts > ChainNavigator > getNextRef > returns highest-version considered ref for single-ref decision artifacts
+ ✓ src/test/views/chain-navigator.test.ts > ChainNavigator > getNextRef > returns appliesTo ref for patch artifacts
+ ✓ src/test/views/chain-navigator.test.ts > ChainNavigator > getNextRef > returns highest-version ref when decision has multiple considered artifacts
+ ✓ src/test/views/chain-navigator.test.ts > ChainNavigator > getNextRef > exhaustive type checking: all artifact types handled without throwing
+ ✓ src/test/views/chain-navigator.test.ts > ChainNavigator > getNextRef > uses explicit protocol reference fields (target/considered/appliesTo) — no inference
+ ✓ src/test/views/chain-navigator.test.ts > ChainNavigator > getNextRef > uses explicit protocol reference fields for patch — appliesTo
+ ✓ src/test/views/chain-navigator.test.ts > ChainNavigator > getPreviousRef > returns null when no predecessors exist in empty index
+ ✓ src/test/views/chain-navigator.test.ts > ChainNavigator > getPreviousRef > returns null when no predecessors exist for this specific ref
+ ✓ src/test/views/chain-navigator.test.ts > ChainNavigator > getPreviousRef > returns the single predecessor when one exists
+ ✓ src/test/views/chain-navigator.test.ts > ChainNavigator > getPreviousRef > returns deterministic predecessor (highest version) when multiple predecessors exist
+ ✓ src/test/views/chain-navigator.test.ts > ChainNavigator > buildReverseIndex > returns empty map for empty artifact list
+ ✓ src/test/views/chain-navigator.test.ts > ChainNavigator > buildReverseIndex > indexes critiqueB as predecessor of planA (via target field)
+ ✓ src/test/views/chain-navigator.test.ts > ChainNavigator > buildReverseIndex > indexes decisionC as predecessor of critiqueB (via considered field)
+ ✓ src/test/views/chain-navigator.test.ts > ChainNavigator > buildReverseIndex > indexes patchD as predecessor of decisionC (via appliesTo field)
+ ✓ src/test/views/chain-navigator.test.ts > ChainNavigator > buildReverseIndex > does not index planA as a predecessor (plan has no outgoing refs)
+ ✓ src/test/views/chain-navigator.test.ts > ChainNavigator > resolveForwardChain > halts traversal when circular reference is encountered
+ ✓ src/test/views/chain-navigator.test.ts > ChainNavigator > resolveForwardChain > returns empty array for terminal artifact (plan)
+ ✓ src/test/views/chain-navigator.test.ts > ChainNavigator > resolveForwardChain > returns null when referenced artifact is missing (graceful degradation)
+ ✓ src/test/views/chain-navigator.test.ts > ChainNavigator > resolveForwardChain > resolves full linear chain from patchD to planA
+ ✓ src/test/views/chain-navigator.test.ts > ChainNavigator > resolveForwardChain > respects maxHops limit
+ ✓ src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > lifecycle > creates webview panel on first show
+ ✓ src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > lifecycle > reveals existing panel on subsequent show
+ ✓ src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > lifecycle > cleans up panel on dispose
+ ✓ src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > lifecycle > handles panel disposal callback
+ ✓ src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > error handling > throws when artifact fetch fails
+ ✓ src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > Truncation to maxContextBytes > truncates to maxContextBytes
+ ✓ src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > Deterministic truncation > produces deterministic results (F-007)
+ ✓ src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > Per-file byte cap (F-007) — stat-check-and-skip semantics (WBS 15.3.x) > excludes oversized file (stat > maxBytesPerFile) — not truncated-and-included
+ ✓ src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > Per-file byte cap (F-007) — stat-check-and-skip semantics (WBS 15.3.x) > does not split multi-byte characters (F-007)
+ ✓ src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > F-002: Metadata field handling > does not populate metadata field on WorkspaceContextType
+ ✓ src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > F-006: Filesystem port injection > uses injected filesystem port
+ ✓ src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > Language inference > infers language from file extension
+ ✓ src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > File sorting and inclusion > includes files within context byte limit
+ ✓ src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > Error handling > skips unreadable files
+ ✓ src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > Context Capture Configuration (WBS 15.3.x) > Settings integration > passes settings.includeExtensions to discoverFiles
+ ✓ src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > Context Capture Configuration (WBS 15.3.x) > Settings integration > uses settings.maxFileSizeBytes to exclude oversized files
+ ✓ src/views/orchestration-progress-view.test.ts > OrchestrationProgressView > dispose (PROG-13.2-DISPOSE-1) > aborts stream consumption when disposed
+ ✓ src/views/orchestration-progress-view.test.ts > OrchestrationProgressView > dispose (PROG-13.2-DISPOSE-1) > cleans up all resources on dispose
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > error handling > handles navigation failure with error message
+Artifact navigation failed: Error: Failed to fetch artifact: Network error
+    at ArtifactViewerBase.show (/home/casey/projects/ai-collab/apps/extension/src/views/artifact-viewer-base.ts:52:13)
+
+ ✓ src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > error handling > handles navigation failure with error message
+ ✓ src/config/config-manager.test.ts > ConfigManager > getServiceUrl returns default when not configured
+ ✓ src/config/config-manager.test.ts > ConfigManager > getTimeout returns default when not configured
+ ✓ src/config/config-manager.test.ts > ConfigManager > getAutoRefresh returns default when not configured
+ ✓ src/config/config-manager.test.ts > ConfigManager > getMaxContextFiles returns default when not configured
+ ✓ src/config/config-manager.test.ts > ConfigManager > getServiceUrl returns configured value
+ ✓ src/config/config-manager.test.ts > ConfigManager > getTimeout returns configured value
+ ✓ src/config/config-manager.test.ts > ConfigManager > getAutoRefresh returns configured value
+ ✓ src/config/config-manager.test.ts > ConfigManager > getMaxContextFiles returns configured value
+ ✓ src/config/config-manager.test.ts > ConfigManager > getAll returns all configuration values
+ ✓ src/config/config-manager.test.ts > ConfigManager > onDidChangeConfiguration fires when settings change
+ ✓ src/config/config-manager.test.ts > ConfigManager > unsubscribe stops receiving events
+ ✓ src/config/config-manager.test.ts > ConfigManager > Orchestration Settings (WBS 11.3.3) > getOrchestrationTimeout > returns valid timeout within range
+ ✓ src/config/config-manager.test.ts > ConfigManager > Orchestration Settings (WBS 11.3.3) > getOrchestrationTimeout > throws on timeout below minimum (F-004)
+ ✓ src/config/config-manager.test.ts > ConfigManager > Orchestration Settings (WBS 11.3.3) > getOrchestrationTimeout > throws on timeout above maximum (F-004)
+ ✓ src/config/config-manager.test.ts > ConfigManager > Orchestration Settings (WBS 11.3.3) > getMaxContextBytes > returns valid byte count within range
+ ✓ src/config/config-manager.test.ts > ConfigManager > Orchestration Settings (WBS 11.3.3) > getMaxContextBytes > throws on bytes below minimum (F-004)
+ ✓ src/config/config-manager.test.ts > ConfigManager > Orchestration Settings (WBS 11.3.3) > getMaxContextBytes > throws on bytes above maximum (F-004)
+ ✓ src/config/config-manager.test.ts > ConfigManager > Orchestration Settings (WBS 11.3.3) > getMaxBytesPerFile > returns valid byte count within range
+ ✓ src/config/config-manager.test.ts > ConfigManager > Orchestration Settings (WBS 11.3.3) > getMaxBytesPerFile > throws on bytes below minimum (F-004)
+ ✓ src/config/config-manager.test.ts > ConfigManager > Orchestration Settings (WBS 11.3.3) > getDefaultProviders > returns valid provider assignments
+ ✓ src/config/config-manager.test.ts > ConfigManager > Orchestration Settings (WBS 11.3.3) > getDefaultProviders > throws on missing vendor (F-010)
+ ✓ src/config/config-manager.test.ts > ConfigManager > Orchestration Settings (WBS 11.3.3) > getDefaultProviders > throws on missing name (F-010)
+ ✓ src/config/config-manager.test.ts > ConfigManager > Orchestration Settings (WBS 11.3.3) > getDefaultModelConfig > returns valid model config
+ ✓ src/config/config-manager.test.ts > ConfigManager > Orchestration Settings (WBS 11.3.3) > getDefaultModelConfig > throws on invalid temperature (F-004)
+ ✓ src/config/config-manager.test.ts > ConfigManager > Orchestration Settings (WBS 11.3.3) > getDefaultModelConfig > throws on negative temperature (F-004)
+ ✓ src/config/config-manager.test.ts > ConfigManager > Orchestration Settings (WBS 11.3.3) > getDefaultModelConfig > throws on invalid maxTokens (F-004)
+ ✓ src/config/config-manager.test.ts > ConfigManager > Orchestration Settings (WBS 11.3.3) > F-001: getObject implementation > returns deep copy to prevent mutation
+ ✓ src/config/config-manager.test.ts > ConfigManager > Context Settings (WBS 15.3.x) > getContextSettings > returns defaults when no values saved
+ ✓ src/config/config-manager.test.ts > ConfigManager > Context Settings (WBS 15.3.x) > getContextSettings > uses saved include extensions
+ ✓ src/config/config-manager.test.ts > ConfigManager > Context Settings (WBS 15.3.x) > getContextSettings > filters out invalid extensions missing leading dot
+ ✓ src/config/config-manager.test.ts > ConfigManager > Context Settings (WBS 15.3.x) > getContextSettings > falls back to defaults when all extensions are invalid
+ ✓ src/config/config-manager.test.ts > ConfigManager > Context Settings (WBS 15.3.x) > getContextSettings > uses saved captureTimeoutMs
+ ✓ src/config/config-manager.test.ts > ConfigManager > Context Settings (WBS 15.3.x) > onContextSettingsChanged > fires when CONTEXT_CAPTURE_TIMEOUT_MS key changes
+ ✓ src/config/config-manager.test.ts > ConfigManager > Context Settings (WBS 15.3.x) > onContextSettingsChanged > fires when CONTEXT_INCLUDE_EXTENSIONS key changes
+ ✓ src/config/config-manager.test.ts > ConfigManager > Context Settings (WBS 15.3.x) > onContextSettingsChanged > does not fire for unrelated key changes
+ ✓ src/config/config-manager.test.ts > ConfigManager > Context Settings (WBS 15.3.x) > onContextSettingsChanged > passes current settings to listener
+ ✓ src/views/orchestration-progress-view.test.ts > OrchestrationProgressView > retry (PROG-13.2-RETRY-2) > aborts existing stream before starting new one
+ ✓ src/views/orchestration-form-view.test.ts > OrchestrationFormView > should create webview panel with correct options
+ ✓ src/views/orchestration-form-view.test.ts > OrchestrationFormView > should validate problem description is required
+ ✓ src/views/orchestration-form-view.test.ts > OrchestrationFormView > should call OrchestrationService.startOrchestration on submit (ORC-PROVIDER-ASSIGN-1)
+ ✓ src/views/orchestration-form-view.test.ts > OrchestrationFormView > should use WorkspaceContextBuilder.build for content reads (not direct fs)
+ ✓ src/views/orchestration-form-view.test.ts > OrchestrationFormView > should generate HTML with CSP nonce (ORC-CSP-NONCE-1)
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > accepts valid refresh message
+Artifact refresh failed: TypeError: Cannot read properties of undefined (reading 'ok')
+    at ArtifactViewerBase.show (/home/casey/projects/ai-collab/apps/extension/src/views/artifact-viewer-base.ts:51:17)
+
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects message with missing kind field
+Invalid artifact webview message: { artifactId: 'test-002' }
+
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects message with missing required field (artifactId)
+Invalid artifact webview message: { kind: 'navigate' }
+
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects navigate message missing version field (14.1.3-nav-no-version)
+Invalid artifact webview message: { kind: 'navigate', artifactId: 'test-002' }
+
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects message with extra fields (14.1.3-nav-extra-field)
+Invalid artifact webview message: {
+  kind: 'navigate',
+  artifactId: 'test-002',
+  version: 1,
+  extra: 'field'
+}
+
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects message with wrong type for field
+Invalid artifact webview message: { kind: 'navigate', artifactId: 123 }
+
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects null message
+Invalid artifact webview message: null
+
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects non-object message
+Invalid artifact webview message: string message
+
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects message with unknown kind
+Invalid artifact webview message: { kind: 'unknown' }
+
+ ✓ src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > accepts valid navigate message with version (14.1.3-nav-valid)
+ ✓ src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > accepts valid refresh message
+ ✓ src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects message with missing kind field
+ ✓ src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects message with missing required field (artifactId)
+ ✓ src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects navigate message missing version field (14.1.3-nav-no-version)
+ ✓ src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects message with extra fields (14.1.3-nav-extra-field)
+ ✓ src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects message with wrong type for field
+ ✓ src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects null message
+ ✓ src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects non-object message
+ ✓ src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects message with unknown kind
+ ✓ src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > version-based retrieval (14.1.3) > show(artifactId, version) calls getArtifactVersion not getArtifact (14.1.3-inv6)
+ ✓ src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > version-based retrieval (14.1.3) > show(artifactId) without version calls getArtifact not getArtifactVersion (14.1.3-no-version)
+ ✓ src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > version-based retrieval (14.1.3) > calls listSessionArtifacts with artifact.sessionId after fetch (14.1.3-list-session)
+ ✓ src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > version-based retrieval (14.1.3) > knownRefs undefined when listSessionArtifacts fails (14.1.3-list-fail-degrade)
+ ✓ src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > version-based retrieval (14.1.3) > knownRefs built from session artifacts when list succeeds (14.1.3-knownrefs-built)
+ ✓ src/views/orchestration-progress-view.test.ts > OrchestrationProgressView > retry (PROG-13.2-RETRY-2) > handles retry from webview message
+ ✓ src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > version state and refresh (14.1.4) > show(artifactId, 2) stores currentVersion=2 — refresh reloads same version (14.1.4-state-refresh)
+ ✓ src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > version state and refresh (14.1.4) > refresh does nothing when no artifact has been shown yet (14.1.4-refresh-noop)
+ ✓ src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > version state and refresh (14.1.4) > versionOptions filtered by artifactId and sorted ascending (14.1.4-version-filter-sort)
+ ✓ src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > version state and refresh (14.1.4) > versionOptions degrades to single entry when listSessionArtifacts fails (14.1.4-version-degrade)
+ ✓ src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > version state and refresh (14.1.4) > navigate message calls show(artifactId, version) with version from message (14.1.4-nav-with-version)
+ ✓ src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > artifact rendering > renders plan artifact
+ ✓ src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > artifact rendering > renders critique artifact
+ ✓ src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > artifact rendering > renders decision artifact
+ ✓ src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > artifact rendering > renders patch artifact
+ ✓ src/test/views/session-detail-view.test.ts > SessionDetailView > showWebview > should create new panel for new session (12.2.1-panel-creation)
+ ✓ src/test/views/session-detail-view.test.ts > SessionDetailView > showWebview > should reveal existing panel if already open (12.2.1-panel-reuse)
+ ✓ src/test/views/session-detail-view.test.ts > SessionDetailView > showWebview > should fetch session data (12.2.1-data-fetch)
+ ✓ src/test/views/session-detail-view.test.ts > SessionDetailView > showWebview > should render error state on API error (12.2.1-error-display)
+ ✓ src/test/views/session-detail-view.test.ts > SessionDetailView > showWebview > should enforce CSP in generated HTML (12.2.1-csp-test)
+ ✓ src/test/views/session-detail-view.test.ts > SessionDetailView > showWebview > should cap artifacts at 200 for performance
+ ✓ src/test/views/session-detail-view.test.ts > SessionDetailView > webview message handling > should handle closeSession message (12.2.1-close-test)
+ ✓ src/test/views/session-detail-view.test.ts > SessionDetailView > webview message handling > should handle refresh message (12.2.1-refresh-test)
+ ✓ src/test/views/session-detail-view.test.ts > SessionDetailView > webview message handling > should reject invalid messages (12.2.1-invalid-message-test)
+ ✓ src/test/views/session-detail-view.test.ts > SessionDetailView > artifact list rendering > should sort artifacts by createdAt ascending (12.2.2-ordering-test)
+ ✓ src/views/orchestration-progress-view.test.ts > OrchestrationProgressView > stream consumption > transitions to disconnected on stream error without abort
+ ✓ src/views/orchestration-progress-view.test.ts > OrchestrationProgressView > stream consumption > handles done event and completes stream
+ ✓ src/api/session-client.test.ts > SessionClient > createSession > creates a new session successfully
+ ✓ src/api/session-client.test.ts > SessionClient > createSession > returns error on server failure
+ ✓ src/api/session-client.test.ts > SessionClient > getSession > retrieves session by ID (SESSION-CLIENT-ID-1)
+ ✓ src/api/session-client.test.ts > SessionClient > getSession > returns validation error for empty session ID
+ ✓ src/api/session-client.test.ts > SessionClient > getSession > returns NOT_FOUND for non-existent session (SESSION-CLIENT-NOT-FOUND-1)
+ ✓ src/api/session-client.test.ts > SessionClient > listSessions > lists all sessions successfully
+ ✓ src/api/session-client.test.ts > SessionClient > listSessions > returns empty array when no sessions exist
+ ✓ src/api/session-client.test.ts > SessionClient > closeSession > closes a session successfully
+ ✓ src/api/session-client.test.ts > SessionClient > closeSession > returns validation error for empty session ID
+ ✓ src/api/session-client.test.ts > SessionClient > closeSession > returns CONFLICT for already closed session (SESSION-CLIENT-CONFLICT-1)
+ ✓ src/api/session-client.test.ts > SessionClient > validation tests (SESSION-CLIENT-VALIDATION-1) > validates all session ID inputs
+ ✓ src/api/http-client.test.ts > HttpClient > constructor > validates baseURL (HTTP-CLIENT-URL-1)
+ ✓ src/api/http-client.test.ts > HttpClient > constructor > throws on invalid baseURL
+ ✓ src/api/http-client.test.ts > HttpClient > envelope parsing (HTTP-CLIENT-ENV-1) > parses valid OkEnvelope
+ ✓ src/api/http-client.test.ts > HttpClient > envelope parsing (HTTP-CLIENT-ENV-1) > returns error for invalid envelope shape
+ ✓ src/api/http-client.test.ts > HttpClient > envelope parsing (HTTP-CLIENT-ENV-1) > returns error for envelope with wrong data schema
+ ✓ src/api/http-client.test.ts > HttpClient > error envelope parsing (UF-4 priority order) > trusts ErrEnvelope.errorCode when present (HTTP-CLIENT-400-1)
+ ✓ src/api/http-client.test.ts > HttpClient > error envelope parsing (UF-4 priority order) > maps status code when no envelope present (HTTP-CLIENT-404-1)
+ ✓ src/api/http-client.test.ts > HttpClient > error envelope parsing (UF-4 priority order) > maps 409 to CONFLICT (HTTP-CLIENT-409-1)
+ ✓ src/api/http-client.test.ts > HttpClient > error envelope parsing (UF-4 priority order) > maps 500 to INTERNAL_ERROR (HTTP-CLIENT-500-1)
+ ✓ src/api/http-client.test.ts > HttpClient > error envelope parsing (UF-4 priority order) > maps 504 to ORCHESTRATION_TIMEOUT
+ ✓ src/api/artifact-client.test.ts > ArtifactClient > getArtifact > retrieves artifact by ID successfully
+ ✓ src/api/artifact-client.test.ts > ArtifactClient > getArtifact > returns validation error for empty artifact ID
+ ✓ src/api/artifact-client.test.ts > ArtifactClient > getArtifact > returns NOT_FOUND for non-existent artifact
+ ✓ src/api/artifact-client.test.ts > ArtifactClient > getArtifact > handles discriminated union artifacts (plan)
+ ✓ src/api/artifact-client.test.ts > ArtifactClient > getArtifactVersion > retrieves artifact by ID and version — calls correct URL path (14.1.3-url-path)
+ ✓ src/api/artifact-client.test.ts > ArtifactClient > getArtifactVersion > returns validation error for empty artifactId without fetching (14.1.3-empty-id)
+ ✓ src/api/artifact-client.test.ts > ArtifactClient > getArtifactVersion > returns validation error for version=0 without fetching (14.1.3-version-zero)
+ ✓ src/api/artifact-client.test.ts > ArtifactClient > getArtifactVersion > returns validation error for negative version without fetching (14.1.3-version-negative)
+ ✓ src/api/artifact-client.test.ts > ArtifactClient > getArtifactVersion > handles NOT_FOUND for non-existent version (14.1.3-not-found)
+ ✓ src/api/artifact-client.test.ts > ArtifactClient > listSessionArtifacts > lists artifacts for a session successfully
+ ✓ src/api/artifact-client.test.ts > ArtifactClient > listSessionArtifacts > returns validation error for empty session ID
+ ✓ src/api/artifact-client.test.ts > ArtifactClient > listSessionArtifacts > returns empty array when session has no artifacts
+ ✓ src/api/artifact-client.test.ts > ArtifactClient > listArtifacts > lists all artifacts successfully
+ ✓ src/api/artifact-client.test.ts > ArtifactClient > listArtifacts > returns empty array when no artifacts exist
+ ✓ src/api/orchestration-client.test.ts > OrchestrationClient > startOrchestrationSync > starts orchestration successfully
+ ✓ src/api/orchestration-client.test.ts > OrchestrationClient > startOrchestrationSync > returns validation error for empty session ID
+ ✓ src/api/orchestration-client.test.ts > OrchestrationClient > startOrchestrationSync > returns error on service failure
+ ✓ src/api/orchestration-client.test.ts > OrchestrationClient > startOrchestrationSync > returns 503 error for provider unavailable (ORCH-CLIENT-503-1)
+ ✓ src/api/orchestration-client.test.ts > OrchestrationClient > startOrchestrationSync > returns 504 timeout error (ORCH-CLIENT-504-1)
+ ✓ src/api/orchestration-client.test.ts > OrchestrationClient > startOrchestrationSSE (SSE-CLIENT-RUNTIME-1, UF-1) > streams orchestration events using fetch ReadableStream
+ ✓ src/api/orchestration-client.test.ts > OrchestrationClient > startOrchestrationSSE (SSE-CLIENT-RUNTIME-1, UF-1) > yields error event for validation failure
+ ✓ src/api/orchestration-client.test.ts > OrchestrationClient > startOrchestrationSSE (SSE-CLIENT-RUNTIME-1, UF-1) > handles SSE connection failure gracefully
+ ✓ src/api/orchestration-client.test.ts > OrchestrationClient > startOrchestrationSSE (SSE-CLIENT-RUNTIME-1, UF-1) > handles network errors during streaming
+ ✓ src/api/orchestration-client.test.ts > OrchestrationClient > startOrchestrationSSE (SSE-CLIENT-RUNTIME-1, UF-1) > processes heartbeat events
+ ✓ src/api/orchestration-client.test.ts > OrchestrationClient > startOrchestrationSSE (SSE-CLIENT-RUNTIME-1, UF-1) > stops iteration on done event
+ ✓ src/api/orchestration-client.test.ts > OrchestrationClient > startOrchestrationSSE (SSE-CLIENT-RUNTIME-1, UF-1) > accepts AbortSignal and cancels fetch when aborted (PROG-13.2-ABORT-1)
+ ✓ src/api/orchestration-client.test.ts > OrchestrationClient > startOrchestrationSSE (SSE-CLIENT-RUNTIME-1, UF-1) > works without AbortSignal (backward compatible)
+ ✓ src/api/orchestration-client.test.ts > OrchestrationClient > listFlows > should return validation error for empty sessionId (13.4.x-flow-list-validation)
+ ✓ src/api/orchestration-client.test.ts > OrchestrationClient > listFlows > should handle API error (13.4.x-flow-list-error)
+ ✓ src/api/orchestration-client.test.ts > OrchestrationClient > getFlow > should return validation error for empty flowId (13.4.x-flow-detail-validation)
+ ✓ src/api/orchestration-client.test.ts > OrchestrationClient > getFlow > should handle NOT_FOUND error (13.4.x-flow-detail-not-found)
+ ✓ src/api/http-client.test.ts > HttpClient > retry logic (HTTP-CLIENT-RETRY-1, UF-3) > retries on 503 up to maxAttempts 303ms
+ ✓ src/test/components/hunk-selector.test.ts > HunkSelector > initial state > PATCH-REVIEW-FILE-1: all files and hunks selected by default
+ ✓ src/test/components/hunk-selector.test.ts > HunkSelector > initial state > isFileAccepted returns true when all hunks selected
+ ✓ src/test/components/hunk-selector.test.ts > HunkSelector > initial state > getSummary reports all hunks selected initially
+ ✓ src/test/components/hunk-selector.test.ts > HunkSelector > initial state > initializes correctly for multi-file patch
+ ✓ src/test/components/hunk-selector.test.ts > HunkSelector > toggleFile > PATCH-REVIEW-FILE-1: toggleFile deselects all hunks when all are selected
+ ✓ src/test/components/hunk-selector.test.ts > HunkSelector > toggleFile > toggleFile selects all hunks when none are selected
+ ✓ src/test/components/hunk-selector.test.ts > HunkSelector > toggleFile > toggleFile selects all hunks when only some are selected
+ ✓ src/test/components/hunk-selector.test.ts > HunkSelector > toggleFile > does nothing for unknown file path
+ ✓ src/test/components/hunk-selector.test.ts > HunkSelector > toggleHunk > PATCH-REVIEW-HUNK-1: toggles a specific hunk independently
+ ✓ src/test/components/hunk-selector.test.ts > HunkSelector > toggleHunk > toggleHunk re-selects a deselected hunk
+ ✓ src/test/components/hunk-selector.test.ts > HunkSelector > toggleHunk > does nothing for unknown file path
+ ✓ src/test/components/hunk-selector.test.ts > HunkSelector > getSelectedHunks > returns a copy that does not reflect later mutations
+ ✓ src/test/components/hunk-selector.test.ts > HunkSelector > getSelectedHunks > returns correct initial selection for all files
+ ✓ src/test/components/hunk-selector.test.ts > HunkSelector > getSelectedHunks > reflects toggleHunk changes in subsequent call
+ ✓ src/test/components/hunk-selector.test.ts > HunkSelector > getSummary > returns correct counts after deselecting one hunk
+ ✓ src/test/components/hunk-selector.test.ts > HunkSelector > getSummary > returns 0 selected files when all hunks deselected
+ ✓ src/test/components/hunk-selector.test.ts > HunkSelector > getSummary > multi-file: tracks per-file selection accurately
+ ✓ src/test/views/html-renderer.test.ts > HTML Renderer > renderCompletionHtml > renders completion HTML with CSP meta tag
+ ✓ src/test/views/html-renderer.test.ts > HTML Renderer > renderCompletionHtml > escapes protocol-derived strings
+ ✓ src/test/views/html-renderer.test.ts > HTML Renderer > renderCompletionHtml > handles missing usage with null guard
+ ✓ src/test/views/html-renderer.test.ts > HTML Renderer > renderCompletionHtml > sorts artifacts in correct order
+ ✓ src/test/views/html-renderer.test.ts > HTML Renderer > renderPartialHtml > renders partial failure HTML with error guidance
+ ✓ src/test/views/html-renderer.test.ts > HTML Renderer > renderPartialHtml > escapes error messages and details
+ ✓ src/test/views/html-renderer.test.ts > HTML Renderer > renderPartialHtml > handles failed status with zero artifacts
+ ✓ src/test/views/html-renderer.test.ts > HTML Renderer > renderPartialHtml > handles missing errors array with null guard
+ ✓ src/test/views/filter-component.test.ts > FilterComponent > FILTER-TYPE-ENUM-1: Filter uses ArtifactTypeValue enum values > default filter includes all 4 artifact types
+ ✓ src/test/views/filter-component.test.ts > FilterComponent > FILTER-TYPE-ENUM-1: Filter uses ArtifactTypeValue enum values > all 4 enum values are present: plan, critique, decision, patch
+ ✓ src/test/views/filter-component.test.ts > FilterComponent > applyFilter > calls onFilterChange callback with updated types
+ ✓ src/test/views/filter-component.test.ts > FilterComponent > applyFilter > updates the active filter
+ ✓ src/test/views/filter-component.test.ts > FilterComponent > applyFilter > persists the new filter via filterState.save
+ ✓ src/test/views/filter-component.test.ts > FilterComponent > isTypeIncluded > returns true for types in the active filter
+ ✓ src/test/views/filter-component.test.ts > FilterComponent > isTypeIncluded > returns false for types not in the active filter
+ ✓ src/test/views/filter-component.test.ts > FilterComponent > isTypeIncluded > returns false for all types after clearAll
+ ✓ src/test/views/filter-component.test.ts > FilterComponent > selectAll > results in all 4 types being included
+ ✓ src/test/views/filter-component.test.ts > FilterComponent > selectAll > calls onFilterChange when selecting all
+ ✓ src/test/views/filter-component.test.ts > FilterComponent > clearAll > results in empty filter set
+ ✓ src/test/views/filter-component.test.ts > FilterComponent > clearAll > calls onFilterChange with empty set
+ ✓ src/test/views/filter-component.test.ts > FilterComponent > initialize > loads persisted state and calls onFilterChange
+ ✓ src/test/views/filter-component.test.ts > FilterComponent > initialize > updates internal active filter from persisted state
+ ✓ src/test/views/filter-component.test.ts > FilterComponent > getActiveFilter returns a copy > mutating the returned set does not affect the internal state
+ ✓ src/test/views/filter-component.test.ts > FilterComponent > Performance: filter 500+ artifacts > isTypeIncluded runs for 500+ checks in under 100ms
+ ✓ src/test/views/filter-component.test.ts > FilterComponent > Performance: filter 500+ artifacts > applyFilter on 500 consecutive updates completes in under 100ms
+ ✓ src/api/validation.test.ts > validation > validateSessionId > returns null for valid session ID
+ ✓ src/api/validation.test.ts > validation > validateSessionId > returns error for empty session ID
+ ✓ src/api/validation.test.ts > validation > validateSessionId > returns error for whitespace-only session ID
+ ✓ src/api/validation.test.ts > validation > validateArtifactId > returns null for valid artifact ID
+ ✓ src/api/validation.test.ts > validation > validateArtifactId > returns error for empty artifact ID
+ ✓ src/api/validation.test.ts > validation > validateArtifactId > returns error for whitespace-only artifact ID
+ ✓ src/api/validation.test.ts > validation > validateFlowId > returns null for valid flow ID (13.4.x-flow-id-valid)
+ ✓ src/api/validation.test.ts > validation > validateFlowId > returns error for empty flow ID (13.4.x-flow-id-empty)
+ ✓ src/api/validation.test.ts > validation > validateFlowId > returns error for whitespace-only flow ID (13.4.x-flow-id-whitespace)
+ ✓ src/api/validation.test.ts > validation > validateVersion > returns true for positive integers (14.1.3-version-valid)
+ ✓ src/api/validation.test.ts > validation > validateVersion > returns false for zero (14.1.3-version-zero)
+ ✓ src/api/validation.test.ts > validation > validateVersion > returns false for negative integers (14.1.3-version-negative)
+ ✓ src/api/validation.test.ts > validation > validateVersion > returns false for non-integer numbers (14.1.3-version-float)
+ ✓ src/api/validation.test.ts > validation > validateVersion > returns false for non-finite numbers (14.1.3-version-nonfinite)
+ ✓ src/api/validation.test.ts > validation > validateVersion > returns false for non-number types (14.1.3-version-type)
+ ✓ src/api/validation.test.ts > validation > validateVersionInput > returns null for valid positive integer (14.1.3-versioninput-valid)
+ ✓ src/api/validation.test.ts > validation > validateVersionInput > returns error for zero (14.1.3-versioninput-zero)
+ ✓ src/api/validation.test.ts > validation > validateVersionInput > returns error for negative (14.1.3-versioninput-negative)
+ ✓ src/api/validation.test.ts > validation > validateVersionInput > returns error for float (14.1.3-versioninput-float)
+ ✓ src/api/validation.test.ts > validation > validateBaseUrl > returns null for valid URLs
+ ✓ src/api/validation.test.ts > validation > validateBaseUrl > returns error message for invalid URLs
+ ✓ src/api/validation.test.ts > validation > validateBaseUrl > returns error for empty URL
+ ✓ src/test/views/chain-visualization.test.ts > renderChainVisualization > returns empty string for empty chain
+ ✓ src/test/views/chain-visualization.test.ts > renderChainVisualization > renders a node for each artifact in the chain
+ ✓ src/test/views/chain-visualization.test.ts > renderChainVisualization > applies chain-node--current class only to the current artifact
+ ✓ src/test/views/chain-visualization.test.ts > renderChainVisualization > does not apply chain-node--current to non-current nodes
+ ✓ src/test/views/chain-visualization.test.ts > renderChainVisualization > renders correct data-artifact-id attribute for each node
+ ✓ src/test/views/chain-visualization.test.ts > renderChainVisualization > renders correct data-artifact-version attribute for each node
+ ✓ src/test/views/chain-visualization.test.ts > renderChainVisualization > renders both data attributes on each node for navigate payload construction
+ ✓ src/test/views/chain-visualization.test.ts > renderChainVisualization > renders separator arrows between nodes but not after the last node
+ ✓ src/test/views/chain-visualization.test.ts > renderChainVisualization > renders artifact type labels for each node
+ ✓ src/test/views/chain-visualization.test.ts > renderChainVisualization > renders version number for each node
+ ✓ src/test/views/chain-visualization.test.ts > renderChainVisualization > escapes HTML in artifact IDs (XSS prevention)
+ ✓ src/test/views/chain-visualization.test.ts > renderChainVisualization > escapes HTML in artifact type labels (XSS prevention)
+ ✓ src/test/views/chain-visualization.test.ts > renderChainVisualization > renders a single-node chain without arrows
+ ✓ src/test/views/chain-visualization.test.ts > renderChainVisualization > sets aria-current="true" only on the current node
+ ✓ src/test/views/chain-visualization.test.ts > renderChainVisualization > wraps output in nav element with aria-label
+ ✓ src/test/views/chain-visualization.test.ts > renderChainVisualization > renders chain-node as button elements (not divs or anchors)
+ ✓ src/test/views/chain-visualization.test.ts > renderChainVisualization > version is interpolated as number without HTML escaping
+ ✓ src/test/views/chain-visualization.test.ts > renderChainVisualization > does not contain onclick attributes (CSP compliance)
+ ✓ src/components/flow-history-renderer.test.ts > Flow History Renderer > renderFlowHistorySection > should render empty state when no flows (13.4.x-history-empty)
+ ✓ src/components/flow-history-renderer.test.ts > Flow History Renderer > renderFlowHistorySection > should render single flow (13.4.x-history-single)
+ ✓ src/components/flow-history-renderer.test.ts > Flow History Renderer > renderFlowHistorySection > should render multiple flows (13.4.x-history-multiple)
+ ✓ src/components/flow-history-renderer.test.ts > Flow History Renderer > renderFlowHistorySection > should disable re-run button for running flows (13.4.x-history-running-disabled)
+ ✓ src/components/flow-history-renderer.test.ts > Flow History Renderer > renderFlowHistorySection > should enable re-run button for completed flows (13.4.x-history-completed-enabled)
+ ✓ src/components/flow-history-renderer.test.ts > Flow History Renderer > renderFlowHistorySection > should handle missing optional fields (13.4.x-history-optional-fields)
+ ✓ src/components/flow-history-renderer.test.ts > Flow History Renderer > renderFlowHistorySection > should escape HTML in user content (13.4.x-history-xss)
+ ✓ src/components/flow-history-renderer.test.ts > Flow History Renderer > renderFlowHistorySection > should not use inline styles (13.4.x-history-no-inline-styles)
+ ✓ src/components/flow-history-renderer.test.ts > Flow History Renderer > renderFlowHistorySection > should render artifact count with correct pluralization (13.4.x-history-pluralization)
+ ✓ src/components/flow-history-renderer.test.ts > Flow History Renderer > getFlowHistoryCss > should return CSS rules (13.4.x-history-css)
+ ✓ src/components/flow-history-renderer.test.ts > Flow History Renderer > getFlowHistoryCss > should use VS Code CSS variables (13.4.x-history-css-vars)
+ ✓ src/errors/error-messages.test.ts > error-messages > getUserMessage > returns message for VALIDATION_ERROR
+ ✓ src/errors/error-messages.test.ts > error-messages > getUserMessage > returns message for NOT_FOUND
+ ✓ src/errors/error-messages.test.ts > error-messages > getUserMessage > includes resource ID for NOT_FOUND errors
+ ✓ src/errors/error-messages.test.ts > error-messages > getUserMessage > does not truncate short IDs
+ ✓ src/errors/error-messages.test.ts > error-messages > getUserMessage > returns message for CONFLICT
+ ✓ src/errors/error-messages.test.ts > error-messages > getUserMessage > returns message for SESSION_CLOSED
+ ✓ src/errors/error-messages.test.ts > error-messages > getUserMessage > returns message for INTERNAL_ERROR
+ ✓ src/errors/error-messages.test.ts > error-messages > getUserMessage > returns message for PROVIDER_UNAVAILABLE
+ ✓ src/errors/error-messages.test.ts > error-messages > getUserMessage > returns message for ORCHESTRATION_TIMEOUT
+ ✓ src/errors/error-messages.test.ts > error-messages > getUserMessage > returns message without operation prefix when operation not provided
+ ✓ src/errors/error-messages.test.ts > error-messages > getUserMessage > handles all protocol error codes
+ ✓ src/errors/error-messages.test.ts > error-messages > isRetryable > returns true for INTERNAL_ERROR
+ ✓ src/errors/error-messages.test.ts > error-messages > isRetryable > returns true for ORCHESTRATION_TIMEOUT
+ ✓ src/errors/error-messages.test.ts > error-messages > isRetryable > returns false for VALIDATION_ERROR
+ ✓ src/errors/error-messages.test.ts > error-messages > isRetryable > returns false for NOT_FOUND
+ ✓ src/errors/error-messages.test.ts > error-messages > isRetryable > returns false for CONFLICT
+ ✓ src/errors/error-messages.test.ts > error-messages > isRetryable > returns false for SESSION_CLOSED
+ ✓ src/errors/error-messages.test.ts > error-messages > isRetryable > returns false for PROVIDER_UNAVAILABLE
+ ✓ src/errors/error-messages.test.ts > error-messages > isRetryable > returns false for all other error codes
+ ✓ src/views/progress-connection-state.test.ts > ProgressConnectionState > PROG-13.2-DISC-1: Disconnected terminal state > transitions from initializing to disconnected
+ ✓ src/views/progress-connection-state.test.ts > ProgressConnectionState > PROG-13.2-DISC-1: Disconnected terminal state > prevents transition from disconnected to any other state
+ ✓ src/views/progress-connection-state.test.ts > ProgressConnectionState > PROG-13.2-DISC-1: Disconnected terminal state > marks disconnected as terminal
+ ✓ src/views/progress-connection-state.test.ts > ProgressConnectionState > Valid transitions > allows initializing -> connected
+ ✓ src/views/progress-connection-state.test.ts > ProgressConnectionState > Valid transitions > allows initializing -> disconnected
+ ✓ src/views/progress-connection-state.test.ts > ProgressConnectionState > Valid transitions > allows connected -> disconnected
+ ✓ src/views/progress-connection-state.test.ts > ProgressConnectionState > Valid transitions > allows no-op transitions (same state)
+ ✓ src/views/progress-connection-state.test.ts > ProgressConnectionState > Invalid transitions > prevents connected -> initializing
+ ✓ src/views/progress-connection-state.test.ts > ProgressConnectionState > Invalid transitions > prevents disconnected -> connected
+ ✓ src/views/progress-connection-state.test.ts > ProgressConnectionState > Invalid transitions > prevents disconnected -> initializing
+ ✓ src/views/progress-connection-state.test.ts > ProgressConnectionState > Reset functionality > resets to initializing state (for retry)
+ ✓ src/views/progress-connection-state.test.ts > ProgressConnectionState > Reset functionality > allows normal flow after reset
+ ✓ src/views/progress-connection-state.test.ts > ProgressConnectionState > Initial state > defaults to initializing
+ ✓ src/views/progress-connection-state.test.ts > ProgressConnectionState > Initial state > accepts custom initial state
+ ✓ src/views/progress-connection-state.test.ts > ProgressConnectionState > State queries > correctly identifies terminal state
+ ✓ src/views/progress-connection-state.test.ts > ProgressConnectionState > State queries > provides current state
+ ✓ src/test/commands/apply-patch.test.ts > applyPatchCommand > PATCH-BACKUP-CREATE-1: creates backup before applying when setting enabled
+ ✓ src/test/commands/apply-patch.test.ts > applyPatchCommand > PATCH-CONFLICT-DIALOG-1: shows conflict dialog when conflicts detected
+ ✓ src/test/commands/apply-patch.test.ts > applyPatchCommand > user abort stops application
+ ✓ src/test/commands/apply-patch.test.ts > applyPatchCommand > PATCH-APPLY-ERROR-NOT-FOUND-1: shows error notification on apply failure
+ ✓ src/test/commands/apply-patch.test.ts > applyPatchCommand > aborts if backup creation fails
+ ✓ src/test/commands/apply-patch.test.ts > applyPatchCommand > shows success notification on successful apply
+ ✓ src/test/fixtures.test.ts > createSessionFixture > should create valid Session with default values
+ ✓ src/test/fixtures.test.ts > createSessionFixture > should accept overrides
+ ✓ src/test/fixtures.test.ts > createPlanFixture > should create valid Plan artifact
+ ✓ src/test/fixtures.test.ts > createPlanFixture > should accept overrides
+ ✓ src/test/fixtures.test.ts > createCritiqueFixture > should create valid Critique artifact
+ ✓ src/test/fixtures.test.ts > createCritiqueFixture > should have valid finding structure
+ ✓ src/test/fixtures.test.ts > createDecisionFixture > should create valid Decision artifact
+ ✓ src/test/fixtures.test.ts > createDecisionFixture > should reference multiple artifacts
+ ✓ src/test/fixtures.test.ts > createPatchFixture > should create valid Patch artifact
+ ✓ src/test/fixtures.test.ts > createPatchFixture > should have valid hunk structure
+ ✓ src/test/fixtures.test.ts > createArtifactFixture > should create Plan by default
+ ✓ src/test/fixtures.test.ts > createArtifactFixture > should create specified artifact type
+ ✓ src/test/fixtures.test.ts > createArtifactFixture > should pass overrides to specific fixture creator
+ ✓ src/errors/error-display.test.ts > error-display > displayError > displays VALIDATION_ERROR with info severity
+ ✓ src/errors/error-display.test.ts > error-display > displayError > displays NOT_FOUND with warning severity
+ ✓ src/errors/error-display.test.ts > error-display > displayError > displays INTERNAL_ERROR with error severity
+ ✓ src/errors/error-display.test.ts > error-display > displayError > shows retry button for retryable errors with retry action
+ ✓ src/errors/error-display.test.ts > error-display > displayError > does not show retry button for non-retryable errors
+ ✓ src/errors/error-display.test.ts > error-display > displayError > does not show retry button when no retry action provided
+ ✓ src/errors/error-display.test.ts > error-display > displayError > invokes retry action when user clicks Retry
+ ✓ src/errors/error-display.test.ts > error-display > displayError > shows output channel when user clicks Details
+ ✓ src/errors/error-display.test.ts > error-display > displayError > handles all error codes with correct severity
+ ✓ src/test/utils/hunk-calculator.test.ts > hunk-calculator > calculateLineOffset > returns 0 when currentIndex is 0 (no prior hunks)
+ ✓ src/test/utils/hunk-calculator.test.ts > hunk-calculator > calculateLineOffset > returns offset after first hunk that adds 2 lines
+ ✓ src/test/utils/hunk-calculator.test.ts > hunk-calculator > calculateLineOffset > returns cumulative offset after two hunks
+ ✓ src/test/utils/hunk-calculator.test.ts > hunk-calculator > calculateLineOffset > handles hunks that remove lines
+ ✓ src/test/utils/hunk-calculator.test.ts > hunk-calculator > calculateLineOffset > handles single hunk that adds lines
+ ✓ src/test/utils/hunk-calculator.test.ts > hunk-calculator > adjustHunkStartLine > adjusts both oldRange and newRange start by offset
+ ✓ src/test/utils/hunk-calculator.test.ts > hunk-calculator > adjustHunkStartLine > preserves count values
+ ✓ src/test/utils/hunk-calculator.test.ts > hunk-calculator > adjustHunkStartLine > handles negative offset
+ ✓ src/test/utils/hunk-calculator.test.ts > hunk-calculator > adjustHunkStartLine > does not mutate the original hunk
+ ✓ src/test/utils/hunk-calculator.test.ts > hunk-calculator > validateHunkRange > returns true for valid hunk with zero offset
+ ✓ src/test/utils/hunk-calculator.test.ts > hunk-calculator > validateHunkRange > returns true for hunk at end of file
+ ✓ src/test/utils/hunk-calculator.test.ts > hunk-calculator > validateHunkRange > returns false when adjustedStart exceeds fileLineCount
+ ✓ src/test/utils/hunk-calculator.test.ts > hunk-calculator > validateHunkRange > returns false when adjustedEnd exceeds fileLineCount
+ ✓ src/test/utils/hunk-calculator.test.ts > hunk-calculator > validateHunkRange > accounts for positive offset correctly
+ ✓ src/test/utils/hunk-calculator.test.ts > hunk-calculator > validateHunkRange > returns false when offset pushes start beyond file
+ ✓ src/test/utils/hunk-calculator.test.ts > hunk-calculator > validateHunkRange > returns false for negative adjusted start
+ ✓ src/test/utils/hunk-calculator.test.ts > hunk-calculator > validateHunkRange > returns true for zero-count deletion hunk at valid position
+ ✓ src/test/unit/shared/session-ui.test.ts > session-ui helpers > truncateSessionId > truncates long session IDs
+ ✓ src/test/unit/shared/session-ui.test.ts > session-ui helpers > truncateSessionId > handles short session IDs
+ ✓ src/test/unit/shared/session-ui.test.ts > session-ui helpers > truncateSessionId > handles exactly 8 character IDs
+ ✓ src/test/unit/shared/session-ui.test.ts > session-ui helpers > getSessionStatePresentation > returns Active presentation for open state
+ ✓ src/test/unit/shared/session-ui.test.ts > session-ui helpers > getSessionStatePresentation > returns Closed presentation for closed state
+ ✓ src/test/unit/shared/session-ui.test.ts > session-ui helpers > getSessionStatePresentation > returns Unknown presentation for unknown state
+ ✓ src/test/unit/shared/session-ui.test.ts > session-ui helpers > getSessionStatePresentation > handles empty string state
+ ✓ src/test/unit/shared/session-ui.test.ts > session-ui helpers > isSessionActionAvailable > copyId action > is always available when online
+ ✓ src/test/unit/shared/session-ui.test.ts > session-ui helpers > isSessionActionAvailable > copyId action > is always available when offline
+ ✓ src/test/unit/shared/session-ui.test.ts > session-ui helpers > isSessionActionAvailable > viewDetails action > is available when online
+ ✓ src/test/unit/shared/session-ui.test.ts > session-ui helpers > isSessionActionAvailable > viewDetails action > is not available when offline
+ ✓ src/test/unit/shared/session-ui.test.ts > session-ui helpers > isSessionActionAvailable > closeSession action > is available for open sessions when online
+ ✓ src/test/unit/shared/session-ui.test.ts > session-ui helpers > isSessionActionAvailable > closeSession action > is not available for closed sessions when online
+ ✓ src/test/unit/shared/session-ui.test.ts > session-ui helpers > isSessionActionAvailable > closeSession action > is not available when offline
+ ✓ src/test/unit/shared/session-ui.test.ts > session-ui helpers > formatUnknownError > formats Error instances
+ ✓ src/test/unit/shared/session-ui.test.ts > session-ui helpers > formatUnknownError > formats string errors
+ ✓ src/test/unit/shared/session-ui.test.ts > session-ui helpers > formatUnknownError > formats empty string errors
+ ✓ src/test/unit/shared/session-ui.test.ts > session-ui helpers > formatUnknownError > formats null as unknown error
+ ✓ src/test/unit/shared/session-ui.test.ts > session-ui helpers > formatUnknownError > formats undefined as unknown error
+ ✓ src/test/unit/shared/session-ui.test.ts > session-ui helpers > formatUnknownError > formats numbers as unknown error
+ ✓ src/test/unit/shared/session-ui.test.ts > session-ui helpers > formatUnknownError > formats objects as unknown error
+ ✓ src/test/unit/shared/session-ui.test.ts > session-ui helpers > formatUnknownError > formats arrays as unknown error
+ ✓ src/api/http-client.test.ts > HttpClient > retry logic (HTTP-CLIENT-RETRY-1, UF-3) > exhausts retries after maxAttempts on 503 317ms
+ ✓ src/api/http-client.test.ts > HttpClient > retry logic (HTTP-CLIENT-RETRY-1, UF-3) > does not retry on 4xx errors
+ ✓ src/api/http-client.test.ts > HttpClient > retry logic (HTTP-CLIENT-RETRY-1, UF-3) > does not retry on 500 errors
+ ✓ src/test/views/patch-preview-view.test.ts > PatchPreviewView > showPreview > PATCH-PREVIEW-READONLY-1: never calls writeFile
+ ✓ src/test/views/patch-preview-view.test.ts > PatchPreviewView > showPreview > reads the correct file content
+ ✓ src/test/views/patch-preview-view.test.ts > PatchPreviewView > showPreview > shows vscode.diff for each selected file
+ ✓ src/test/views/patch-preview-view.test.ts > PatchPreviewView > showPreview > shows warning when file cannot be read and skips to empty original
+ ✓ src/test/views/patch-preview-view.test.ts > PatchPreviewView > showPreview > skips files with empty selection
+ ✓ src/api/http-client.test.ts > HttpClient > network error handling (HTTP-CLIENT-NETWORK-1) > returns error on network failure with retry exhaustion 356ms
+ ✓ src/api/http-client.test.ts > HttpClient > POST requests > sends POST with body
+ ✓ src/test/views/patch-review-panel.test.ts > PatchReviewPanel > show > PATCH-REVIEW-PANEL-1: creates a webview panel
+ ✓ src/test/views/patch-review-panel.test.ts > PatchReviewPanel > show > sets webview HTML after creation
+ ✓ src/test/views/patch-review-panel.test.ts > PatchReviewPanel > show > HTML includes file path from patch
+ ✓ src/test/views/patch-review-panel.test.ts > PatchReviewPanel > show > HTML includes hunk count
+ ✓ src/test/views/patch-review-panel.test.ts > PatchReviewPanel > show > registers onDidReceiveMessage handler
+ ✓ src/test/views/patch-review-panel.test.ts > PatchReviewPanel > show > reveals existing panel instead of creating a new one when already open
+ ✓ src/test/test-utils.test.ts > createMockExtensionContext > should create mock context with subscriptions array
+ ✓ src/test/test-utils.test.ts > createMockExtensionContext > should create mock context with extension path
+ ✓ src/test/test-utils.test.ts > createMockExtensionContext > should create mock context with globalState and workspaceState
+ ✓ src/test/test-utils.test.ts > createMockExtensionContext > should accept overrides
+ ✓ src/test/test-utils.test.ts > createMockConfiguration > should return default value when key not found
+ ✓ src/test/test-utils.test.ts > createMockConfiguration > should return configured value
+ ✓ src/test/test-utils.test.ts > createMockConfiguration > should implement has() method
+ ✓ src/test/test-utils.test.ts > createMockConfiguration > should provide mock update() method
+ ✓ src/test/test-utils.test.ts > createMockOutputChannel > should track appended messages
+ ✓ src/test/test-utils.test.ts > createMockOutputChannel > should track appended lines
+ ✓ src/test/test-utils.test.ts > createMockOutputChannel > should clear messages
+ ✓ src/test/test-utils.test.ts > createMockOutputChannel > should track shown state accurately (UF-11.4-2)
+ ✓ src/test/test-utils.test.ts > createMockMemento > should store and retrieve values
+ ✓ src/test/test-utils.test.ts > createMockMemento > should return default value when key not found
+ ✓ src/test/test-utils.test.ts > createMockMemento > should return all keys
+ ✓ src/test/test-utils.test.ts > createMockMemento > should update existing values
+ ✓ src/api/health-check.test.ts > HealthCheck > check (HEALTH-CLIENT-1, UF-6) > returns ApiResult<HealthStatus> with healthy status
+ ✓ src/api/health-check.test.ts > HealthCheck > check (HEALTH-CLIENT-1, UF-6) > returns ApiResult<HealthStatus> with unhealthy status
+ ✓ src/test/views/timeline-composer.test.ts > timeline-composer > composeTimeline > should always include session created event (12.2.3-session-created-test)
+ ✓ src/test/views/timeline-composer.test.ts > timeline-composer > composeTimeline > should include artifact created events (12.2.3-artifact-events-test)
+ ✓ src/test/views/timeline-composer.test.ts > timeline-composer > composeTimeline > should include session closed event if session is closed (12.2.3-session-closed-test)
+ ✓ src/test/views/timeline-composer.test.ts > timeline-composer > composeTimeline > should sort events chronologically (12.2.3-ordering-test)
+ ✓ src/test/views/timeline-composer.test.ts > timeline-composer > composeTimeline > should treat timestamps as ISO 8601 strings (12.2.3-iso-string-test)
+ ✓ src/test/views/timeline-composer.test.ts > timeline-composer > composeTimeline > should include artifact metadata (12.2.3-timeline-test)
+ ✓ src/test/views/timeline-composer.test.ts > timeline-composer > composeTimeline > should use correct icons for each event type
+ ✓ src/api/health-check.test.ts > HealthCheck > check (HEALTH-CLIENT-1, UF-6) > returns ApiResult error on network failure 318ms
+ ✓ src/utils/file-stats.test.ts > getFileStats (ORC-CTX-PREVIEW-SAFE-1) > should get file stats without reading content
+ ✓ src/utils/file-stats.test.ts > getFileStats (ORC-CTX-PREVIEW-SAFE-1) > should calculate summary correctly
+ ✓ src/utils/file-stats.test.ts > getFileStats (ORC-CTX-PREVIEW-SAFE-1) > should set willTruncate flag when over limit
+ ✓ src/utils/file-stats.test.ts > getFileStats (ORC-CTX-PREVIEW-SAFE-1) > should skip unreadable files
+ ✓ src/utils/file-stats.test.ts > getFileStats (ORC-CTX-PREVIEW-SAFE-1) > should infer language from file extension
+ ✓ src/utils/file-stats.test.ts > getFileStats (ORC-CTX-PREVIEW-SAFE-1) > should handle empty file list
+ ✓ src/utils/redaction.test.ts > redactForLogging (ORC-LOG-REDACT-1) > should redact problem description and return byte count
+ ✓ src/utils/redaction.test.ts > redactForLogging (ORC-LOG-REDACT-1) > should redact file contents and return byte count
+ ✓ src/utils/redaction.test.ts > redactForLogging (ORC-LOG-REDACT-1) > should include non-sensitive metadata
+ ✓ src/utils/redaction.test.ts > redactForLogging (ORC-LOG-REDACT-1) > should handle request without workspace context
+ ✓ src/utils/redaction.test.ts > redactForLogging (ORC-LOG-REDACT-1) > should handle request without idempotency key
+ ✓ src/utils/redaction.test.ts > redactForLogging (ORC-LOG-REDACT-1) > should calculate bytes correctly for multi-byte characters
+ ✓ src/api/health-check.test.ts > HealthCheck > check (HEALTH-CLIENT-1, UF-6) > returns ApiResult error on service unavailable 313ms
+ ✓ src/api/health-check.test.ts > HealthCheck > check (HEALTH-CLIENT-1, UF-6) > handles minimal health status (only healthy field)
+ ✓ src/api/health-check.test.ts > HealthCheck > check (HEALTH-CLIENT-1, UF-6) > consistent error handling with other API clients (UF-6)
+ ✓ src/test/unit/services/notification-service.test.ts > NotificationService > showSessionEvent > shows notification for session created event
+ ✓ src/test/unit/services/notification-service.test.ts > NotificationService > showSessionEvent > shows notification for session closed event
+ ✓ src/test/unit/services/notification-service.test.ts > NotificationService > showSessionEvent > shows notification for orchestration completed event
+ ✓ src/test/unit/services/notification-service.test.ts > NotificationService > showSessionEvent > shows notification with action buttons
+ ✓ src/test/unit/services/notification-service.test.ts > NotificationService > showSessionEvent > executes action when button is clicked
+ ✓ src/test/unit/services/notification-service.test.ts > NotificationService > showSessionEvent > does not execute action when notification is dismissed
+ ✓ src/test/unit/services/notification-service.test.ts > NotificationService > showSessionEvent > handles multiple action buttons
+ ✓ src/test/unit/services/notification-service.test.ts > NotificationService > showSessionEvent > truncates session IDs consistently
+ ✓ src/test/commands/create-session.test.ts > createSession command > should create session successfully
+ ✓ src/test/commands/create-session.test.ts > createSession command > should display error notification on API failure (per Section 3.4)
+ ✓ src/test/commands/create-session.test.ts > createSession command > should log session creation
+ ✓ src/test/commands/create-session.test.ts > createSession command > should refresh tree view after successful creation
+ ✓ src/test/types/webview-messages.test.ts > validateWebviewMessage > valid messages > should validate closeSession message
+ ✓ src/test/types/webview-messages.test.ts > validateWebviewMessage > valid messages > should validate refresh message
+ ✓ src/test/types/webview-messages.test.ts > validateWebviewMessage > valid messages > should validate openArtifact message
+ ✓ src/test/types/webview-messages.test.ts > validateWebviewMessage > valid messages > should validate reOrchestrate message (13.4.x-msg-reorchestrate)
+ ✓ src/test/types/webview-messages.test.ts > validateWebviewMessage > invalid messages > should reject null
+ ✓ src/test/types/webview-messages.test.ts > validateWebviewMessage > invalid messages > should reject undefined
+ ✓ src/test/types/webview-messages.test.ts > validateWebviewMessage > invalid messages > should reject non-object
+ ✓ src/test/types/webview-messages.test.ts > validateWebviewMessage > invalid messages > should reject message with unknown type
+ ✓ src/test/types/webview-messages.test.ts > validateWebviewMessage > invalid messages > should reject closeSession without sessionId
+ ✓ src/test/types/webview-messages.test.ts > validateWebviewMessage > invalid messages > should reject closeSession with non-string sessionId
+ ✓ src/test/types/webview-messages.test.ts > validateWebviewMessage > invalid messages > should reject openArtifact without artifactId
+ ✓ src/test/types/webview-messages.test.ts > validateWebviewMessage > invalid messages > should reject openArtifact with non-string artifactId
+ ✓ src/test/types/webview-messages.test.ts > validateWebviewMessage > invalid messages > should reject messages with unknown fields (security: UF-4)
+ ✓ src/test/types/webview-messages.test.ts > validateWebviewMessage > invalid messages > should reject closeSession with extra fields
+ ✓ src/test/types/webview-messages.test.ts > validateWebviewMessage > invalid messages > should reject openArtifact with extra fields
+ ✓ src/test/types/webview-messages.test.ts > validateWebviewMessage > invalid messages > should reject reOrchestrate without flowId (13.4.x-msg-no-flow-id)
+ ✓ src/test/types/webview-messages.test.ts > validateWebviewMessage > invalid messages > should reject reOrchestrate with non-string flowId (13.4.x-msg-invalid-flow-id)
+ ✓ src/test/types/webview-messages.test.ts > validateWebviewMessage > invalid messages > should reject reOrchestrate with extra fields (13.4.x-msg-extra-fields)
+ ✓ src/test/utils/conflict-detector.test.ts > ConflictDetector > detectConflicts > PATCH-CONFLICT-DETECT-1: returns conflict when file is newer than patch
+ ✓ src/test/utils/conflict-detector.test.ts > ConflictDetector > detectConflicts > returns no conflicts when file is older than patch
+ ✓ src/test/utils/conflict-detector.test.ts > ConflictDetector > detectConflicts > PATCH-APPLY-ERROR-NOT-FOUND-1: FileNotFound error produces error-severity conflict
+ ✓ src/test/utils/conflict-detector.test.ts > ConflictDetector > detectConflicts > stat error → error severity (fail closed)
+ ✓ src/test/utils/conflict-detector.test.ts > ConflictDetector > formatConflictMessage > formats single conflict correctly
+ ✓ src/test/utils/conflict-detector.test.ts > ConflictDetector > formatConflictMessage > formats multiple conflicts with newlines
+ ✓ src/test/views/patch-diff-view.test.ts > PatchDiffView > showHunkDiff > PATCH-DIFF-DISPLAY-1: calls vscode.commands.executeCommand with vscode.diff
+ ✓ src/test/views/patch-diff-view.test.ts > PatchDiffView > showHunkDiff > uses correct language for typescript files
+ ✓ src/test/views/patch-diff-view.test.ts > PatchDiffView > detectLanguage > detects typescript from .ts extension
+ ✓ src/test/views/patch-diff-view.test.ts > PatchDiffView > detectLanguage > detects typescriptreact from .tsx extension
+ ✓ src/test/views/patch-diff-view.test.ts > PatchDiffView > detectLanguage > detects javascript from .js extension
+ ✓ src/test/views/patch-diff-view.test.ts > PatchDiffView > detectLanguage > detects json from .json extension
+ ✓ src/test/views/patch-diff-view.test.ts > PatchDiffView > detectLanguage > detects markdown from .md extension
+ ✓ src/test/views/patch-diff-view.test.ts > PatchDiffView > detectLanguage > detects python from .py extension
+ ✓ src/test/views/patch-diff-view.test.ts > PatchDiffView > detectLanguage > detects rust from .rs extension
+ ✓ src/test/views/patch-diff-view.test.ts > PatchDiffView > detectLanguage > detects go from .go extension
+ ✓ src/test/views/patch-diff-view.test.ts > PatchDiffView > detectLanguage > falls back to plaintext for unknown extension
+ ✓ src/test/views/patch-diff-view.test.ts > PatchDiffView > detectLanguage > falls back to plaintext for no extension
+ ✓ src/test/utils/diff-generator.test.ts > diff-generator > extractOldContent > splits oldContent on newline
+ ✓ src/test/utils/diff-generator.test.ts > diff-generator > extractOldContent > returns single-element array for single-line content
+ ✓ src/test/utils/diff-generator.test.ts > diff-generator > extractOldContent > handles empty string
+ ✓ src/test/utils/diff-generator.test.ts > diff-generator > extractNewContent > splits newContent on newline
+ ✓ src/test/utils/diff-generator.test.ts > diff-generator > extractNewContent > returns single-element array for single-line content
+ ✓ src/test/utils/diff-generator.test.ts > diff-generator > extractNewContent > handles empty string
+ ✓ src/test/utils/diff-generator.test.ts > diff-generator > generateHunkDiffString > produces correct unified diff header format
+ ✓ src/test/utils/diff-generator.test.ts > diff-generator > generateHunkDiffString > prefixes old lines with -
+ ✓ src/test/utils/diff-generator.test.ts > diff-generator > generateHunkDiffString > prefixes new lines with +
+ ✓ src/test/utils/diff-generator.test.ts > diff-generator > generateHunkDiffString > includes header, old lines, and new lines in order
+ ✓ src/test/utils/diff-generator.test.ts > diff-generator > createVirtualDocument > calls vscode.workspace.openTextDocument with content and language
+ ✓ src/types/webview-message.test.ts > parseWebviewMessage > should parse valid selectContext message
+ ✓ src/types/webview-message.test.ts > parseWebviewMessage > should parse valid submit message
+ ✓ src/types/webview-message.test.ts > parseWebviewMessage > should parse submit message without idempotency key
+ ✓ src/types/webview-message.test.ts > parseWebviewMessage > should parse valid cancel message
+ ✓ src/types/webview-message.test.ts > parseWebviewMessage > should reject non-object input
+ ✓ src/types/webview-message.test.ts > parseWebviewMessage > should reject null input
+ ✓ src/types/webview-message.test.ts > parseWebviewMessage > should reject message without command
+ ✓ src/types/webview-message.test.ts > parseWebviewMessage > should reject unknown command
+ ✓ src/types/webview-message.test.ts > parseWebviewMessage > should reject submit without data
+ ✓ src/types/webview-message.test.ts > parseWebviewMessage > should reject submit without problemDescription
+ ✓ src/types/webview-message.test.ts > parseWebviewMessage > should reject submit without preset
+ ✓ src/types/webview-message.test.ts > parseWebviewMessage > should reject submit with invalid preset
+ ✓ src/types/webview-message.test.ts > parseWebviewMessage > should reject submit with non-string idempotency key
+ ✓ src/types/orchestration-draft.test.ts > OrchestrationRequestDraft > toRequestDraft > should strip idempotencyKey and sessionId (13.4.x-draft-strip-system-fields)
+ ✓ src/types/orchestration-draft.test.ts > OrchestrationRequestDraft > toRequestDraft > should preserve all user-provided fields (13.4.x-draft-preserve-fields)
+ ✓ src/types/orchestration-draft.test.ts > OrchestrationRequestDraft > toRequestDraft > should handle minimal request (13.4.x-draft-minimal)
+ ✓ src/types/orchestration-draft.test.ts > OrchestrationRequestDraft > toRequestDraft > should not mutate original request (13.4.x-draft-immutable)
+ ✓ src/test/views/webview-security.test.ts > webview-security > generateNonce > should generate a base64 nonce
+ ✓ src/test/views/webview-security.test.ts > webview-security > generateNonce > should generate unique nonces
+ ✓ src/test/views/webview-security.test.ts > webview-security > escapeHtml > should escape ampersands
+ ✓ src/test/views/webview-security.test.ts > webview-security > escapeHtml > should escape less than
+ ✓ src/test/views/webview-security.test.ts > webview-security > escapeHtml > should escape greater than
+ ✓ src/test/views/webview-security.test.ts > webview-security > escapeHtml > should escape double quotes
+ ✓ src/test/views/webview-security.test.ts > webview-security > escapeHtml > should escape single quotes
+ ✓ src/test/views/webview-security.test.ts > webview-security > escapeHtml > should escape all entities together
+ ✓ src/test/views/webview-security.test.ts > webview-security > escapeHtml > should handle empty string
+ ✓ src/test/views/webview-security.test.ts > webview-security > escapeHtml > should handle plain text
+ ✓ src/test/views/webview-security.test.ts > webview-security > generateCsp > should generate CSP with nonce
+ ✓ src/test/views/webview-security.test.ts > webview-security > generateCsp > should include style-src with cspSource and nonce
+ ✓ src/test/views/webview-security.test.ts > webview-security > generateCsp > should include script-src with cspSource (WBS 13.4.x updated)
+ ✓ src/test/views/webview-security.test.ts > webview-security > getWebviewUri > should convert local path to webview URI
+ ✓ src/api/errors.test.ts > errors > mapStatusToErrorCode > maps 400 to VALIDATION_ERROR
+ ✓ src/api/errors.test.ts > errors > mapStatusToErrorCode > maps 404 to NOT_FOUND
+ ✓ src/api/errors.test.ts > errors > mapStatusToErrorCode > maps 409 to CONFLICT
+ ✓ src/api/errors.test.ts > errors > mapStatusToErrorCode > maps 504 to ORCHESTRATION_TIMEOUT
+ ✓ src/api/errors.test.ts > errors > mapStatusToErrorCode > maps 500 to INTERNAL_ERROR
+ ✓ src/api/errors.test.ts > errors > mapStatusToErrorCode > maps 503 to INTERNAL_ERROR (conservative)
+ ✓ src/api/errors.test.ts > errors > mapStatusToErrorCode > maps unknown status codes to INTERNAL_ERROR
+ ✓ src/api/errors.test.ts > errors > createApiError > creates error with all fields
+ ✓ src/api/errors.test.ts > errors > createApiError > creates error with minimal fields
+ ✓ src/api/errors.test.ts > errors > createApiError > creates error with statusCode but no details
+ ✓ src/api/errors.test.ts > errors > ApiResult discriminated union > allows success result with data
+ ✓ src/api/errors.test.ts > errors > ApiResult discriminated union > allows error result with ApiError
+ ✓ src/components/flow-status-badge.test.ts > Flow Status Badge > renderStatusBadge > should render completed status badge (13.4.x-badge-completed)
+ ✓ src/components/flow-status-badge.test.ts > Flow Status Badge > renderStatusBadge > should render failed status badge (13.4.x-badge-failed)
+ ✓ src/components/flow-status-badge.test.ts > Flow Status Badge > renderStatusBadge > should render partial status badge (13.4.x-badge-partial)
+ ✓ src/components/flow-status-badge.test.ts > Flow Status Badge > renderStatusBadge > should render running status badge (13.4.x-badge-running)
+ ✓ src/components/flow-status-badge.test.ts > Flow Status Badge > renderStatusBadge > should render cancelled status badge (13.4.x-badge-cancelled)
+ ✓ src/components/flow-status-badge.test.ts > Flow Status Badge > renderStatusBadge > should escape HTML in status text (13.4.x-badge-xss)
+ ✓ src/components/flow-status-badge.test.ts > Flow Status Badge > getStatusBadgeCss > should return CSS rules for all statuses (13.4.x-badge-css)
+ ✓ src/components/flow-status-badge.test.ts > Flow Status Badge > getStatusBadgeCss > should use VS Code CSS variables (13.4.x-badge-css-vars)
+ ✓ src/components/flow-status-badge.test.ts > Flow Status Badge > getStatusBadgeCss > should not contain inline style attributes (13.4.x-badge-no-inline)
+ ✓ src/test/views/filter-state.test.ts > FilterState > load (default — no saved state) > returns all 4 artifact types when nothing is saved
+ ✓ src/test/views/filter-state.test.ts > FilterState > FILTER-PERSIST-1: save then load returns same set > saves and reloads a subset of types
+ ✓ src/test/views/filter-state.test.ts > FilterState > FILTER-PERSIST-1: save then load returns same set > saves all 4 types and reloads correctly
+ ✓ src/test/views/filter-state.test.ts > FilterState > FILTER-PERSIST-1: save then load returns same set > saves empty set and loads empty set (user explicitly cleared all)
+ ✓ src/test/views/filter-state.test.ts > FilterState > reset > restores all 4 types after a partial filter was saved
+ ✓ src/test/views/filter-state.test.ts > FilterState > reset > restores all 4 types after an empty filter was saved
+ ✓ src/test/commands/preview-patch.test.ts > previewPatchCommand > instantiates PatchPreviewView and calls showPreview
+ ✓ src/test/commands/preview-patch.test.ts > previewPatchCommand > passes workspaceRoot and outputChannel to PatchPreviewView
+ ✓ src/test/commands/preview-patch.test.ts > previewPatchCommand > passes the selection map to showPreview
+ ✓ src/test/views/session-tree-item.test.ts > SessionTreeItem > should create tree item with truncated session ID
+ ✓ src/test/views/session-tree-item.test.ts > SessionTreeItem > should set tooltip with session details
+ ✓ src/test/views/session-tree-item.test.ts > SessionTreeItem > should set description to relative timestamp (per UF-12.1-5: do not assert exact value)
+ ✓ src/test/views/session-tree-item.test.ts > SessionTreeItem > should use shared icon (from shared helper)
+ ✓ src/test/views/session-tree-item.test.ts > SessionTreeItem > should set contextValue to session
+ ✓ src/test/views/session-tree-item.test.ts > SessionTreeItem > should handle closed sessions
+ ✓ src/test/utils/backup-manager.test.ts > BackupManager > createBackup > PATCH-BACKUP-CREATE-1: calls createDirectory and copy for each file
+ ✓ src/test/utils/backup-manager.test.ts > BackupManager > createBackup > PATCH-BACKUP-ERROR-1: throws when copy fails
+ ✓ src/test/utils/backup-manager.test.ts > BackupManager > createBackup > backup directory path includes session ID and timestamp
+ ✓ src/test/views/cycle-detector.test.ts > CycleDetector > detects no cycle for new ref
+ ✓ src/test/views/cycle-detector.test.ts > CycleDetector > detects cycle for visited ref
+ ✓ src/test/views/cycle-detector.test.ts > CycleDetector > distinguishes refs by version
+ ✓ src/test/views/cycle-detector.test.ts > CycleDetector > distinguishes refs by artifactId
+ ✓ src/test/views/cycle-detector.test.ts > CycleDetector > resets visited set
+ ✓ src/test/views/cycle-detector.test.ts > CycleDetector > tracks multiple visited refs independently
+ ✓ src/test/views/cycle-detector.test.ts > CycleDetector > hasCycle is non-mutating (calling hasCycle does not mark as visited)
+ ✓ src/commands/require-online.test.ts > require-online > setConnectionState > updates the connection state
+ ✓ src/commands/require-online.test.ts > require-online > setConnectionState > allows transition to Connecting
+ ✓ src/commands/require-online.test.ts > require-online > setConnectionState > allows transition to Disconnected
+ ✓ src/commands/require-online.test.ts > require-online > requireOnline > returns true when Connected
+ ✓ src/commands/require-online.test.ts > require-online > requireOnline > returns false when Disconnected
+ ✓ src/commands/require-online.test.ts > require-online > requireOnline > returns false when Connecting
+ ✓ src/commands/require-online.test.ts > require-online > requireOnline > shows warning message only once per call when offline
+ ✓ src/commands/require-online.test.ts > require-online > requireOnline > shows warning message on each call when offline
+ ✓ src/components/context-picker.test.ts > ContextPicker > should return file paths when files are selected
+ ✓ src/components/context-picker.test.ts > ContextPicker > should return undefined when user cancels
+ ✓ src/components/context-picker.test.ts > ContextPicker > should return undefined when no files selected
+ ✓ src/components/context-picker.test.ts > ContextPicker > should show error and return undefined when no workspace folder
+ ✓ src/test/unit/components/usage-display.test.ts > Usage Display Component > formatTokenCount > formats token counts with thousands separators
+ ✓ src/test/unit/components/usage-display.test.ts > Usage Display Component > formatDuration > formats milliseconds for sub-second durations
+ ✓ src/test/unit/components/usage-display.test.ts > Usage Display Component > formatDuration > formats seconds for sub-minute durations
+ ✓ src/test/unit/components/usage-display.test.ts > Usage Display Component > formatDuration > formats minutes and seconds for longer durations
+ ✓ src/test/unit/components/usage-display.test.ts > Usage Display Component > formatUsageSummary > formats complete usage summary
+ ✓ src/test/unit/components/usage-display.test.ts > Usage Display Component > formatUsageSummary > handles zero values
+ ✓ src/test/unit/components/error-guidance.test.ts > Error Guidance Component > getErrorGuidance > returns correct guidance for known error codes
+ ✓ src/test/unit/components/error-guidance.test.ts > Error Guidance Component > getErrorGuidance > returns fallback guidance for unknown error codes
+ ✓ src/test/unit/components/error-guidance.test.ts > Error Guidance Component > getErrorTitle > returns correct titles for known error codes
+ ✓ src/test/unit/components/error-guidance.test.ts > Error Guidance Component > getErrorTitle > returns fallback title for unknown error codes
+ ✓ src/utils/preset-mapper.test.ts > getPresetConfig > should return conservative preset config (ORC-PRESET-MAP-1)
+ ✓ src/utils/preset-mapper.test.ts > getPresetConfig > should return balanced preset config
+ ✓ src/utils/preset-mapper.test.ts > getPresetConfig > should return creative preset config
+ ✓ src/utils/preset-mapper.test.ts > getPresetConfig > should return ModelRef type from protocol
+ ✓ src/utils/preset-mapper.test.ts > getPresetConfig > should return ModelConfigOverrides type from protocol
+ ✓ src/test/utils/artifact-utils.test.ts > artifact-utils > getArtifactIcon > should return plan icon for plan type
+ ✓ src/test/utils/artifact-utils.test.ts > artifact-utils > getArtifactIcon > should return critique icon for critique type
+ ✓ src/test/utils/artifact-utils.test.ts > artifact-utils > getArtifactIcon > should return decision icon for decision type
+ ✓ src/test/utils/artifact-utils.test.ts > artifact-utils > getArtifactIcon > should return patch icon for patch type
+ ✓ src/test/utils/artifact-utils.test.ts > artifact-utils > getArtifactIcon > should return fallback icon for unknown type
+ ✓ src/test/utils/artifact-utils.test.ts > artifact-utils > getArtifactTypeLabel > should return Plan for plan type
+ ✓ src/test/utils/artifact-utils.test.ts > artifact-utils > getArtifactTypeLabel > should return Critique for critique type
+ ✓ src/test/utils/artifact-utils.test.ts > artifact-utils > getArtifactTypeLabel > should return Decision for decision type
+ ✓ src/test/utils/artifact-utils.test.ts > artifact-utils > getArtifactTypeLabel > should return Patch for patch type
+ ✓ src/test/utils/artifact-utils.test.ts > artifact-utils > getArtifactTypeLabel > should return Artifact for unknown type
+ ✓ src/test/commands/refresh-sessions.test.ts > refreshSessions command > should call tree provider refresh method
+ ✓ src/test/commands/refresh-sessions.test.ts > refreshSessions command > should handle refresh errors gracefully
+ ✓ src/test/utils/time-utils.test.ts > time-utils > formatTimestamp > should format valid ISO 8601 timestamp
+ ✓ src/test/utils/time-utils.test.ts > time-utils > formatTimestamp > should handle timestamp with timezone
+ ✓ src/test/utils/time-utils.test.ts > time-utils > formatTimestamp > should return original string for invalid timestamp
+ ✓ src/test/utils/time-utils.test.ts > time-utils > formatTimestamp > should return original string for empty string
+ ✓ src/test/utils/time-utils.test.ts > time-utils > formatTimestamp > should handle malformed ISO string gracefully
+ ✓ src/test/utils/string-utils.test.ts > string-utils > truncateId > should not truncate short strings
+ ✓ src/test/utils/string-utils.test.ts > string-utils > truncateId > should not truncate strings at exact length
+ ✓ src/test/utils/string-utils.test.ts > string-utils > truncateId > should truncate long strings with ellipsis
+ ✓ src/test/utils/string-utils.test.ts > string-utils > truncateId > should handle maxLength of 0
+ ✓ src/test/utils/string-utils.test.ts > string-utils > truncateId > should handle empty string
+ ✓ src/test/utils/string-utils.test.ts > string-utils > truncateId > should truncate artifact IDs correctly (WBS 12.2.2 requirement)
+ ✓ src/config/schema-defaults.test.ts > Schema Defaults Consistency > package.json defaults match defaults.ts
+ × src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > Context Capture Configuration (WBS 15.3.x) > Settings integration > returns error result when capture times out 10013ms
+   → expected true to be false // Object.is equality
+ ✓ src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > Context Capture Configuration (WBS 15.3.x) > Error tracking > skips files exceeding maxFileSizeBytes from settings
+ ✓ src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > Context Capture Configuration (WBS 15.3.x) > Error tracking > aborts early if caller signal already aborted
+stdout | src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > Context Capture Configuration (WBS 15.3.x) > Settings integration > returns error result when capture times out
+Discovered 1 files for context capture
+Context assembled: 0 files, 0 bytes
+
+stdout | src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > Context Capture Configuration (WBS 15.3.x) > Error tracking > skips files exceeding maxFileSizeBytes from settings
+Discovered 2 files for context capture
+Context assembled: 1 files, 7 bytes
+
+stderr | src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > Context Capture Configuration (WBS 15.3.x) > Error tracking > skips files exceeding maxFileSizeBytes from settings
+Skipped 1 files during content reading
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > Context Capture Configuration (WBS 15.3.x) > Settings integration > returns error result when capture times out
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/services/workspace-context-builder.test.ts:357:27
+    355|         expect(files[0].path).toBe('beta.ts');   // active editor first
+    356|         expect(files[1].path).toBe('alpha.ts');  // lexical sort of re…
+    357|         expect(files[2].path).toBe('gamma.ts');  // lexical sort of re…
+       |                           ^
+    358|       }
+    359|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 66 passed (67)
+      Tests  1 failed | 805 passed | 2 skipped (808)
+   Start at  06:07:45
+   Duration  12.08s (transform 13.12s, setup 4.53s, collect 26.47s, tests 15.16s, environment 49ms, prepare 28.88s)
+

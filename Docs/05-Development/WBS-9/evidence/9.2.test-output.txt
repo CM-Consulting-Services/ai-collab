@@ -1,0 +1,120 @@
+
+> @ai-collab/service@1.0.0 test
+> vitest run response-parser.test.ts artifact-builder.test.ts
+
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/home/casey/projects/ai-collab/apps/service[39m
+
+ [32m✓[39m src/orchestration/response-parser.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [31m❯[39m src/orchestration/artifact-builder.test.ts [2m([22m[2m19 tests[22m[2m | [22m[31m4 failed[39m[2m)[22m[32m 46[2mms[22m[39m
+     [32m✓[39m CONST-T-1: constructs Plan artifact with server-generated fields[32m 3[2mms[22m[39m
+     [32m✓[39m CONST-T-2: constructs Critique artifact with server-generated fields[32m 1[2mms[22m[39m
+     [32m✓[39m CONST-T-3: wires target reference for Critique[32m 0[2mms[22m[39m
+     [32m✓[39m CONST-T-4: wires considered references for Decision[32m 1[2mms[22m[39m
+     [32m✓[39m CONST-T-5: wires appliesTo reference for Patch[32m 1[2mms[22m[39m
+     [32m✓[39m CONST-T-6: handles all artifact types[32m 2[2mms[22m[39m
+     [32m✓[39m CONST-T-7: returns error when Critique missing prior Plan[32m 1[2mms[22m[39m
+     [32m✓[39m CONST-T-8: returns error when Patch missing prior Decision[32m 0[2mms[22m[39m
+     [32m✓[39m CONST-T-8: returns error when Decision has no prior artifacts[32m 1[2mms[22m[39m
+[31m     [31m×[31m VAL-T-1: accepts valid Plan artifact[39m[32m 20[2mms[22m[39m
+[31m     [31m×[31m VAL-T-1: accepts valid Critique artifact[39m[32m 4[2mms[22m[39m
+     [32m✓[39m VAL-T-2: rejects Plan with missing required field[32m 1[2mms[22m[39m
+     [32m✓[39m VAL-T-3: rejects Plan with invalid nested field[32m 1[2mms[22m[39m
+     [32m✓[39m VAL-T-3: rejects Critique with invalid confidence value[32m 1[2mms[22m[39m
+     [32m✓[39m VAL-T-4: captures multiple validation errors[32m 1[2mms[22m[39m
+     [32m✓[39m FINAL-T-1: freezes top-level artifact[32m 0[2mms[22m[39m
+     [32m✓[39m FINAL-T-2: freezes nested objects and arrays[32m 0[2mms[22m[39m
+[31m     [31m×[31m FINAL-T-3: prevents mutations on frozen artifact[39m[32m 3[2mms[22m[39m
+[31m     [31m×[31m FINAL-T-3: prevents deep nested mutations[39m[32m 1[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 4 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/orchestration/artifact-builder.test.ts[2m > [22mvalidateArtifact[2m > [22mVAL-T-1: accepts valid Plan artifact
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/orchestration/artifact-builder.test.ts:[2m514:23[22m[39m
+    [90m512| [39m    [35mconst[39m result [33m=[39m [34mvalidateArtifact[39m(artifact)[33m;[39m
+    [90m513| [39m
+    [90m514| [39m    [34mexpect[39m(result[33m.[39mok)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   | [39m                      [31m^[39m
+    [90m515| [39m    [35mif[39m (result[33m.[39mok) {
+    [90m516| [39m      [34mexpect[39m(result[33m.[39mdata)[33m.[39m[34mtoEqual[39m(artifact)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/orchestration/artifact-builder.test.ts[2m > [22mvalidateArtifact[2m > [22mVAL-T-1: accepts valid Critique artifact
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/orchestration/artifact-builder.test.ts:[2m544:23[22m[39m
+    [90m542| [39m    [35mconst[39m result [33m=[39m [34mvalidateArtifact[39m(artifact)[33m;[39m
+    [90m543| [39m
+    [90m544| [39m    [34mexpect[39m(result[33m.[39mok)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   | [39m                      [31m^[39m
+    [90m545| [39m    [35mif[39m (result[33m.[39mok) {
+    [90m546| [39m      [34mexpect[39m(result[33m.[39mdata)[33m.[39m[34mtoEqual[39m(artifact)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/orchestration/artifact-builder.test.ts[2m > [22mfinalizeArtifact[2m > [22mFINAL-T-3: prevents mutations on frozen artifact
+[31m[1mAssertionError[22m: expected [Function] to not throw an error but 'TypeError: Cannot assign to read only…' was thrown[39m
+
+[32m- Expected:[39m 
+undefined
+
+[31m+ Received:[39m 
+"TypeError: Cannot assign to read only property 'version' of object '#<Object>'"
+
+[36m [2m❯[22m src/orchestration/artifact-builder.test.ts:[2m785:12[22m[39m
+    [90m783| [39m    [34mexpect[39m(() [33m=>[39m {
+    [90m784| [39m      (frozen [35mas[39m any)[33m.[39mversion [33m=[39m [34m2[39m[33m;[39m
+    [90m785| [39m    })[33m.[39mnot[33m.[39m[34mtoThrow[39m()[33m;[39m
+    [90m   | [39m           [31m^[39m
+    [90m786| [39m
+    [90m787| [39m    [90m// Verify mutation didn't happen[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/orchestration/artifact-builder.test.ts[2m > [22mfinalizeArtifact[2m > [22mFINAL-T-3: prevents deep nested mutations
+[31m[1mAssertionError[22m: expected [Function] to not throw an error but 'TypeError: Cannot assign to read only…' was thrown[39m
+
+[32m- Expected:[39m 
+undefined
+
+[31m+ Received:[39m 
+"TypeError: Cannot assign to read only property 'severity' of object '#<Object>'"
+
+[36m [2m❯[22m src/orchestration/artifact-builder.test.ts:[2m838:12[22m[39m
+    [90m836| [39m    [34mexpect[39m(() [33m=>[39m {
+    [90m837| [39m      (frozen [35mas[39m any)[33m.[39mfindings[[34m0[39m][33m.[39mseverity [33m=[39m [32m'low'[39m[33m;[39m
+    [90m838| [39m    })[33m.[39mnot[33m.[39m[34mtoThrow[39m()[33m;[39m
+    [90m   | [39m           [31m^[39m
+    [90m839| [39m
+    [90m840| [39m    [90m// Verify mutation didn't happen[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m26 passed[39m[22m[90m (30)[39m
+[2m   Start at [22m 13:29:27
+[2m   Duration [22m 610ms[2m (transform 334ms, setup 0ms, import 471ms, tests 62ms, environment 0ms)[22m
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /home/casey/projects/ai-collab/apps/service
+npm error workspace @ai-collab/service@1.0.0
+npm error location /home/casey/projects/ai-collab/apps/service
+npm error command failed
+npm error command sh -c vitest run response-parser.test.ts artifact-builder.test.ts

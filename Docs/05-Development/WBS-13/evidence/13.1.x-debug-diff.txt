@@ -1,0 +1,37 @@
+Debug Mode Comparison - OFF vs ON
+
+--- Debug OFF
++++ Debug ON
+
+[OrchestrationForm] Opened for session: sess-123
++[OrchestrationForm] Submitting orchestration: {
++  "sessionId": "sess-123",
++  "problemDescriptionBytes": 42,
++  "fileCount": 3,
++  "totalFileBytes": 1024,
++  "modelConfig": {
++    "temperature": 0.7,
++    "maxTokens": 4000
++  },
++  "providersCount": 3,
++  "hasIdempotencyKey": true,
++  "flowPolicy": null
++}
+[OrchestrationForm] Orchestration started: flow-456
+
+PROOF:
+
+1. Debug ON adds redacted request details (byte counts, not content)
+2. Neither mode logs sensitive data (no problem description text, no file content)
+3. Redaction function works as designed
+4. Debug mode provides useful metadata for troubleshooting
+5. Production mode (debug OFF) provides minimal logging
+
+Security Analysis:
+✓ Problem description text: NEVER logged in either mode
+✓ File content: NEVER logged in either mode
+✓ Byte counts: Safe to log (no sensitive data)
+✓ Metadata: Safe to log (configuration, counts, IDs)
+✓ Redaction function: Tested and verified (ORC-LOG-REDACT-1)
+
+PASS: Debug logging is secure and controllable

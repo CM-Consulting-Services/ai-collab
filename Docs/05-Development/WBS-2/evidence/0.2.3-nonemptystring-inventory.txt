@@ -1,0 +1,152 @@
+# WBS 0.2.3 NonEmptyString Impact Inventory
+# Date: 2026-01-25
+# Session: 19
+
+## Step 0a: NonEmptyString Usage Inventory
+
+### Command 1: Direct usages
+$ rg -n 'NonEmptyString' packages/ --type ts
+
+packages/protocol/src/types.ts:5:  NonEmptyStringType,
+packages/protocol/src/schemas/artifact-base.ts:2:import { Uuid, IsoDateTime, NonEmptyString, ArtifactType, ModelRef } from './common.js';
+packages/protocol/src/schemas/artifact-base.ts:7:  sessionId: NonEmptyString,
+packages/protocol/src/schemas/artifact-base.ts:12:  tags: z.array(NonEmptyString).default([]),
+packages/protocol/src/schemas/decision.ts:2:import { NonEmptyString, ArtifactRef } from './common.js';
+packages/protocol/src/schemas/decision.ts:7:  decision: NonEmptyString,
+packages/protocol/src/schemas/decision.ts:8:  rationale: NonEmptyString,
+packages/protocol/src/schemas/plan.ts:2:import { NonEmptyString } from './common.js';
+packages/protocol/src/schemas/plan.ts:6:  id: NonEmptyString,
+packages/protocol/src/schemas/plan.ts:7:  statement: NonEmptyString,
+packages/protocol/src/schemas/plan.ts:9:    test: NonEmptyString,
+packages/protocol/src/schemas/plan.ts:10:    expectedIfTrue: NonEmptyString,
+packages/protocol/src/schemas/plan.ts:11:    expectedIfFalse: NonEmptyString
+packages/protocol/src/schemas/plan.ts:16:  id: NonEmptyString,
+packages/protocol/src/schemas/plan.ts:17:  title: NonEmptyString,
+packages/protocol/src/schemas/plan.ts:19:  produces: z.array(NonEmptyString).default([])
+packages/protocol/src/schemas/plan.ts:24:  problemSummary: NonEmptyString,
+packages/protocol/src/schemas/plan.ts:25:  assumptions: z.array(NonEmptyString).default([]),
+packages/protocol/src/schemas/plan.ts:26:  unknowns: z.array(NonEmptyString).default([]),
+packages/protocol/src/schemas/common.ts:6:export const NonEmptyString = z.string().min(1);
+packages/protocol/src/schemas/common.ts:14:  vendor: NonEmptyString,
+packages/protocol/src/schemas/common.ts:15:  name: NonEmptyString,
+packages/protocol/src/schemas/common.ts:26:  errorCode: NonEmptyString,
+packages/protocol/src/schemas/common.ts:27:  message: NonEmptyString,
+packages/protocol/src/schemas/common.ts:43:export type NonEmptyString = z.infer<typeof NonEmptyString>;
+packages/protocol/src/schemas/critique.ts:2:import { NonEmptyString, ArtifactRef } from './common.js';
+packages/protocol/src/schemas/critique.ts:6:  id: NonEmptyString,
+packages/protocol/src/schemas/critique.ts:8:  statement: NonEmptyString,
+packages/protocol/src/schemas/critique.ts:17:  summary: NonEmptyString,
+packages/protocol/src/schemas/index.ts:5:  NonEmptyString,
+packages/protocol/src/schemas/index.ts:18:  NonEmptyString as NonEmptyStringType,
+packages/protocol/src/schemas/session.ts:2:import { NonEmptyString, IsoDateTime, SessionState } from './common.js';
+packages/protocol/src/schemas/session.ts:5:  sessionId: NonEmptyString,
+packages/protocol/src/schemas/common.test.ts:3:import { Uuid, IsoDateTime, NonEmptyString, ArtifactType, SessionState } from './common.js';
+packages/protocol/src/schemas/common.test.ts:59:describe('NonEmptyString Schema', () => {
+packages/protocol/src/schemas/common.test.ts:61:    const result = NonEmptyString.safeParse('a');
+packages/protocol/src/schemas/common.test.ts:66:    const result = NonEmptyString.safeParse('hello world');
+packages/protocol/src/schemas/common.test.ts:71:    const result = NonEmptyString.safeParse('');
+packages/protocol/src/schemas/common.test.ts:76:    // See Design Decision in WBS 0.2.1: NonEmptyString validates structure, not semantics
+packages/protocol/src/schemas/common.test.ts:77:    const result = NonEmptyString.safeParse('   ');
+packages/protocol/src/schemas/common.test.ts:82:    const result = NonEmptyString.safeParse(123);
+
+### Command 2: Imports
+$ rg -n 'import.*NonEmptyString' packages/ apps/ --type ts
+
+packages/protocol/src/schemas/artifact-base.ts:2:import { Uuid, IsoDateTime, NonEmptyString, ArtifactType, ModelRef } from './common.js';
+packages/protocol/src/schemas/decision.ts:2:import { NonEmptyString, ArtifactRef } from './common.js';
+packages/protocol/src/schemas/plan.ts:2:import { NonEmptyString } from './common.js';
+packages/protocol/src/schemas/critique.ts:2:import { NonEmptyString, ArtifactRef } from './common.js';
+packages/protocol/src/schemas/session.ts:2:import { NonEmptyString, IsoDateTime, SessionState } from './common.js';
+packages/protocol/src/schemas/common.test.ts:3:import { Uuid, IsoDateTime, NonEmptyString, ArtifactType, SessionState } from './common.js';
+
+### Command 3: Field usages (apps/ has no matches)
+$ rg -n 'NonEmptyString' apps/ --type ts
+No matches
+
+## Summary Table (Unique Consumer Schemas/Files)
+
+| Schema/File | Fields Using NonEmptyString | Classification |
+|-------------|----------------------------|----------------|
+| ModelRef (common.ts) | vendor, name | identifier |
+| ErrorBody (common.ts) | errorCode, message | identifier / human-text |
+| ArtifactBase (artifact-base.ts) | sessionId, tags[] | identifier |
+| Plan (plan.ts) | problemSummary, assumptions[], unknowns[], hypothesis.id/statement/test/expectedIfTrue/expectedIfFalse, step.id/title/produces[] | identifier / human-text |
+| Critique (critique.ts) | disagreement.id/statement, summary | identifier / human-text |
+| Decision (decision.ts) | decision, rationale | human-text |
+| Session (session.ts) | sessionId | identifier |
+
+Total occurrence count: 36 occurrences (including definition, type export, imports, and tests)
+
+---
+
+## Step 0b: Empty/Whitespace Producer Search
+
+### 0b.1 Empty string (double quotes)
+$ rg -n --pcre2 '(vendor|name|version|errorCode|message):\s*""' packages/ apps/ --type ts
+No matches
+
+### 0b.1 Empty string (single quotes)
+$ rg -n --pcre2 "(vendor|name|version|errorCode|message):\s*''" packages/ apps/ --type ts
+No matches
+
+### 0b.2 Whitespace-only (double quotes)
+$ rg -n --pcre2 '(vendor|name|version|errorCode|message):\s*"\s+"' packages/ apps/ --type ts
+No matches
+
+### 0b.2 Whitespace-only (single quotes)
+$ rg -n --pcre2 "(vendor|name|version|errorCode|message):\s*'\s+'" packages/ apps/ --type ts
+No matches
+
+### 0b.3 Backticks (empty)
+$ rg -n --pcre2 '(vendor|name|version|errorCode|message):\s*`\s*`' packages/ apps/ --type ts
+No matches
+
+### 0b.3 Backticks (whitespace-only)
+$ rg -n --pcre2 '(vendor|name|version|errorCode|message):\s*`\s+`' packages/ apps/ --type ts
+No matches
+
+### 0b.4 Helper builders and fixtures
+$ rg -n 'createModelRef|buildModelRef|mockModelRef|modelRefFactory|createArtifactRef|buildArtifactRef|mockArtifactRef|createErrorBody|buildErrorBody|mockError' packages/ apps/ --type ts
+No matches
+
+### 0b.5 Schema usage sites (parse/safeParse)
+$ rg -n --pcre2 '\b(ModelRef|ArtifactRef|NonEmptyString)\.(safeParse|parse)\b' packages/ apps/ --type ts
+No matches
+
+### 0b.6 String normalization utilities
+$ rg -n --pcre2 '\.(trim|replace|normalize)\(|\b(sanitize|collapseWhitespace|stripWhitespace)\b' packages/ apps/ --type ts
+No matches
+
+### 0b.7 ErrorBody constructors (GATE)
+$ rg -n 'ErrorBody|errorBody' packages/ apps/ --type ts -A 3
+(Only schema definitions found - no value producers)
+
+$ rg -n 'toErrorResponse|mapError|formatError|buildError|createError.*Body' packages/ apps/ --type ts
+No matches
+
+$ rg -n --pcre2 'catch\s*\([^)]*\)\s*\{' packages/ apps/ --type ts -A 5
+No matches
+
+$ rg -n --pcre2 'reply\.(code|status).*\.(send|json)|res\.(status|json).*error' packages/ apps/ --type ts -A 2
+No matches
+
+$ rg -n 'wrapError|handleError|errorHandler|onError' packages/ apps/ --type ts -A 3
+No matches
+
+---
+
+## Step 0b Completion Summary
+
+- 0b.1 Empty (double quotes): 0 matches
+- 0b.1 Empty (single quotes): 0 matches
+- 0b.2 Whitespace (double quotes): 0 matches
+- 0b.2 Whitespace (single quotes): 0 matches
+- 0b.3 Backticks (empty): 0 matches
+- 0b.3 Backticks (whitespace): 0 matches
+- 0b.4 Helper builders: 0 matches
+- 0b.5 Schema usage sites: 0 matches
+- 0b.6 Normalization utilities: 0 matches
+- 0b.7 ErrorBody constructors: 0 producer matches (only schema definitions)
+
+**Total: 0 problematic matches**
+**Overall Conclusion**: Zero matches - no triage required. Safe to proceed with schema tightening.

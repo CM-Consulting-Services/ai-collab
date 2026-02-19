@@ -1,0 +1,30 @@
+{
+  "name": "@ai-collab/service",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "node --watch dist/index.js",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "^25.0.9",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  },
+  "dependencies": {
+    "@ai-collab/prompts": "^0.1.0",
+    "@ai-collab/protocol": "^0.1.0",
+    "@anthropic-ai/sdk": "^0.74.0",
+    "fastify": "^5.7.1",
+    "openai": "^4.104.0",
+    "zod": "^4.3.5"
+  },
+  "private": "true"
+}

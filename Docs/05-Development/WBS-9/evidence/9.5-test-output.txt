@@ -1,0 +1,16 @@
+
+> @ai-collab/service@1.0.0 test
+> vitest run chain-verifier.test.ts schema-validator.test.ts result-builder.test.ts
+
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/home/casey/projects/ai-collab/apps/service[39m
+
+ [32m✓[39m src/orchestration/result-builder.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m src/orchestration/chain-verifier.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/orchestration/schema-validator.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m23 passed[39m[22m[90m (23)[39m
+[2m   Start at [22m 12:40:38
+[2m   Duration [22m 431ms[2m (transform 378ms, setup 0ms, import 531ms, tests 34ms, environment 0ms)[22m
+

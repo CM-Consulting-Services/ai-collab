@@ -1,0 +1,15 @@
+
+> @ai-collab/protocol@0.1.0 test
+> vitest run
+
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/home/casey/projects/ai-collab/packages/protocol[39m
+
+ [32m✓[39m src/schemas/artifact-base.test.ts [2m([22m[2m41 tests[22m[2m)[22m[32m 49[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts [2m([22m[2m162 tests[22m[2m)[22m[32m 114[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m203 passed[39m[22m[90m (203)[39m
+[2m   Start at [22m 07:44:23
+[2m   Duration [22m 718ms[2m (transform 434ms, setup 0ms, import 706ms, tests 162ms, environment 1ms)[22m
+

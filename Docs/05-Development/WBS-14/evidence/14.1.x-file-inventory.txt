@@ -1,0 +1,209 @@
+WBS 14.1.x File Inventory
+Generated: 2026-02-17
+Purpose: Verify all files and symbols referenced in plan exist before rewriting
+
+================================================================================
+VERIFICATION STATUS: COMPLETE
+================================================================================
+
+All required files and symbols FOUND. No hard stops.
+
+================================================================================
+REQUIRED FILES
+================================================================================
+
+1. webview-security.ts
+   Location: /home/casey/projects/ai-collab/apps/extension/src/views/webview-security.ts
+   Status: ✓ EXISTS
+   Required exports:
+   - generateNonce(): string                           ✓ Line 10
+   - escapeHtml(text: string): string                  ✓ Line 38
+   - generateCsp(nonce: string, cspSource: string): string  ✓ Line 56
+   - getWebviewUri(...)                                ✓ Line 23
+
+2. artifact-client.ts
+   Location: /home/casey/projects/ai-collab/apps/extension/src/api/artifact-client.ts
+   Status: ✓ EXISTS
+   Required exports:
+   - class ArtifactClient                              ✓ Line 13
+   - getArtifact(artifactId: string): Promise<ApiResult<Artifact>>  ✓ Line 21
+   Notes: Signature CONFIRMED as single-parameter (artifactId only) - UF-14.1-4 resolution verified
+
+3. webview-messages.ts
+   Location: /home/casey/projects/ai-collab/apps/extension/src/types/webview-messages.ts
+   Status: ✓ EXISTS (will be modified)
+   Current exports:
+   - WebviewMessage type                               ✓ Line 7
+   - ExtensionMessage type                             ✓ Line 17
+   - validateWebviewMessage function                   ✓ Line 31
+   Action: Will add ArtifactWebviewMessage type and validator per Correction B
+
+================================================================================
+REQUIRED PROTOCOL EXPORTS
+================================================================================
+
+Protocol Package: @ai-collab/protocol
+Main exports file: /home/casey/projects/ai-collab/packages/protocol/src/schemas/index.ts
+Status: ✓ ALL VERIFIED
+
+1. Artifact discriminated union
+   Export: Artifact (Zod schema)                       ✓ Line 127
+   Type export: Artifact                                ✓ Line 134
+   Discriminator: 'artifactType' field
+   Union members:
+   - PlanArtifact                                       ✓ Line 128
+   - CritiqueArtifact                                   ✓ Line 129
+   - DecisionArtifact                                   ✓ Line 130
+   - PatchArtifact                                      ✓ Line 131
+
+2. Type-specific artifact schemas
+   a) PlanArtifactType
+      Export: PlanArtifact (type)                       ✓ index.ts:49
+      Source: ./plan.js
+
+   b) CritiqueArtifactType
+      Export: CritiqueArtifact (type)                   ✓ index.ts:61
+      Source: ./critique.js
+
+   c) DecisionArtifactType
+      Export: DecisionArtifact (type)                   ✓ index.ts:71
+      Source: ./decision.js
+
+   d) PatchArtifactType
+      Export: PatchArtifact (type)                      ✓ index.ts:85
+      Source: ./patch.js
+
+3. ArtifactBaseType
+   Export: ArtifactBase (type as ArtifactBaseType)      ✓ index.ts:36
+   Source: ./artifact-base.js
+   Common fields: artifactId, artifactType, version, sessionId, createdAt
+
+4. ArtifactType enum
+   Export: ArtifactType (Zod enum)                      ✓ common.ts:26
+   Values: 'plan' | 'critique' | 'decision' | 'patch'   ✓ Verified
+   Type export: ArtifactType (type)                     ✓ index.ts:22
+
+================================================================================
+FILES TO CREATE (per plan scope)
+================================================================================
+
+1. artifact-viewer-base.ts
+   Location: /home/casey/projects/ai-collab/apps/extension/src/views/
+   Status: ✗ DOES NOT EXIST (will create)
+   Purpose: Base webview controller for artifact display
+
+2. artifact-renderer.ts
+   Location: /home/casey/projects/ai-collab/apps/extension/src/views/
+   Status: ✗ DOES NOT EXIST (will create)
+   Purpose: Pure rendering functions (no VS Code types per Correction E)
+
+3. artifact-viewer-base.test.ts
+   Location: /home/casey/projects/ai-collab/apps/extension/src/views/
+   Status: ✗ DOES NOT EXIST (will create)
+   Purpose: Unit tests for controller
+
+4. artifact-renderer.test.ts
+   Location: /home/casey/projects/ai-collab/apps/extension/src/views/
+   Status: ✗ DOES NOT EXIST (will create)
+   Purpose: Unit tests for renderers (XSS, unknown types, CSP)
+
+================================================================================
+DEPENDENCY VERIFICATION
+================================================================================
+
+1. API Client patterns (from WBS 11.2.3)
+   ApiResult<T> type usage                              ✓ Verified in artifact-client.ts:21
+   Error signaling via ApiResult                        ✓ Pattern confirmed
+
+2. Webview security patterns
+   CSP nonce usage                                      ✓ generateNonce exists
+   HTML escaping                                        ✓ escapeHtml exists
+   generateCsp utility (Correction D requirement)       ✓ Function exists at webview-security.ts:56
+   Signature: (nonce: string, cspSource: string): string ✓ Matches plan
+
+3. VS Code Webview API
+   vscode.Webview.cspSource property                    ✓ Standard VS Code API
+   vscode.window.createWebviewPanel                     ✓ Standard VS Code API
+
+================================================================================
+CORRECTION REQUIREMENTS VERIFICATION
+================================================================================
+
+Correction A: Remove all casts in renderer dispatch
+   Required: Switch-based discriminated union narrowing
+   Files impacted: artifact-renderer.ts (to create)
+   Status: ✓ Plan ready - will use switch statement, no casts
+
+Correction B: Treat webview messages as untrusted boundary
+   Required: isArtifactWebviewMessage(x: unknown): x is ArtifactWebviewMessage
+   Files impacted: webview-messages.ts (to modify)
+   Existing pattern: validateWebviewMessage exists at line 31
+   Status: ✓ Plan ready - will add validator following existing pattern
+
+Correction C: Type Boundary Gate (0.65) is NOT N/A
+   Required: Apply gate to webview message validation
+   Files impacted: Test files (artifact-viewer-base.test.ts)
+   Status: ✓ Plan ready - will test valid/invalid message shapes
+
+Correction D: CSP must use generateCsp utility
+   Required: generateCsp(nonce, cspSource) from webview-security
+   Symbol location: webview-security.ts:56
+   Status: ✓ VERIFIED - function exists with correct signature
+
+Correction E: Keep renderer module free of VS Code types
+   Required: Pass cspSource as string parameter
+   Files impacted: artifact-renderer.ts (to create)
+   Status: ✓ Plan ready - renderArtifactHtml will accept string
+
+================================================================================
+HARD STOP CHECK
+================================================================================
+
+Checking for conditions that would require HARD STOP:
+
+1. Missing protocol exports?                            NO - all verified
+2. Missing config keys?                                 N/A - no config in this WBS
+3. Missing client signatures?                           NO - ArtifactClient.getArtifact verified
+4. CSP resource path mismatch?                          NO - generateCsp exists
+5. Need for casts/any due to missing types?             NO - all types available
+
+RESULT: ✓ NO HARD STOPS - PROCEED TO REWRITE
+
+================================================================================
+SYMBOL TABLE SUMMARY
+================================================================================
+
+From @ai-collab/protocol:
+- Artifact (discriminated union type)
+- ArtifactBaseType
+- PlanArtifactType
+- CritiqueArtifactType
+- DecisionArtifactType
+- PatchArtifactType
+- ArtifactType (enum)
+
+From webview-security module:
+- generateNonce(): string
+- escapeHtml(text: string): string
+- generateCsp(nonce: string, cspSource: string): string
+- getWebviewUri(...)
+
+From artifact-client module:
+- ArtifactClient class
+- getArtifact(artifactId: string): Promise<ApiResult<Artifact>>
+
+From webview-messages module:
+- WebviewMessage type
+- ExtensionMessage type
+- validateWebviewMessage(data: unknown): data is WebviewMessage
+
+================================================================================
+CONCLUSION
+================================================================================
+
+All required files and symbols VERIFIED.
+All corrections (A-E) have dependencies satisfied.
+No missing types that would force unsafe casts.
+No missing utilities that would require reimplementation.
+
+STATUS: ✓ READY FOR PLAN REWRITE

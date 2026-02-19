@@ -1,0 +1,11 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v1.6.1 /home/casey/projects/ai-collab/apps/extension
+
+ ✓ src/views/artifact-renderer.test.ts  (29 tests) 30ms
+
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+   Start at  05:28:01
+   Duration  1.81s (transform 215ms, setup 67ms, collect 140ms, tests 30ms, environment 0ms, prepare 438ms)
+

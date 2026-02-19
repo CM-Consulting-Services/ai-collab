@@ -1,0 +1,252 @@
+
+> ai-collab-vscode@0.1.0 test
+> vitest run
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v1.6.1 /home/casey/projects/ai-collab/apps/extension
+
+ ✓ src/services/orchestration-service.test.ts  (8 tests) 50ms
+ ✓ src/views/progress-ordering-policy.test.ts  (13 tests) 41ms
+stderr | src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > Error handling > skips unreadable files
+Failed to read /workspace/unreadable.txt: Error: Permission denied
+    at /home/casey/projects/ai-collab/apps/extension/src/services/workspace-context-builder.test.ts:229:34
+    at file:///home/casey/projects/ai-collab/apps/extension/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///home/casey/projects/ai-collab/apps/extension/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///home/casey/projects/ai-collab/apps/extension/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///home/casey/projects/ai-collab/apps/extension/node_modules/@vitest/runner/dist/index.js:909:15)
+    at runSuite (file:///home/casey/projects/ai-collab/apps/extension/node_modules/@vitest/runner/dist/index.js:909:15)
+    at runSuite (file:///home/casey/projects/ai-collab/apps/extension/node_modules/@vitest/runner/dist/index.js:909:15)
+    at runFiles (file:///home/casey/projects/ai-collab/apps/extension/node_modules/@vitest/runner/dist/index.js:958:5)
+    at startTests (file:///home/casey/projects/ai-collab/apps/extension/node_modules/@vitest/runner/dist/index.js:967:3)
+    at file:///home/casey/projects/ai-collab/apps/extension/node_modules/vitest/dist/chunks/runtime-runBaseTests.oAvMKtQC.js:116:7
+
+ ✓ src/services/workspace-context-builder.test.ts  (9 tests) 59ms
+ ✓ src/errors/error-messages.test.ts  (19 tests) 37ms
+ ✓ src/views/bucket-detail-component.test.ts  (14 tests) 17ms
+ ✓ src/views/progress-event-handler.test.ts  (26 tests) 46ms
+ ✓ src/config/config-manager.test.ts  (27 tests) 57ms
+ ✓ src/errors/error-display.test.ts  (9 tests) 43ms
+ ✓ src/views/progress-notifications.test.ts  (23 tests) 66ms
+ ✓ src/services/health-check-service.test.ts  (14 tests) 65ms
+ ✓ src/test/views/session-tree-provider.test.ts  (11 tests) 80ms
+ ✓ src/test/views/html-renderer.test.ts  (8 tests) 106ms
+ ✓ src/components/flow-history-renderer.test.ts  (11 tests) 111ms
+ ✓ src/views/orchestration-form-view.test.ts  (5 tests) 62ms
+ ✓ src/test/views/session-detail-view.test.ts  (10 tests) 354ms
+ ✓ src/views/orchestration-progress-view.test.ts  (9 tests) 489ms
+ ✓ src/api/session-client.test.ts  (11 tests) 69ms
+ ✓ src/api/artifact-client.test.ts  (9 tests) 100ms
+ ❯ src/api/orchestration-client.test.ts  (19 tests | 2 failed) 342ms
+   ❯ src/api/orchestration-client.test.ts > OrchestrationClient > listFlows > should list flows for a session (13.4.x-flow-list)
+     → expected false to be true // Object.is equality
+   ❯ src/api/orchestration-client.test.ts > OrchestrationClient > getFlow > should get flow detail (13.4.x-flow-detail)
+     → expected false to be true // Object.is equality
+ ✓ src/api/health-check.test.ts  (6 tests) 735ms
+ ✓ src/api/http-client.test.ts  (16 tests) 1127ms
+ ✓ src/views/progress-connection-state.test.ts  (16 tests) 62ms
+ ✓ src/test/fixtures.test.ts  (13 tests) 159ms
+ ✓ src/test/test-utils.test.ts  (16 tests) 45ms
+ ✓ src/test/unit/shared/session-ui.test.ts  (22 tests) 94ms
+ ✓ src/test/unit/services/notification-service.test.ts  (8 tests) 113ms
+ ✓ src/test/views/timeline-composer.test.ts  (7 tests) 16ms
+ ✓ src/types/orchestration-draft.test.ts  (4 tests) 24ms
+ ❯ src/test/views/webview-security.test.ts  (14 tests | 1 failed) 111ms
+   ❯ src/test/views/webview-security.test.ts > webview-security > generateCsp > should include script-src with nonce only
+     → expected 'default-src \'none\'; img-src vscode-…' to contain 'script-src \'nonce-nonce456\''
+ ✓ src/test/commands/create-session.test.ts  (4 tests) 28ms
+ ✓ src/utils/file-stats.test.ts  (6 tests) 63ms
+ ✓ src/api/validation.test.ts  (12 tests) 45ms
+ ✓ src/utils/redaction.test.ts  (6 tests) 21ms
+ ✓ src/types/webview-message.test.ts  (13 tests) 61ms
+ ✓ src/components/flow-status-badge.test.ts  (9 tests) 30ms
+ ✓ src/test/types/webview-messages.test.ts  (18 tests) 103ms
+ ✓ src/api/errors.test.ts  (12 tests) 132ms
+ ✓ src/components/context-picker.test.ts  (4 tests) 77ms
+ ✓ src/test/views/session-tree-item.test.ts  (6 tests) 97ms
+ ✓ src/commands/require-online.test.ts  (8 tests) 109ms
+ ✓ src/test/utils/time-utils.test.ts  (5 tests) 19ms
+ ✓ src/test/unit/components/usage-display.test.ts  (6 tests) 47ms
+ ✓ src/utils/preset-mapper.test.ts  (5 tests) 35ms
+ ✓ src/test/unit/components/error-guidance.test.ts  (4 tests) 126ms
+ ✓ src/test/utils/artifact-utils.test.ts  (10 tests) 154ms
+ ✓ src/test/commands/refresh-sessions.test.ts  (2 tests) 28ms
+ ✓ src/config/schema-defaults.test.ts  (1 test) 25ms
+ ✓ src/test/utils/string-utils.test.ts  (6 tests) 15ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/api/orchestration-client.test.ts > OrchestrationClient > listFlows > should list flows for a session (13.4.x-flow-list)
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/api/orchestration-client.test.ts:500:25
+    498|       const result = await client.listFlows('session-123');
+    499| 
+    500|       expect(result.ok).toBe(true);
+       |                         ^
+    501|       if (result.ok) {
+    502|         expect(result.data).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/api/orchestration-client.test.ts > OrchestrationClient > getFlow > should get flow detail (13.4.x-flow-detail)
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/api/orchestration-client.test.ts:556:25
+    554|       const result = await client.getFlow('flow-1');
+    555| 
+    556|       expect(result.ok).toBe(true);
+       |                         ^
+    557|       if (result.ok) {
+    558|         expect(result.data.flowId).toBe('flow-1');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/test/views/webview-security.test.ts > webview-security > generateCsp > should include script-src with nonce only
+AssertionError: expected 'default-src \'none\'; img-src vscode-…' to contain 'script-src \'nonce-nonce456\''
+
+- Expected
++ Received
+
+- script-src 'nonce-nonce456'
++ default-src 'none'; img-src vscode-webview://xyz; style-src vscode-webview://xyz 'nonce-nonce456'; script-src vscode-webview://xyz;
+
+ ❯ src/test/views/webview-security.test.ts:71:19
+     69|     it('should include script-src with nonce only', () => {
+     70|       const csp = generateCsp('nonce456', 'vscode-webview://xyz');
+     71|       expect(csp).toContain("script-src 'nonce-nonce456'");
+       |                   ^
+     72|     });
+     73|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+ Test Files  2 failed | 46 passed (48)
+      Tests  3 failed | 511 passed (514)
+   Start at  10:30:24
+   Duration  9.17s (transform 17.12s, setup 11.86s, collect 33.96s, tests 5.89s, environment 65ms, prepare 38.88s)
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /home/casey/projects/ai-collab/apps/extension
+npm error workspace ai-collab-vscode@0.1.0
+npm error location /home/casey/projects/ai-collab/apps/extension
+npm error command failed
+npm error command sh -c vitest run
+
+> ai-collab-vscode@0.1.0 test
+> vitest run
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v1.6.1 /home/casey/projects/ai-collab/apps/extension
+
+ ✓ src/services/orchestration-service.test.ts  (8 tests) 42ms
+ ✓ src/views/progress-ordering-policy.test.ts  (13 tests) 37ms
+ ✓ src/errors/error-messages.test.ts  (19 tests) 21ms
+stderr | src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > Error handling > skips unreadable files
+Failed to read /workspace/unreadable.txt: Error: Permission denied
+    at /home/casey/projects/ai-collab/apps/extension/src/services/workspace-context-builder.test.ts:229:34
+    at file:///home/casey/projects/ai-collab/apps/extension/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///home/casey/projects/ai-collab/apps/extension/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///home/casey/projects/ai-collab/apps/extension/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///home/casey/projects/ai-collab/apps/extension/node_modules/@vitest/runner/dist/index.js:909:15)
+    at runSuite (file:///home/casey/projects/ai-collab/apps/extension/node_modules/@vitest/runner/dist/index.js:909:15)
+    at runSuite (file:///home/casey/projects/ai-collab/apps/extension/node_modules/@vitest/runner/dist/index.js:909:15)
+    at runFiles (file:///home/casey/projects/ai-collab/apps/extension/node_modules/@vitest/runner/dist/index.js:958:5)
+    at startTests (file:///home/casey/projects/ai-collab/apps/extension/node_modules/@vitest/runner/dist/index.js:967:3)
+    at file:///home/casey/projects/ai-collab/apps/extension/node_modules/vitest/dist/chunks/runtime-runBaseTests.oAvMKtQC.js:116:7
+
+ ✓ src/services/workspace-context-builder.test.ts  (9 tests) 45ms
+ ✓ src/services/health-check-service.test.ts  (14 tests) 71ms
+ ✓ src/views/bucket-detail-component.test.ts  (14 tests) 37ms
+ ✓ src/views/progress-notifications.test.ts  (23 tests) 80ms
+ ✓ src/views/progress-event-handler.test.ts  (26 tests) 73ms
+ ✓ src/errors/error-display.test.ts  (9 tests) 40ms
+ ✓ src/test/views/session-tree-provider.test.ts  (11 tests) 72ms
+ ✓ src/config/config-manager.test.ts  (27 tests) 74ms
+ ✓ src/views/orchestration-form-view.test.ts  (5 tests) 80ms
+ ✓ src/test/views/html-renderer.test.ts  (8 tests) 134ms
+ ✓ src/components/flow-history-renderer.test.ts  (11 tests) 177ms
+ ✓ src/test/views/session-detail-view.test.ts  (10 tests) 120ms
+ ✓ src/views/orchestration-progress-view.test.ts  (9 tests) 594ms
+ ✓ src/api/artifact-client.test.ts  (9 tests) 131ms
+ ✓ src/api/session-client.test.ts  (11 tests) 153ms
+ ❯ src/api/orchestration-client.test.ts  (19 tests | 1 failed | 1 skipped) 272ms
+   ❯ src/api/orchestration-client.test.ts > OrchestrationClient > listFlows > should list flows for a session (13.4.x-flow-list)
+     → expected false to be true // Object.is equality
+ ✓ src/api/health-check.test.ts  (6 tests) 697ms
+ ✓ src/views/progress-connection-state.test.ts  (16 tests) 69ms
+ ✓ src/test/unit/shared/session-ui.test.ts  (22 tests) 140ms
+ ✓ src/api/http-client.test.ts  (16 tests) 1231ms
+ ✓ src/test/fixtures.test.ts  (13 tests) 99ms
+ ✓ src/utils/redaction.test.ts  (6 tests) 73ms
+ ✓ src/test/test-utils.test.ts  (16 tests) 122ms
+ ✓ src/utils/file-stats.test.ts  (6 tests) 85ms
+ ✓ src/api/validation.test.ts  (12 tests) 44ms
+ ✓ src/test/types/webview-messages.test.ts  (18 tests) 63ms
+ ✓ src/test/views/timeline-composer.test.ts  (7 tests) 39ms
+ ✓ src/components/flow-status-badge.test.ts  (9 tests) 34ms
+ ✓ src/test/unit/services/notification-service.test.ts  (8 tests) 67ms
+ ✓ src/test/commands/create-session.test.ts  (4 tests) 42ms
+ ✓ src/types/webview-message.test.ts  (13 tests) 61ms
+ ✓ src/test/views/webview-security.test.ts  (14 tests) 73ms
+ ✓ src/types/orchestration-draft.test.ts  (4 tests) 143ms
+ ✓ src/api/errors.test.ts  (12 tests) 103ms
+ ✓ src/test/views/session-tree-item.test.ts  (6 tests) 79ms
+ ✓ src/utils/preset-mapper.test.ts  (5 tests) 18ms
+ ✓ src/commands/require-online.test.ts  (8 tests) 31ms
+ ✓ src/components/context-picker.test.ts  (4 tests) 18ms
+ ✓ src/test/utils/time-utils.test.ts  (5 tests) 29ms
+ ✓ src/test/utils/artifact-utils.test.ts  (10 tests) 65ms
+ ✓ src/config/schema-defaults.test.ts  (1 test) 128ms
+ ✓ src/test/utils/string-utils.test.ts  (6 tests) 94ms
+ ✓ src/test/unit/components/error-guidance.test.ts  (4 tests) 139ms
+ ✓ src/test/commands/refresh-sessions.test.ts  (2 tests) 46ms
+ ✓ src/test/unit/components/usage-display.test.ts  (6 tests) 67ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/api/orchestration-client.test.ts > OrchestrationClient > listFlows > should list flows for a session (13.4.x-flow-list)
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/api/orchestration-client.test.ts:501:25
+    499|       const result = await client.listFlows('session-123');
+    500| 
+    501|       expect(result.ok).toBe(true);
+       |                         ^
+    502|       if (result.ok) {
+    503|         expect(result.data).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 47 passed (48)
+      Tests  1 failed | 512 passed | 1 skipped (514)
+   Start at  10:33:30
+   Duration  10.67s (transform 18.87s, setup 10.46s, collect 40.39s, tests 6.15s, environment 48ms, prepare 37.78s)
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /home/casey/projects/ai-collab/apps/extension
+npm error workspace ai-collab-vscode@0.1.0
+npm error location /home/casey/projects/ai-collab/apps/extension
+npm error command failed
+npm error command sh -c vitest run

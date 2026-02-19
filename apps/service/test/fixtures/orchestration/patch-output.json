@@ -1,0 +1,38 @@
+{
+  "artifactId": "550e8400-e29b-41d4-a716-446655440004",
+  "artifactType": "patch",
+  "sessionId": "session-1",
+  "version": 1,
+  "createdAt": "2024-01-01T00:03:00.000Z",
+  "model": {
+    "vendor": "anthropic",
+    "name": "claude-sonnet-4",
+    "version": "20250101"
+  },
+  "tags": [],
+  "appliesTo": {
+    "artifactId": "550e8400-e29b-41d4-a716-446655440003",
+    "version": 1
+  },
+  "summary": "Add concurrent flow execution test to orchestration integration test suite as recommended by critique.",
+  "targetFiles": [
+    {
+      "path": "apps/service/test/integration/orchestration-concurrent.test.ts",
+      "language": "typescript",
+      "hunks": [
+        {
+          "oldRange": {
+            "start": 0,
+            "count": 0
+          },
+          "newRange": {
+            "start": 1,
+            "count": 45
+          },
+          "oldContent": "",
+          "newContent": "import { describe, it, expect, beforeEach } from 'vitest';\nimport { executeFlow } from '../../src/orchestration/flow-executor.js';\nimport { SessionFlowLock } from '../../src/orchestration/session-flow-lock.js';\n\ndescribe('Orchestration Concurrent Flow Execution', () => {\n  it('should allow multiple flows in different sessions', async () => {\n    const lock = new SessionFlowLock();\n    const flow1 = { sessionId: 's1', flowId: 'f1', steps: [] };\n    const flow2 = { sessionId: 's2', flowId: 'f2', steps: [] };\n\n    const result1 = await executeFlow(flow1, { lock });\n    const result2 = await executeFlow(flow2, { lock });\n\n    expect(result1.ok).toBe(true);\n    expect(result2.ok).toBe(true);\n  });\n\n  it('should block second flow in same session', async () => {\n    const lock = new SessionFlowLock();\n    const flow1 = { sessionId: 's1', flowId: 'f1', steps: [] };\n    const flow2 = { sessionId: 's1', flowId: 'f2', steps: [] };\n\n    const promise1 = executeFlow(flow1, { lock });\n    const result2 = await executeFlow(flow2, { lock });\n\n    expect(result2.ok).toBe(false);\n    expect(result2.error.errorCode).toBe('CONFLICT');\n\n    await promise1;\n  });\n});\n"
+        }
+      ]
+    }
+  ]
+}

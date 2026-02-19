@@ -1,0 +1,25 @@
+
+> ai-collab-vscode@0.1.0 test
+> vitest run
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v1.6.1 /home/casey/projects/ai-collab/apps/extension
+
+ ✓ src/test/fixtures.test.ts  (13 tests) 18ms
+ ✓ src/api/validation.test.ts  (9 tests) 13ms
+ ✓ src/api/errors.test.ts  (12 tests) 20ms
+ ✓ src/config/schema-defaults.test.ts  (1 test) 13ms
+ ✓ src/config/config-manager.test.ts  (11 tests) 15ms
+ ✓ src/test/test-utils.test.ts  (16 tests) 35ms
+ ✓ src/api/session-client.test.ts  (11 tests) 103ms
+ ✓ src/api/artifact-client.test.ts  (9 tests) 117ms
+ ✓ src/api/orchestration-client.test.ts  (11 tests) 158ms
+ ✓ src/api/health-check.test.ts  (6 tests) 668ms
+ ✓ src/api/http-client.test.ts  (16 tests) 1031ms
+
+ Test Files  11 passed (11)
+      Tests  115 passed (115)
+   Start at  17:27:17
+   Duration  2.93s (transform 3.34s, setup 1ms, collect 7.52s, tests 2.19s, environment 7ms, prepare 3.96s)
+

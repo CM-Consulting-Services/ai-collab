@@ -1,0 +1,2 @@
+apps/extension/src/views/orchestration-form-view.ts:22: * - Uses typed config getters, NOT generic .get<T>() calls
+PASS: no .get< calls found

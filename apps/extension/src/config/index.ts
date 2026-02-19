@@ -8,3 +8,8 @@ export {
   AUTO_REFRESH_DEFAULT,
   MAX_CONTEXT_FILES_DEFAULT,
 } from './defaults';
+export type { ContextCaptureSettings } from './context-settings';
+export {
+  validateContextSettings,
+  createDefaultContextSettings,
+} from './context-settings';

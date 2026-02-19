@@ -1,0 +1,15 @@
+
+> @ai-collab/service@1.0.0 test
+> vitest run logging.test.ts
+
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/home/casey/projects/ai-collab/apps/service[39m
+
+ [32m✓[39m src/orchestration/logging.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m src/provider/logging.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m31 passed[39m[22m[90m (31)[39m
+[2m   Start at [22m 14:20:21
+[2m   Duration [22m 359ms[2m (transform 225ms, setup 0ms, import 274ms, tests 51ms, environment 0ms)[22m
+

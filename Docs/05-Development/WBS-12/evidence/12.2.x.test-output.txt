@@ -1,0 +1,21 @@
+
+> ai-collab-vscode@0.1.0 test
+> vitest run src/test/views/session-detail-view.test.ts src/test/views/timeline-composer.test.ts src/test/views/webview-security.test.ts src/test/types/webview-messages.test.ts src/test/utils
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v1.6.1 /home/casey/projects/ai-collab/apps/extension
+
+ ✓ src/test/utils/artifact-utils.test.ts  (10 tests) 28ms
+ ✓ src/test/utils/time-utils.test.ts  (5 tests) 74ms
+ ✓ src/test/utils/string-utils.test.ts  (6 tests) 13ms
+ ✓ src/test/types/webview-messages.test.ts  (14 tests) 15ms
+ ✓ src/test/views/timeline-composer.test.ts  (7 tests) 25ms
+ ✓ src/test/views/webview-security.test.ts  (14 tests) 18ms
+ ✓ src/test/views/session-detail-view.test.ts  (10 tests) 76ms
+
+ Test Files  7 passed (7)
+      Tests  66 passed (66)
+   Start at  18:12:45
+   Duration  2.47s (transform 1.77s, setup 784ms, collect 2.70s, tests 249ms, environment 4ms, prepare 3.55s)
+

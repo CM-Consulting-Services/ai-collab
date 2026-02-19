@@ -21,4 +21,9 @@ export const SettingKeys = {
   TIMEOUT: 'ai-collab.timeout',
   AUTO_REFRESH: 'ai-collab.autoRefresh',
   MAX_CONTEXT_FILES: 'ai-collab.maxContextFiles',
+  MAX_BYTES_PER_FILE: 'ai-collab.maxBytesPerFile',
+  // Context capture settings (added by WBS 15.3.x)
+  CONTEXT_INCLUDE_EXTENSIONS: 'ai-collab.contextIncludeExtensions',
+  CONTEXT_EXCLUDE_PATTERNS: 'ai-collab.contextExcludePatterns',
+  CONTEXT_CAPTURE_TIMEOUT_MS: 'ai-collab.contextCaptureTimeoutMs',
 } as const;

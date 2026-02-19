@@ -1,0 +1,49 @@
+SSE Runtime Proof (UF-1)
+========================
+
+Issue: VS Code extension host runtime is Node, so EventSource is not guaranteed.
+
+Resolution: Implemented Node-compatible SSE client using fetch streaming.
+
+Implementation Details:
+-----------------------
+
+1. **Approach Selected**: fetch ReadableStream API
+   - Available in Node 18+ (which VS Code uses)
+   - No external dependencies required
+   - Native support for streaming response bodies
+
+2. **Implementation**: apps/extension/src/api/orchestration-client.ts
+   - Method: OrchestrationClient.startOrchestrationSSE()
+   - Uses async generator (async *) to yield events
+   - Reads SSE stream using response.body.getReader()
+   - Parses SSE data: lines and handles 'data: ' prefix
+   - Validates events against OrchestrationStreamEvent schema
+
+3. **Tests**: SSE-CLIENT-RUNTIME-1
+   - File: apps/extension/src/api/orchestration-client.test.ts
+   - Tests that pass:
+     * "streams orchestration events using fetch ReadableStream"
+     * "yields error event for validation failure"
+     * "handles SSE connection failure gracefully"
+     * "handles network errors during streaming"
+     * "processes heartbeat events"
+     * "stops iteration on done event"
+
+4. **Runtime Compatibility**:
+   - fetch API: Available in Node 18+ (VS Code 1.85.0 uses Node 18+)
+   - ReadableStream: Standard Web Streams API, supported in Node 18+
+   - TextDecoder: Standard Encoding API, supported in Node
+   - No EventSource dependency (not available in Node by default)
+
+5. **Test Results**: All SSE tests pass (6/6)
+   - See: 11.2.x-test-results.txt
+
+Verification:
+-------------
+The implementation successfully streams SSE events using only fetch and standard
+Web APIs, which are guaranteed to be available in the VS Code extension host
+environment (Node 18+).
+
+No external SSE libraries were required, fulfilling the requirement to avoid
+unnecessary dependencies (UF-2).

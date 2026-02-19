@@ -1,0 +1,452 @@
+
+> @ai-collab/service@1.0.0 test
+> vitest run --reporter=verbose
+
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/home/casey/projects/ai-collab/apps/service[39m
+
+ [32m✓[39m src/repository/session-repository.test.ts[2m > [22mInMemorySessionRepository[2m > [22mcreate[2m > [22mcreates a new session and returns ok with data[32m 11[2mms[22m[39m
+ [32m✓[39m src/repository/session-repository.test.ts[2m > [22mInMemorySessionRepository[2m > [22mcreate[2m > [22mreturns the exact session data that was passed in[32m 1[2mms[22m[39m
+ [32m✓[39m src/repository/session-repository.test.ts[2m > [22mInMemorySessionRepository[2m > [22mcreate[2m > [22msupports creating multiple sessions[32m 0[2mms[22m[39m
+ [32m✓[39m src/repository/session-repository.test.ts[2m > [22mInMemorySessionRepository[2m > [22mcreate[2m > [22mreturns CONFLICT for duplicate sessionId[32m 1[2mms[22m[39m
+ [32m✓[39m src/repository/session-repository.test.ts[2m > [22mInMemorySessionRepository[2m > [22mcreate[2m > [22mdoes not mutate the input session object[32m 0[2mms[22m[39m
+ [32m✓[39m src/repository/session-repository.test.ts[2m > [22mInMemorySessionRepository[2m > [22mfindById[2m > [22mreturns NOT_FOUND when session does not exist[32m 0[2mms[22m[39m
+ [32m✓[39m src/repository/session-repository.test.ts[2m > [22mInMemorySessionRepository[2m > [22mfindById[2m > [22mreturns stored session when present[32m 0[2mms[22m[39m
+ [32m✓[39m src/repository/session-repository.test.ts[2m > [22mInMemorySessionRepository[2m > [22mfindById[2m > [22mround-trip: create then findById returns same data[32m 1[2mms[22m[39m
+ [32m✓[39m src/repository/session-repository.test.ts[2m > [22mInMemorySessionRepository[2m > [22mfindById[2m > [22mreturns a copy that does not share identity with internal storage[32m 1[2mms[22m[39m
+ [32m✓[39m src/repository/session-repository.test.ts[2m > [22mInMemorySessionRepository[2m > [22msave[2m > [22mupdates an existing session[32m 1[2mms[22m[39m
+ [32m✓[39m src/repository/session-repository.test.ts[2m > [22mInMemorySessionRepository[2m > [22msave[2m > [22mupserts when session does not already exist[32m 0[2mms[22m[39m
+ [32m✓[39m src/repository/session-repository.test.ts[2m > [22mInMemorySessionRepository[2m > [22msave[2m > [22moverwrites existing session with same sessionId[32m 0[2mms[22m[39m
+ [32m✓[39m src/repository/session-repository.test.ts[2m > [22mInMemorySessionRepository[2m > [22msave[2m > [22mdoes not mutate the input session object[32m 0[2mms[22m[39m
+ [32m✓[39m src/repository/session-repository.test.ts[2m > [22mInMemorySessionRepository[2m > [22msave[2m > [22mround-trip reflects latest value after save[32m 0[2mms[22m[39m
+ [32m✓[39m src/repository/session-repository.test.ts[2m > [22mInMemorySessionRepository[2m > [22misolation[2m > [22mseparate repository instances do not share state[32m 0[2mms[22m[39m
+ [32m✓[39m src/repository/session-repository.test.ts[2m > [22mInMemorySessionRepository[2m > [22misolation[2m > [22moperations on one session do not affect others[32m 0[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22mcreate[2m > [22mcreates a new artifact and returns ok with data[32m 5[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22mcreate[2m > [22mreturns the exact artifact data that was passed in[32m 2[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22mcreate[2m > [22msupports creating multiple artifacts with different IDs[32m 1[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22mcreate[2m > [22msupports creating multiple versions of the same artifactId[32m 2[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22mcreate[2m > [22mreturns CONFLICT for duplicate artifactId + version[32m 1[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22mcreate[2m > [22mdoes not mutate the input artifact object[32m 1[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22mcreate[2m > [22msupports all artifact types (plan)[32m 0[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22mcreate[2m > [22msupports all artifact types (critique)[32m 0[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22mcreate[2m > [22msupports all artifact types (decision)[32m 1[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22mfindById[2m > [22mreturns NOT_FOUND when artifact does not exist[32m 1[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22mfindById[2m > [22mreturns NOT_FOUND for correct artifactId but wrong version[32m 0[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22mfindById[2m > [22mreturns stored artifact when present[32m 0[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22mfindById[2m > [22mround-trip: create then findById returns same data[32m 0[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22mfindById[2m > [22mreturns a copy that does not share identity with internal storage[32m 1[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22mfindById[2m > [22mretrieves correct version when multiple versions exist[32m 0[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22mfindBySessionId[2m > [22mreturns empty array for session with no artifacts[32m 1[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22mfindBySessionId[2m > [22mreturns artifacts belonging to session[32m 30[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22mfindBySessionId[2m > [22mdoes not return artifacts from other sessions[32m 1[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22mfindBySessionId[2m > [22mreturns artifacts ordered by createdAt ascending for distinct timestamps[32m 1[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22mfindBySessionId[2m > [22mreturns defensive copies[32m 1[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22mfindBySessionId[2m > [22mreturns all matching artifacts regardless of artifact type[32m 1[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22mexists[2m > [22mreturns false when artifact does not exist[32m 0[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22mexists[2m > [22mreturns true when artifact exists[32m 0[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22mexists[2m > [22mreturns false for correct artifactId but wrong version[32m 0[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22mexists[2m > [22mreturns true after create, before any findById[32m 0[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22midentity immutability[2m > [22mrejects second create with same artifactId and version[32m 0[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22midentity immutability[2m > [22mfirst artifact remains unchanged after CONFLICT rejection[32m 0[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22midentity immutability[2m > [22mallows same artifactId with different version numbers[32m 0[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22midentity immutability[2m > [22mallows different artifactId with same version number[32m 0[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22misolation[2m > [22mseparate repository instances do not share state[32m 0[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22mfindAllVersions[2m > [22mreturns empty array for unknown artifactId[32m 0[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22mfindAllVersions[2m > [22mreturns single version[32m 1[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22mfindAllVersions[2m > [22mreturns multiple versions sorted by version ascending[32m 1[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22mfindAllVersions[2m > [22mdoes not return artifacts with different artifactId[32m 0[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts[2m > [22mInMemoryArtifactRepository[2m > [22mfindAllVersions[2m > [22mreturns defensive copies[32m 1[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mcreate[2m > [22mcreates a new artifact and returns ok with data[32m 23[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mcreate[2m > [22mreturns the exact artifact data that was passed in[32m 7[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mcreate[2m > [22msupports creating multiple artifacts with different IDs[32m 12[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mcreate[2m > [22msupports creating multiple versions of the same artifactId[32m 8[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mcreate[2m > [22mreturns CONFLICT for duplicate artifactId + version[32m 6[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mcreate[2m > [22mdoes not mutate the input artifact object[32m 4[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mcreate[2m > [22msupports all artifact types (plan)[32m 7[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mcreate[2m > [22msupports all artifact types (critique)[32m 10[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mcreate[2m > [22msupports all artifact types (decision)[32m 10[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mfindById[2m > [22mreturns NOT_FOUND when artifact does not exist[32m 8[2mms[22m[39m
+ [32m✓[39m src/repository/file-session-repository.test.ts[2m > [22mFileSessionRepository[2m > [22mcreate[2m > [22mcreates a new session and returns ok with data[32m 14[2mms[22m[39m
+ [32m✓[39m src/repository/file-session-repository.test.ts[2m > [22mFileSessionRepository[2m > [22mcreate[2m > [22mreturns the exact session data that was passed in[32m 15[2mms[22m[39m
+ [32m✓[39m src/repository/file-session-repository.test.ts[2m > [22mFileSessionRepository[2m > [22mcreate[2m > [22msupports creating multiple sessions[32m 19[2mms[22m[39m
+ [32m✓[39m src/repository/file-session-repository.test.ts[2m > [22mFileSessionRepository[2m > [22mcreate[2m > [22mreturns CONFLICT for duplicate sessionId[32m 16[2mms[22m[39m
+ [32m✓[39m src/repository/file-session-repository.test.ts[2m > [22mFileSessionRepository[2m > [22mcreate[2m > [22mdoes not mutate the input session object[32m 6[2mms[22m[39m
+ [32m✓[39m src/repository/file-session-repository.test.ts[2m > [22mFileSessionRepository[2m > [22mfindById[2m > [22mreturns NOT_FOUND when session does not exist[32m 14[2mms[22m[39m
+ [32m✓[39m src/repository/file-session-repository.test.ts[2m > [22mFileSessionRepository[2m > [22mfindById[2m > [22mreturns stored session when present[32m 10[2mms[22m[39m
+ [32m✓[39m src/repository/durability.test.ts[2m > [22mWBS 5.2.1: Restart Survival[2m > [22mRST-1: session persists across repo instances[32m 22[2mms[22m[39m
+ [32m✓[39m src/repository/durability.test.ts[2m > [22mWBS 5.2.1: Restart Survival[2m > [22mRST-2: artifact persists across repo instances[32m 17[2mms[22m[39m
+ [32m✓[39m src/repository/durability.test.ts[2m > [22mWBS 5.2.1: Restart Survival[2m > [22mRST-3: session artifacts query works across instances[32m 50[2mms[22m[39m
+ [32m✓[39m src/repository/durability.test.ts[2m > [22mWBS 5.2.1: Restart Survival[2m > [22mRST-4: saved session state persists across instances[32m 5[2mms[22m[39m
+ [32m✓[39m src/service/artifact-service.test.ts[2m > [22mgetArtifact[2m > [22mreturns latest version when v1 and v2 exist[32m 3[2mms[22m[39m
+ [32m✓[39m src/service/artifact-service.test.ts[2m > [22mgetArtifact[2m > [22mreturns only version when single exists[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/artifact-service.test.ts[2m > [22mgetArtifact[2m > [22mreturns NOT_FOUND when no versions exist[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/artifact-service.test.ts[2m > [22mgetArtifact[2m > [22mreturns latest version with out-of-order insert[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/artifact-service.test.ts[2m > [22mgetArtifactVersion[2m > [22mreturns specific version when multiple exist[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/artifact-service.test.ts[2m > [22mgetArtifactVersion[2m > [22mreturns NOT_FOUND for missing version[32m 4[2mms[22m[39m
+ [32m✓[39m src/service/artifact-service.test.ts[2m > [22mgetArtifactVersion[2m > [22mreturns NOT_FOUND for unknown artifactId[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/artifact-service.test.ts[2m > [22mgetArtifactVersion[2m > [22mmaps repository error correctly[32m 5[2mms[22m[39m
+ [32m✓[39m src/service/version-service.test.ts[2m > [22mvalidateVersioning[2m > [22mv1 passes when no versions exist[32m 4[2mms[22m[39m
+ [32m✓[39m src/service/version-service.test.ts[2m > [22mvalidateVersioning[2m > [22mv1 fails when v1 already exists[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/version-service.test.ts[2m > [22mvalidateVersioning[2m > [22mv2 fails when v2 already exists[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/version-service.test.ts[2m > [22mvalidateVersioning[2m > [22mv2 superseding v1 passes when v1 exists[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/version-service.test.ts[2m > [22mvalidateVersioning[2m > [22mv2 fails when superseded version does not exist[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/version-service.test.ts[2m > [22mvalidateVersioning[2m > [22mv3 superseding v2 passes for linear chain[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/version-service.test.ts[2m > [22mvalidateVersioning[2m > [22mv3 superseding v1 fails when v2 already supersedes v1 (branching)[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/version-service.test.ts[2m > [22mvalidateVersioning[2m > [22mv3 superseding v1 passes when only v1 exists (gap allowed)[32m 0[2mms[22m[39m
+ [32m✓[39m src/service/version-service.test.ts[2m > [22mvalidateVersioning[2m > [22mfull linear chain v1→v2→v3 validates successfully[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/version-service.test.ts[2m > [22mvalidateVersioning[2m > [22mv1 skips chain checks when supersedesVersion is undefined[32m 0[2mms[22m[39m
+ [32m✓[39m src/service/version-service.test.ts[2m > [22mvalidateVersioning[2m > [22mduplicate check precedes prior version check[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/version-service.test.ts[2m > [22mvalidateVersioning[2m > [22mdifferent artifactId chains do not interfere[32m 0[2mms[22m[39m
+ [32m✓[39m src/service/version-service.test.ts[2m > [22mvalidateVersioning[2m > [22monly returns VERSION_CONFLICT for controlled failures[32m 0[2mms[22m[39m
+ [32m✓[39m src/repository/durability.test.ts[2m > [22mWBS 5.2.1: Restart Survival[2m > [22mRST-5: artifact exists check works across instances[32m 17[2mms[22m[39m
+ [32m✓[39m src/repository/durability.test.ts[2m > [22mWBS 5.2.1: Restart Survival[2m > [22mRST-6: findAllVersions works across instances[32m 6[2mms[22m[39m
+ [32m✓[39m src/repository/durability.test.ts[2m > [22mWBS 5.2.2: Write Integrity[2m > [22mWRI-1: orphaned .tmp file does not affect session reads[32m 3[2mms[22m[39m
+ [32m✓[39m src/repository/durability.test.ts[2m > [22mWBS 5.2.2: Write Integrity[2m > [22mWRI-2: orphaned .tmp files excluded from artifact queries[32m 5[2mms[22m[39m
+ [32m✓[39m src/repository/durability.test.ts[2m > [22mWBS 5.2.2: Write Integrity[2m > [22mWRI-3: save() atomic write produces valid JSON[32m 16[2mms[22m[39m
+ [32m✓[39m src/repository/file-session-repository.test.ts[2m > [22mFileSessionRepository[2m > [22mfindById[2m > [22mround-trip: create then findById returns same data[32m 6[2mms[22m[39m
+ [32m✓[39m src/repository/file-session-repository.test.ts[2m > [22mFileSessionRepository[2m > [22mfindById[2m > [22mreturns a copy that does not share identity with internal storage[32m 7[2mms[22m[39m
+ [32m✓[39m src/repository/file-session-repository.test.ts[2m > [22mFileSessionRepository[2m > [22msave[2m > [22mupdates an existing session[32m 4[2mms[22m[39m
+ [32m✓[39m src/repository/file-session-repository.test.ts[2m > [22mFileSessionRepository[2m > [22msave[2m > [22mupserts when session does not already exist[32m 3[2mms[22m[39m
+ [32m✓[39m src/repository/file-session-repository.test.ts[2m > [22mFileSessionRepository[2m > [22msave[2m > [22moverwrites existing session with same sessionId[32m 4[2mms[22m[39m
+ [32m✓[39m src/repository/file-session-repository.test.ts[2m > [22mFileSessionRepository[2m > [22msave[2m > [22mdoes not mutate the input session object[32m 3[2mms[22m[39m
+ [32m✓[39m src/repository/file-session-repository.test.ts[2m > [22mFileSessionRepository[2m > [22msave[2m > [22mround-trip reflects latest value after save[32m 13[2mms[22m[39m
+ [32m✓[39m src/repository/file-session-repository.test.ts[2m > [22mFileSessionRepository[2m > [22misolation[2m > [22mseparate repository instances do not share state[32m 5[2mms[22m[39m
+ [32m✓[39m src/repository/file-session-repository.test.ts[2m > [22mFileSessionRepository[2m > [22misolation[2m > [22moperations on one session do not affect others[32m 5[2mms[22m[39m
+ [32m✓[39m src/repository/file-session-repository.test.ts[2m > [22mFileSessionRepository[2m > [22mINFRA-ERR: non-ENOENT error propagation[2m > [22mINFRA-ERR-S1: findById throws when file is a directory (EISDIR)[32m 5[2mms[22m[39m
+ [32m✓[39m src/repository/file-session-repository.test.ts[2m > [22mFileSessionRepository[2m > [22mINFRA-ERR: non-ENOENT error propagation[2m > [22mINFRA-ERR-S2: create throws on write failure (not caught as CONFLICT)[32m 2[2mms[22m[39m
+ [32m✓[39m src/repository/file-session-repository.test.ts[2m > [22mFileSessionRepository[2m > [22mINFRA-ERR: non-ENOENT error propagation[2m > [22mINFRA-ERR-S3: findById throws on corrupt JSON[32m 13[2mms[22m[39m
+ [32m✓[39m src/repository/file-session-repository.test.ts[2m > [22mFileSessionRepository[2m > [22mINFRA-ERR: non-ENOENT error propagation[2m > [22mINFRA-ERR-S4: findById throws on JSON missing required keys[32m 8[2mms[22m[39m
+ [32m✓[39m src/repository/file-session-repository.test.ts[2m > [22mFileSessionRepository[2m > [22mPATH-TRAV: session filename encoding[2m > [22mPATH-TRAV-S1: sessionId containing / does not create files outside sessionsDir[32m 18[2mms[22m[39m
+ [32m✓[39m src/repository/file-session-repository.test.ts[2m > [22mFileSessionRepository[2m > [22mPATH-TRAV: session filename encoding[2m > [22mPATH-TRAV-S2: sessionId containing ../ does not escape baseDir[32m 4[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mfindById[2m > [22mreturns NOT_FOUND for correct artifactId but wrong version[32m 9[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mfindById[2m > [22mreturns stored artifact when present[32m 8[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mfindById[2m > [22mround-trip: create then findById returns same data[32m 16[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mfindById[2m > [22mreturns a copy that does not share identity with internal storage[32m 13[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mfindById[2m > [22mretrieves correct version when multiple versions exist[32m 3[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mfindBySessionId[2m > [22mreturns empty array for session with no artifacts[32m 3[2mms[22m[39m
+ [32m✓[39m src/repository/file-session-repository.test.ts[2m > [22mFileSessionRepository[2m > [22mPATH-TRAV: session filename encoding[2m > [22mPATH-TRAV-S3: sessionId with path-unsafe characters round-trips correctly[32m 10[2mms[22m[39m
+ [32m✓[39m src/repository/file-session-repository.test.ts[2m > [22mFileSessionRepository[2m > [22mCONCURRENT-CREATE: exclusive create semantics[2m > [22mCONCURRENT-CREATE-S1: two concurrent creates for same sessionId — one succeeds, one returns CONFLICT[32m 14[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mfindBySessionId[2m > [22mreturns artifacts belonging to session[32m 79[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mfindBySessionId[2m > [22mdoes not return artifacts from other sessions[32m 14[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mfindBySessionId[2m > [22mreturns artifacts ordered by createdAt ascending for distinct timestamps[32m 9[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mfindBySessionId[2m > [22mreturns defensive copies[32m 7[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mfindBySessionId[2m > [22mreturns all matching artifacts regardless of artifact type[32m 11[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mexists[2m > [22mreturns false when artifact does not exist[32m 9[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mexists[2m > [22mreturns true when artifact exists[32m 10[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mexists[2m > [22mreturns false for correct artifactId but wrong version[32m 5[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mexists[2m > [22mreturns true after create, before any findById[32m 6[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22midentity immutability[2m > [22mrejects second create with same artifactId and version[32m 5[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22midentity immutability[2m > [22mfirst artifact remains unchanged after CONFLICT rejection[32m 6[2mms[22m[39m
+ [32m✓[39m src/service/session-service.test.ts[2m > [22mcreateSession[2m > [22mcreates session with open state[32m 7[2mms[22m[39m
+ [32m✓[39m src/service/session-service.test.ts[2m > [22mcreateSession[2m > [22muses injected uuid generator[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/session-service.test.ts[2m > [22mcreateSession[2m > [22muses injected now generator[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/session-service.test.ts[2m > [22mcreateSession[2m > [22mdefaults produce valid UUID and ISO datetime[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/session-service.test.ts[2m > [22mcreateSession[2m > [22mgenerates unique session IDs with defaults[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/session-service.test.ts[2m > [22mcreateSession[2m > [22msession is persisted in repository[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/session-service.test.ts[2m > [22mcreateSession[2m > [22mpasses optional metadata through[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/session-service.test.ts[2m > [22mcreateSession[2m > [22momits metadata when not provided[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/session-service.test.ts[2m > [22mcreateSession[2m > [22mreturned session passes protocol validation[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/session-service.test.ts[2m > [22mcreateSession[2m > [22mmaps CONFLICT to CONFLICT errorCode[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/session-service.test.ts[2m > [22mcreateSession[2m > [22mCONFLICT error message includes session ID[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/session-service.test.ts[2m > [22mcreateSession[2m > [22mLOG-S-1: successful creation logs session.create.success[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/session-service.test.ts[2m > [22mcreateSession[2m > [22mLOG-S-2: conflict logs session.create.failed[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/session-service.test.ts[2m > [22mgetSession[2m > [22mreturns session for existing ID[32m 8[2mms[22m[39m
+ [32m✓[39m src/service/session-service.test.ts[2m > [22mgetSession[2m > [22mreturns NOT_FOUND for missing session[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/session-service.test.ts[2m > [22mgetSession[2m > [22mreturns NOT_FOUND for invalid sessionId (empty string)[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/session-service.test.ts[2m > [22mgetSession[2m > [22mNOT_FOUND error message includes session ID[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/session-service.test.ts[2m > [22massertSessionOpen[2m > [22mreturns open session[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/session-service.test.ts[2m > [22massertSessionOpen[2m > [22mreturns SESSION_CLOSED for closed session[32m 0[2mms[22m[39m
+ [32m✓[39m src/service/session-service.test.ts[2m > [22massertSessionOpen[2m > [22mreturns NOT_FOUND for missing session[32m 0[2mms[22m[39m
+ [32m✓[39m src/service/session-service.test.ts[2m > [22massertSessionOpen[2m > [22mSESSION_CLOSED error message includes session ID[32m 0[2mms[22m[39m
+ [32m✓[39m src/service/session-service.test.ts[2m > [22mgetSessionArtifacts[2m > [22mSVC-SA1: returns artifacts sorted by createdAt ascending[32m 27[2mms[22m[39m
+ [32m✓[39m src/service/session-service.test.ts[2m > [22mgetSessionArtifacts[2m > [22mSVC-SA2: returns empty array for session with no artifacts[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/session-service.test.ts[2m > [22mgetSessionArtifacts[2m > [22mSVC-SA3: returns NOT_FOUND for missing session[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/session-service.test.ts[2m > [22mgetSessionArtifacts[2m > [22mSVC-SA4: returns VALIDATION_ERROR for empty sessionId[32m 1[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22midentity immutability[2m > [22mallows same artifactId with different version numbers[32m 15[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22midentity immutability[2m > [22mallows different artifactId with same version number[32m 5[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22misolation[2m > [22mseparate repository instances do not share state[32m 13[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mfindAllVersions[2m > [22mreturns empty array for unknown artifactId[32m 5[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mfindAllVersions[2m > [22mreturns single version[32m 7[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mfindAllVersions[2m > [22mreturns multiple versions sorted by version ascending[32m 15[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mfindAllVersions[2m > [22mdoes not return artifacts with different artifactId[32m 16[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mfindAllVersions[2m > [22mreturns defensive copies[32m 17[2mms[22m[39m
+ [32m✓[39m src/service/fail-closed.test.ts[2m > [22mFail-Closed: Service Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-S-1/2/3: Schema-invalid input returns VALIDATION_ERROR, no persistence[2m > [22mFC-S-1: createPlan with empty hypotheses — ok: false, repo.create not called[32m 18[2mms[22m[39m
+ [32m✓[39m src/service/fail-closed.test.ts[2m > [22mFail-Closed: Service Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-S-1/2/3: Schema-invalid input returns VALIDATION_ERROR, no persistence[2m > [22mFC-S-2: createCritique with empty findings — ok: false, repo.create not called[32m 6[2mms[22m[39m
+ [32m✓[39m src/service/fail-closed.test.ts[2m > [22mFail-Closed: Service Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-S-1/2/3: Schema-invalid input returns VALIDATION_ERROR, no persistence[2m > [22mFC-S-3: createDecision with empty considered — ok: false, repo.create not called[32m 3[2mms[22m[39m
+ [32m✓[39m src/service/fail-closed.test.ts[2m > [22mFail-Closed: Service Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-S-4/5/6: Closed session returns error, no persistence (no precedence assumed)[2m > [22mFC-S-4: createPlan on closed session — ok: false, repo.create not called[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/fail-closed.test.ts[2m > [22mFail-Closed: Service Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-S-4/5/6: Closed session returns error, no persistence (no precedence assumed)[2m > [22mFC-S-5: createCritique on closed session — ok: false, repo.create not called[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/fail-closed.test.ts[2m > [22mFail-Closed: Service Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-S-4/5/6: Closed session returns error, no persistence (no precedence assumed)[2m > [22mFC-S-6: createDecision on closed session — ok: false, repo.create not called[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/fail-closed.test.ts[2m > [22mFail-Closed: Service Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-S-7: Version conflict prevents duplicate persistence[2m > [22mFC-S-7: duplicate (artifactId, version) returns VERSION_CONFLICT, no second create[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/fail-closed.test.ts[2m > [22mFail-Closed: Service Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-S-9/10: Input validation at service boundary[2m > [22mFC-S-9: getSessionArtifacts with empty sessionId returns VALIDATION_ERROR[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/fail-closed.test.ts[2m > [22mFail-Closed: Service Layer (INV-12, SR-8.1, TR-6.1)[2m > [22mFC-S-9/10: Input validation at service boundary[2m > [22mFC-S-10: getSession with whitespace-only sessionId returns error[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/plan-service.test.ts[2m > [22mcreatePlan[2m > [22mvalid plan with required fields yields ok: true[32m 13[2mms[22m[39m
+ [32m✓[39m src/service/plan-service.test.ts[2m > [22mcreatePlan[2m > [22moptional fields (tags, metadata, steps, assumptions, unknowns) preserved[32m 10[2mms[22m[39m
+ [32m✓[39m src/service/plan-service.test.ts[2m > [22mcreatePlan[2m > [22mnon-existent sessionId yields NOT_FOUND[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/plan-service.test.ts[2m > [22mcreatePlan[2m > [22mclosed session yields SESSION_CLOSED[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/plan-service.test.ts[2m > [22mcreatePlan[2m > [22mduplicate (artifactId, version) yields VERSION_CONFLICT[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/plan-service.test.ts[2m > [22mcreatePlan[2m > [22msecond plan with different artifactId in same session succeeds[32m 15[2mms[22m[39m
+ [32m✓[39m src/service/plan-service.test.ts[2m > [22mcreatePlan[2m > [22mcreatedAt matches injected now()[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/plan-service.test.ts[2m > [22mcreatePlan[2m > [22martifactType is plan[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/plan-service.test.ts[2m > [22mcreatePlan[2m > [22mempty hypotheses array yields VALIDATION_ERROR[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/plan-service.test.ts[2m > [22mcreatePlan[2m > [22mversion 2 without supersedesVersion yields VALIDATION_ERROR[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/plan-service.test.ts[2m > [22mcreatePlan[2m > [22martifact persisted and retrievable via repo.findById[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/plan-service.test.ts[2m > [22mcreatePlan[2m > [22mreturned artifact passes PlanArtifact.safeParse()[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/plan-service.test.ts[2m > [22mcreatePlan[2m > [22mnon-UUID sessionId (valid NonEmptyString) accepted[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/plan-service.test.ts[2m > [22mcreatePlan[2m > [22mclosed session + version 2 without supersedesVersion yields SESSION_CLOSED[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/plan-service.test.ts[2m > [22mcreatePlan[2m > [22mcorrupting repository yields INTERNAL_ERROR[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/plan-service.test.ts[2m > [22mcreatePlan[2m > [22mVER-P1: v1 creation succeeds[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/plan-service.test.ts[2m > [22mcreatePlan[2m > [22mVER-P2: duplicate version returns VERSION_CONFLICT[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/plan-service.test.ts[2m > [22mcreatePlan[2m > [22mVER-P3: v2 with valid supersession succeeds[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/plan-service.test.ts[2m > [22mcreatePlan[2m > [22mVER-P4: missing prior version returns VERSION_CONFLICT[32m 3[2mms[22m[39m
+ [32m✓[39m src/service/plan-service.test.ts[2m > [22mcreatePlan[2m > [22mVER-P5: branching supersession returns VERSION_CONFLICT[32m 3[2mms[22m[39m
+ [32m✓[39m src/service/plan-service.test.ts[2m > [22mcreatePlan[2m > [22mVER-P6: valid v3 chain succeeds[32m 4[2mms[22m[39m
+ [32m✓[39m src/service/plan-service.test.ts[2m > [22mcreatePlan[2m > [22mVER-P7: VERSION_CONFLICT includes correct details[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/plan-service.test.ts[2m > [22mcreatePlan[2m > [22mVER-P8: schema-invalid inputs return VALIDATION_ERROR[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/plan-service.test.ts[2m > [22mcreatePlan[2m > [22mLOG-P-1: successful creation logs attempt and success[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/plan-service.test.ts[2m > [22mcreatePlan[2m > [22mLOG-P-2: validation failure logs attempt and failure[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/plan-service.test.ts[2m > [22mcreatePlan[2m > [22mLOG-P-3: session not found logs attempt and failure[32m 1[2mms[22m[39m
+ [32m✓[39m src/routes/shared.test.ts[2m > [22merrorCodeToHttpStatus[2m > [22mmaps every protocol error code to its documented HTTP status[32m 3[2mms[22m[39m
+ [32m✓[39m src/routes/shared.test.ts[2m > [22merrorCodeToHttpStatus[2m > [22mfalls back to 500 for unrecognized error codes[32m 1[2mms[22m[39m
+ [32m✓[39m src/routes/shared.test.ts[2m > [22mvalidationError[2m > [22mconstructs a ServiceResult error with VALIDATION_ERROR code[32m 1[2mms[22m[39m
+ [32m✓[39m src/routes/shared.test.ts[2m > [22mvalidationError[2m > [22mworks with sendServiceResult to produce 400 status[32m 3[2mms[22m[39m
+ [32m✓[39m src/routes/shared.test.ts[2m > [22msendServiceResult[2m > [22mserializes ok results as OkEnvelope { ok: true, data: T }[32m 1[2mms[22m[39m
+ [32m✓[39m src/routes/shared.test.ts[2m > [22msendServiceResult[2m > [22mserializes error results as ErrEnvelope { ok: false, error: { errorCode, message } }[32m 1[2mms[22m[39m
+ [32m✓[39m src/routes/shared.test.ts[2m > [22msendServiceResult[2m > [22muses errorCodeToHttpStatus for reply status on error results[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/critique-service.test.ts[2m > [22mcreateCritique[2m > [22mvalid critique with required fields yields ok: true[32m 17[2mms[22m[39m
+ [32m✓[39m src/service/critique-service.test.ts[2m > [22mcreateCritique[2m > [22moptional fields (tags, metadata, evidence, recommendation) preserved[32m 3[2mms[22m[39m
+ [32m✓[39m src/service/critique-service.test.ts[2m > [22mcreateCritique[2m > [22mnon-existent sessionId yields NOT_FOUND[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/critique-service.test.ts[2m > [22mcreateCritique[2m > [22mnon-existent target artifactId yields REFERENCE_INVALID[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/critique-service.test.ts[2m > [22mcreateCritique[2m > [22mtarget in different session yields REFERENCE_INVALID[32m 3[2mms[22m[39m
+ [32m✓[39m src/service/critique-service.test.ts[2m > [22mcreateCritique[2m > [22mclosed session yields SESSION_CLOSED[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/critique-service.test.ts[2m > [22mcreateCritique[2m > [22mempty findings array yields VALIDATION_ERROR[32m 3[2mms[22m[39m
+ [32m✓[39m src/service/critique-service.test.ts[2m > [22mcreateCritique[2m > [22mduplicate (artifactId, version) yields VERSION_CONFLICT[32m 3[2mms[22m[39m
+ [32m✓[39m src/service/critique-service.test.ts[2m > [22mcreateCritique[2m > [22msecond critique with different artifactId succeeds[32m 4[2mms[22m[39m
+ [32m✓[39m src/service/critique-service.test.ts[2m > [22mcreateCritique[2m > [22mcreatedAt matches injected now()[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/critique-service.test.ts[2m > [22mcreateCritique[2m > [22martifactType is critique[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/critique-service.test.ts[2m > [22mcreateCritique[2m > [22martifact persisted and retrievable via repo.findById[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/critique-service.test.ts[2m > [22mcreateCritique[2m > [22mreturned artifact passes CritiqueArtifact.safeParse()[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/critique-service.test.ts[2m > [22mcreateCritique[2m > [22mclosed session + non-existent target yields SESSION_CLOSED[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/critique-service.test.ts[2m > [22mcreateCritique[2m > [22mcorrupting repository yields INTERNAL_ERROR[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/critique-service.test.ts[2m > [22mcreateCritique[2m > [22munknown repository error code yields INTERNAL_ERROR[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/critique-service.test.ts[2m > [22mcreateCritique[2m > [22mVER-C1: v1 creation succeeds[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/critique-service.test.ts[2m > [22mcreateCritique[2m > [22mVER-C2: duplicate version returns VERSION_CONFLICT[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/critique-service.test.ts[2m > [22mcreateCritique[2m > [22mVER-C3: v2 with valid supersession succeeds[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/critique-service.test.ts[2m > [22mcreateCritique[2m > [22mVER-C4: missing prior version returns VERSION_CONFLICT[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/critique-service.test.ts[2m > [22mcreateCritique[2m > [22mVER-C5: branching supersession returns VERSION_CONFLICT[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/critique-service.test.ts[2m > [22mcreateCritique[2m > [22mVER-C6: valid v3 chain succeeds[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/critique-service.test.ts[2m > [22mcreateCritique[2m > [22mVER-C7: VERSION_CONFLICT includes correct details[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/critique-service.test.ts[2m > [22mcreateCritique[2m > [22mVER-C8: schema-invalid inputs return VALIDATION_ERROR[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/critique-service.test.ts[2m > [22mcreateCritique[2m > [22mLOG-C-1: successful creation logs attempt and success[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/critique-service.test.ts[2m > [22mcreateCritique[2m > [22mLOG-C-2: validation failure logs attempt and failure[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/critique-service.test.ts[2m > [22mcreateCritique[2m > [22mLOG-C-3: reference validation failure logs attempt and failure[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts[2m > [22mcreateDecision[2m > [22mvalid decision with required fields yields ok: true[32m 20[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts[2m > [22mcreateDecision[2m > [22moptional fields (tags, metadata) preserved[32m 3[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts[2m > [22mcreateDecision[2m > [22mnon-existent sessionId yields NOT_FOUND[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts[2m > [22mcreateDecision[2m > [22mnon-existent considered artifactId yields REFERENCE_INVALID[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts[2m > [22mcreateDecision[2m > [22mconsidered artifact in different session yields REFERENCE_INVALID[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts[2m > [22mcreateDecision[2m > [22mclosed session yields SESSION_CLOSED[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts[2m > [22mcreateDecision[2m > [22mempty considered array yields VALIDATION_ERROR[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts[2m > [22mcreateDecision[2m > [22mduplicate (artifactId, version) yields VERSION_CONFLICT[32m 4[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts[2m > [22mcreateDecision[2m > [22msecond decision with different artifactId succeeds[32m 3[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts[2m > [22mcreateDecision[2m > [22mcreatedAt matches injected now()[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts[2m > [22mcreateDecision[2m > [22martifactType is decision[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts[2m > [22mcreateDecision[2m > [22martifact persisted and retrievable via repo.findById[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts[2m > [22mcreateDecision[2m > [22mreturned artifact passes DecisionArtifact.safeParse()[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts[2m > [22mcreateDecision[2m > [22mclosed session + non-existent considered yields SESSION_CLOSED[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts[2m > [22mcreateDecision[2m > [22mcorrupting repository yields INTERNAL_ERROR[32m 4[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts[2m > [22mcreateDecision[2m > [22munknown repository error code yields INTERNAL_ERROR[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts[2m > [22mcreateDecision[2m > [22mclosesSession=true closes session[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts[2m > [22mcreateDecision[2m > [22mclosesSession=false leaves session open[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts[2m > [22mcreateDecision[2m > [22mmultiple considered references all validated[32m 4[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts[2m > [22mcreateDecision[2m > [22mVER-D1: v1 creation succeeds[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts[2m > [22mcreateDecision[2m > [22mVER-D2: duplicate version returns VERSION_CONFLICT[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts[2m > [22mcreateDecision[2m > [22mVER-D3: v2 with valid supersession succeeds[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts[2m > [22mcreateDecision[2m > [22mVER-D4: missing prior version returns VERSION_CONFLICT[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts[2m > [22mcreateDecision[2m > [22mVER-D5: branching supersession returns VERSION_CONFLICT[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts[2m > [22mcreateDecision[2m > [22mVER-D6: valid v3 chain succeeds[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts[2m > [22mcreateDecision[2m > [22mVER-D7: VERSION_CONFLICT includes correct details[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts[2m > [22mcreateDecision[2m > [22mVER-D8: schema-invalid inputs return VALIDATION_ERROR[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts[2m > [22mcreateDecision[2m > [22mLOG-D-1: successful creation logs attempt and success[32m 4[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts[2m > [22mcreateDecision[2m > [22mLOG-D-2: validation failure logs attempt and failure[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts[2m > [22mcreateDecision[2m > [22mLOG-D-3: reference validation failure logs attempt and failure[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts[2m > [22mcreateDecision[2m > [22mLOG-D-4: session closure logs session.close.success[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/patch-service.test.ts[2m > [22mcreatePatch[2m > [22mvalid patch with required fields yields ok: true[32m 21[2mms[22m[39m
+ [32m✓[39m src/service/patch-service.test.ts[2m > [22mcreatePatch[2m > [22moptional fields (tags, metadata, language) preserved[32m 5[2mms[22m[39m
+ [32m✓[39m src/service/patch-service.test.ts[2m > [22mcreatePatch[2m > [22mnon-existent sessionId yields NOT_FOUND[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/patch-service.test.ts[2m > [22mcreatePatch[2m > [22mnon-existent appliesTo artifactId yields REFERENCE_INVALID[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/patch-service.test.ts[2m > [22mcreatePatch[2m > [22mappliesTo in different session yields REFERENCE_INVALID[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/patch-service.test.ts[2m > [22mcreatePatch[2m > [22mclosed session yields SESSION_CLOSED[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/patch-service.test.ts[2m > [22mcreatePatch[2m > [22mmissing summary yields VALIDATION_ERROR[32m 3[2mms[22m[39m
+ [32m✓[39m src/service/patch-service.test.ts[2m > [22mcreatePatch[2m > [22mempty targetFiles yields VALIDATION_ERROR[32m 3[2mms[22m[39m
+ [32m✓[39m src/service/patch-service.test.ts[2m > [22mcreatePatch[2m > [22mcreatedAt matches injected now()[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/patch-service.test.ts[2m > [22mcreatePatch[2m > [22martifactType is patch[32m 4[2mms[22m[39m
+ [32m✓[39m src/service/patch-service.test.ts[2m > [22mcreatePatch[2m > [22munknown repository error code yields INTERNAL_ERROR[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/patch-service.test.ts[2m > [22mcreatePatch[2m > [22mcorrupting repository yields INTERNAL_ERROR[32m 3[2mms[22m[39m
+ [32m✓[39m src/service/patch-service.test.ts[2m > [22mcreatePatch[2m > [22mreturned artifact passes PatchArtifact.safeParse()[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/patch-service.test.ts[2m > [22mcreatePatch[2m > [22mclosed session + non-existent appliesTo yields SESSION_CLOSED[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/patch-service.test.ts[2m > [22mcreatePatch[2m > [22msecond patch with different artifactId succeeds[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/patch-service.test.ts[2m > [22mcreatePatch[2m > [22martifact persisted and retrievable via repo.findById[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/patch-service.test.ts[2m > [22mcreatePatch[2m > [22mSVC-PA-V1: v2 with valid supersession succeeds[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/patch-service.test.ts[2m > [22mcreatePatch[2m > [22mSVC-PA-V2: duplicate version returns VERSION_CONFLICT[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/patch-service.test.ts[2m > [22mcreatePatch[2m > [22mSVC-PA-V3: missing prior version returns VERSION_CONFLICT[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/patch-service.test.ts[2m > [22mcreatePatch[2m > [22mSVC-PA-V4: branching supersession returns VERSION_CONFLICT[32m 3[2mms[22m[39m
+ [32m✓[39m src/service/patch-service.test.ts[2m > [22mcreatePatch[2m > [22mSVC-PA-V5: valid v3 chain succeeds[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/patch-service.test.ts[2m > [22mcreatePatch[2m > [22mSVC-PA-V6: VERSION_CONFLICT includes correct details[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/patch-service.test.ts[2m > [22mcreatePatch[2m > [22mSVC-PA-V7: schema-invalid version inputs return VALIDATION_ERROR[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/patch-service.test.ts[2m > [22mcreatePatch[2m > [22mSVC-PA-R1: created Patch retrievable via getArtifact[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/patch-service.test.ts[2m > [22mcreatePatch[2m > [22mSVC-PA-R2: created Patch retrievable via getArtifactVersion[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/patch-service.test.ts[2m > [22mcreatePatch[2m > [22mSVC-PA-R3: created Patch appears in getSessionArtifacts listing[32m 25[2mms[22m[39m
+ [32m✓[39m src/service/patch-service.test.ts[2m > [22mcreatePatch[2m > [22mSVC-PA-L1: successful creation logs attempt and success[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/patch-service.test.ts[2m > [22mcreatePatch[2m > [22mSVC-PA-L2: session gate failure logs attempt and failure[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/patch-service.test.ts[2m > [22mcreatePatch[2m > [22mSVC-PA-L3: reference validation failure logs with REFERENCE_INVALID[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/reference-service.test.ts[2m > [22mvalidateReferencesInSession[2m > [22mGroup 1: Single reference[2m > [22m1: returns ok for valid reference in same session[32m 4[2mms[22m[39m
+ [32m✓[39m src/service/reference-service.test.ts[2m > [22mvalidateReferencesInSession[2m > [22mGroup 1: Single reference[2m > [22m2: rejects nonexistent artifactId with REFERENCE_INVALID and details[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/reference-service.test.ts[2m > [22mvalidateReferencesInSession[2m > [22mGroup 1: Single reference[2m > [22m3: rejects existing artifactId with wrong version[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/reference-service.test.ts[2m > [22mvalidateReferencesInSession[2m > [22mGroup 1: Single reference[2m > [22m4: rejects cross-session reference with session mismatch details[32m 3[2mms[22m[39m
+ [32m✓[39m src/service/reference-service.test.ts[2m > [22mvalidateReferencesInSession[2m > [22mGroup 1: Single reference[2m > [22m5: nonexistence precedes session check — returns not-found error, not session mismatch[32m 6[2mms[22m[39m
+ [32m✓[39m src/service/reference-service.test.ts[2m > [22mvalidateReferencesInSession[2m > [22mGroup 2: Multiple references — first-failure[2m > [22m6: returns ok when all references are valid in same session[32m 0[2mms[22m[39m
+ [32m✓[39m src/service/reference-service.test.ts[2m > [22mvalidateReferencesInSession[2m > [22mGroup 2: Multiple references — first-failure[2m > [22m7: first-failure — rejects on first missing ref, does not reach second[32m 0[2mms[22m[39m
+ [32m✓[39m src/service/reference-service.test.ts[2m > [22mvalidateReferencesInSession[2m > [22mGroup 2: Multiple references — first-failure[2m > [22m8: first-failure — first ref passes, rejects on second missing ref[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/reference-service.test.ts[2m > [22mvalidateReferencesInSession[2m > [22mGroup 2: Multiple references — first-failure[2m > [22m9: first-failure — first ref passes, rejects second ref cross-session[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/reference-service.test.ts[2m > [22mvalidateReferencesInSession[2m > [22mGroup 3: Edge case[2m > [22m10: returns ok for empty refs array[32m 0[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mfile-specific: .tmp file exclusion[2m > [22mfindBySessionId ignores .tmp files[32m 14[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mfile-specific: .tmp file exclusion[2m > [22mfindAllVersions ignores .tmp files[32m 9[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mINFRA-ERR: non-ENOENT error propagation[2m > [22mINFRA-ERR-A1: findById throws when file is a directory (EISDIR)[32m 9[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mINFRA-ERR: non-ENOENT error propagation[2m > [22mINFRA-ERR-A2: create throws on write failure (not caught as CONFLICT)[32m 7[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mINFRA-ERR: non-ENOENT error propagation[2m > [22mINFRA-ERR-A3: exists throws when file is a directory (EISDIR)[32m 6[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mINFRA-ERR: non-ENOENT error propagation[2m > [22mINFRA-ERR-A4: findById throws on corrupt JSON[32m 8[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mINFRA-ERR: non-ENOENT error propagation[2m > [22mfindBySessionId throws on corrupt JSON in scan[32m 7[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mINFRA-ERR: non-ENOENT error propagation[2m > [22mfindAllVersions throws on corrupt JSON in scan[32m 23[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mCORRUPT-SHAPE: JSON shape validation[2m > [22mCORRUPT-SHAPE-A1: findById throws on JSON missing artifactId key[32m 15[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mCORRUPT-SHAPE: JSON shape validation[2m > [22mCORRUPT-SHAPE-A2: findById throws on empty JSON object[32m 8[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mCORRUPT-SHAPE: JSON shape validation[2m > [22mfindBySessionId throws on file with missing required keys[32m 9[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mCORRUPT-SHAPE: JSON shape validation[2m > [22mfindAllVersions throws on file with missing required keys[32m 9[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts[2m > [22mFileArtifactRepository[2m > [22mCONCURRENT-CREATE: exclusive create semantics[2m > [22mCONCURRENT-CREATE-A1: two concurrent creates for same artifactId+version — one succeeds, one returns CONFLICT[32m 7[2mms[22m[39m
+ [32m✓[39m src/repository/repo-swap.test.ts[2m > [22mWBS 5.2.3: Repository Swap Verification[2m > [22m'InMemory' repos — service-level parity[2m > [22mSWAP-S1: createSession returns ok with open session[32m 7[2mms[22m[39m
+ [32m✓[39m src/repository/repo-swap.test.ts[2m > [22mWBS 5.2.3: Repository Swap Verification[2m > [22m'InMemory' repos — service-level parity[2m > [22mSWAP-S2: createPlan returns ok with plan artifact[32m 6[2mms[22m[39m
+ [32m✓[39m src/repository/repo-swap.test.ts[2m > [22mWBS 5.2.3: Repository Swap Verification[2m > [22m'InMemory' repos — service-level parity[2m > [22mSWAP-S3: getSessionArtifacts returns ordered artifacts[32m 3[2mms[22m[39m
+ [32m✓[39m src/repository/repo-swap.test.ts[2m > [22mWBS 5.2.3: Repository Swap Verification[2m > [22m'File-based' repos — service-level parity[2m > [22mSWAP-S1: createSession returns ok with open session[32m 12[2mms[22m[39m
+ [32m✓[39m src/repository/repo-swap.test.ts[2m > [22mWBS 5.2.3: Repository Swap Verification[2m > [22m'File-based' repos — service-level parity[2m > [22mSWAP-S2: createPlan returns ok with plan artifact[32m 14[2mms[22m[39m
+ [32m✓[39m src/repository/repo-swap.test.ts[2m > [22mWBS 5.2.3: Repository Swap Verification[2m > [22m'File-based' repos — service-level parity[2m > [22mSWAP-S3: getSessionArtifacts returns ordered artifacts[32m 20[2mms[22m[39m
+ [32m✓[39m src/routes/health.test.ts[2m > [22mGET /health[2m > [22mreturns 200[32m 159[2mms[22m[39m
+ [32m✓[39m src/routes/health.test.ts[2m > [22mGET /health[2m > [22mreturns status ok[32m 21[2mms[22m[39m
+ [32m✓[39m src/routes/sessions.test.ts[2m > [22mPOST /sessions[2m > [22mcreates session and returns 201[32m 150[2mms[22m[39m
+ [32m✓[39m src/routes/sessions.test.ts[2m > [22mPOST /sessions[2m > [22mresponse contains session with open state[32m 23[2mms[22m[39m
+ [32m✓[39m src/routes/sessions.test.ts[2m > [22mPOST /sessions[2m > [22mresponse contains session with valid sessionId[32m 14[2mms[22m[39m
+ [32m✓[39m src/routes/sessions.test.ts[2m > [22mPOST /sessions[2m > [22mresponse contains session with createdAt[32m 9[2mms[22m[39m
+ [32m✓[39m src/routes/sessions.test.ts[2m > [22mPOST /sessions[2m > [22mresponse wraps session in OkEnvelope[32m 8[2mms[22m[39m
+ [32m✓[39m src/routes/sessions.test.ts[2m > [22mPOST /sessions[2m > [22maccepts empty body[32m 8[2mms[22m[39m
+ [32m✓[39m src/routes/determinism.test.ts[2m > [22mDeterminism Verification (INV-11, TR-5.2, NFR-1)[2m > [22mDET-1: Validation error determinism — POST endpoints[2m > [22m'POST /artifacts/plan' → identical error on repeated empty body[32m 142[2mms[22m[39m
+ [32m✓[39m src/routes/determinism.test.ts[2m > [22mDeterminism Verification (INV-11, TR-5.2, NFR-1)[2m > [22mDET-1: Validation error determinism — POST endpoints[2m > [22m'POST /artifacts/critique' → identical error on repeated empty body[32m 22[2mms[22m[39m
+ [32m✓[39m src/routes/determinism.test.ts[2m > [22mDeterminism Verification (INV-11, TR-5.2, NFR-1)[2m > [22mDET-1: Validation error determinism — POST endpoints[2m > [22m'POST /artifacts/decision' → identical error on repeated empty body[32m 17[2mms[22m[39m
+ [32m✓[39m src/routes/determinism.test.ts[2m > [22mDeterminism Verification (INV-11, TR-5.2, NFR-1)[2m > [22mDET-2: Param validation determinism — GET endpoints[2m > [22mGET /artifacts/not-a-uuid → identical error on repeated call[32m 12[2mms[22m[39m
+ [32m✓[39m src/routes/determinism.test.ts[2m > [22mDeterminism Verification (INV-11, TR-5.2, NFR-1)[2m > [22mDET-3: Not-found determinism — service error paths[2m > [22mGET /sessions/nonexistent → identical error on repeated call[32m 12[2mms[22m[39m
+ [32m✓[39m src/routes/security-boundary.test.ts[2m > [22mSecurity Boundary Enforcement (SR-5.1, INV-12)[2m > [22mSB-1: POST endpoints reject invalid body before service call[2m > [22m'POST /artifacts/plan — empty body' → no artifactRepo.create call[32m 163[2mms[22m[39m
+ [32m✓[39m src/routes/security-boundary.test.ts[2m > [22mSecurity Boundary Enforcement (SR-5.1, INV-12)[2m > [22mSB-1: POST endpoints reject invalid body before service call[2m > [22m'POST /artifacts/critique — empty body' → no artifactRepo.create call[32m 17[2mms[22m[39m
+ [32m✓[39m src/routes/security-boundary.test.ts[2m > [22mSecurity Boundary Enforcement (SR-5.1, INV-12)[2m > [22mSB-1: POST endpoints reject invalid body before service call[2m > [22m'POST /artifacts/decision — empty body' → no artifactRepo.create call[32m 11[2mms[22m[39m
+ [32m✓[39m src/routes/security-boundary.test.ts[2m > [22mSecurity Boundary Enforcement (SR-5.1, INV-12)[2m > [22mSB-1: POST endpoints reject invalid body before service call[2m > [22mPOST /sessions — strict rejection → no sessionRepo.create call[32m 11[2mms[22m[39m
+ [32m✓[39m src/routes/security-boundary.test.ts[2m > [22mSecurity Boundary Enforcement (SR-5.1, INV-12)[2m > [22mSB-2: GET endpoints reject invalid params before service call[2m > [22mGET /artifacts/:id — invalid UUID → no repo call[32m 12[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/plan[2m > [22mvalid plan returns 201 with OkEnvelope[32m 171[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/plan[2m > [22mresponse has server-set artifactType and createdAt[32m 18[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/plan[2m > [22munknown field rejected with 400 VALIDATION_ERROR[32m 10[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/plan[2m > [22mmissing problemSummary returns 400 VALIDATION_ERROR[32m 10[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/plan[2m > [22mempty hypotheses returns 400 VALIDATION_ERROR[32m 11[2mms[22m[39m
+ [32m✓[39m src/routes/security-boundary.test.ts[2m > [22mSecurity Boundary Enforcement (SR-5.1, INV-12)[2m > [22mSB-2: GET endpoints reject invalid params before service call[2m > [22mGET /artifacts/:id/versions/:v — invalid UUID → no repo call[32m 7[2mms[22m[39m
+ [32m✓[39m src/routes/api-contract.test.ts[2m > [22mAPI Contract Compliance (TR-5.1, INV-10)[2m > [22mAC-1: GET /health[2m > [22mreturns 200 with status indicator[32m 162[2mms[22m[39m
+ [32m✓[39m src/routes/api-contract.test.ts[2m > [22mAPI Contract Compliance (TR-5.1, INV-10)[2m > [22mAC-2: POST /sessions[2m > [22mreturns 201 with OkEnvelope containing session[32m 36[2mms[22m[39m
+ [32m✓[39m src/routes/api-contract.test.ts[2m > [22mAPI Contract Compliance (TR-5.1, INV-10)[2m > [22mAC-3: GET /sessions/:sessionId[2m > [22mreturns 200 with OkEnvelope containing session[32m 17[2mms[22m[39m
+ [32m✓[39m src/routes/api-contract.test.ts[2m > [22mAPI Contract Compliance (TR-5.1, INV-10)[2m > [22mAC-3: GET /sessions/:sessionId[2m > [22mreturns 404 NOT_FOUND for missing session[32m 7[2mms[22m[39m
+ [32m✓[39m src/routes/error-shape.test.ts[2m > [22mError Shape Consistency (INV-12, TR-7.2, FR-8)[2m > [22mES-1: All error paths produce ErrEnvelope-compliant responses[2m > [22mPOST /artifacts/plan — empty body → valid ErrEnvelope[32m 162[2mms[22m[39m
+ [32m✓[39m src/routes/error-shape.test.ts[2m > [22mError Shape Consistency (INV-12, TR-7.2, FR-8)[2m > [22mES-1: All error paths produce ErrEnvelope-compliant responses[2m > [22mPOST /artifacts/critique — empty body → valid ErrEnvelope[32m 16[2mms[22m[39m
+ [32m✓[39m src/routes/error-shape.test.ts[2m > [22mError Shape Consistency (INV-12, TR-7.2, FR-8)[2m > [22mES-1: All error paths produce ErrEnvelope-compliant responses[2m > [22mPOST /artifacts/decision — empty body → valid ErrEnvelope[32m 12[2mms[22m[39m
+ [32m✓[39m src/routes/error-shape.test.ts[2m > [22mError Shape Consistency (INV-12, TR-7.2, FR-8)[2m > [22mES-1: All error paths produce ErrEnvelope-compliant responses[2m > [22mPOST /sessions — extra field (strict) → valid ErrEnvelope[32m 9[2mms[22m[39m
+ [32m✓[39m src/routes/error-shape.test.ts[2m > [22mError Shape Consistency (INV-12, TR-7.2, FR-8)[2m > [22mES-1: All error paths produce ErrEnvelope-compliant responses[2m > [22mGET /artifacts/:id — invalid UUID → valid ErrEnvelope[32m 9[2mms[22m[39m
+ [32m✓[39m src/routes/error-shape.test.ts[2m > [22mError Shape Consistency (INV-12, TR-7.2, FR-8)[2m > [22mES-1: All error paths produce ErrEnvelope-compliant responses[2m > [22mGET /artifacts/:id/versions/:v — invalid params → valid ErrEnvelope[32m 5[2mms[22m[39m
+ [32m✓[39m src/routes/error-shape.test.ts[2m > [22mError Shape Consistency (INV-12, TR-7.2, FR-8)[2m > [22mES-1: All error paths produce ErrEnvelope-compliant responses[2m > [22mGET /sessions/:id — not found → valid ErrEnvelope[32m 6[2mms[22m[39m
+ [32m✓[39m src/routes/determinism.test.ts[2m > [22mDeterminism Verification (INV-11, TR-5.2, NFR-1)[2m > [22mDET-4: App 404 handler determinism[2m > [22mGET /nonexistent → identical error on repeated call[32m 10[2mms[22m[39m
+ [32m✓[39m src/routes/determinism.test.ts[2m > [22mDeterminism Verification (INV-11, TR-5.2, NFR-1)[2m > [22mDET-5: Success path determinism[2m > [22mPOST /sessions → identical structure on repeated call[32m 20[2mms[22m[39m
+ [32m✓[39m src/repository/repo-swap.test.ts[2m > [22mWBS 5.2.3: Repository Swap Verification[2m > [22m'InMemory' repos — route-level parity[2m > [22mSWAP-R1: POST /sessions returns 201 with session envelope[32m 129[2mms[22m[39m
+ [32m✓[39m src/repository/repo-swap.test.ts[2m > [22mWBS 5.2.3: Repository Swap Verification[2m > [22m'InMemory' repos — route-level parity[2m > [22mSWAP-R2: POST /artifacts/plan returns 201 with artifact envelope[32m 14[2mms[22m[39m
+ [32m✓[39m src/repository/repo-swap.test.ts[2m > [22mWBS 5.2.3: Repository Swap Verification[2m > [22m'InMemory' repos — route-level parity[2m > [22mSWAP-R3: GET /sessions/:id/artifacts returns created artifact[32m 15[2mms[22m[39m
+ [32m✓[39m src/repository/repo-swap.test.ts[2m > [22mWBS 5.2.3: Repository Swap Verification[2m > [22m'InMemory' repos — route-level parity[2m > [22mSWAP-R4: GET /artifacts/:id retrieves created artifact[32m 18[2mms[22m[39m
+ [32m✓[39m src/routes/error-shape.test.ts[2m > [22mError Shape Consistency (INV-12, TR-7.2, FR-8)[2m > [22mES-1: All error paths produce ErrEnvelope-compliant responses[2m > [22mGET /sessions/:id/artifacts — session not found → valid ErrEnvelope[32m 11[2mms[22m[39m
+ [32m✓[39m src/routes/error-shape.test.ts[2m > [22mError Shape Consistency (INV-12, TR-7.2, FR-8)[2m > [22mES-1: All error paths produce ErrEnvelope-compliant responses[2m > [22mUnknown route — 404 handler → valid ErrEnvelope[32m 28[2mms[22m[39m
+ [32m✓[39m src/routes/error-shape.test.ts[2m > [22mError Shape Consistency (INV-12, TR-7.2, FR-8)[2m > [22mES-1: All error paths produce ErrEnvelope-compliant responses[2m > [22mMalformed JSON — error handler → valid ErrEnvelope[32m 9[2mms[22m[39m
+ [32m✓[39m src/routes/error-shape.test.ts[2m > [22mError Shape Consistency (INV-12, TR-7.2, FR-8)[2m > [22mES-2: details key absent when not provided[2m > [22mvalidation error response omits details key entirely[32m 6[2mms[22m[39m
+ [32m✓[39m src/routes/error-shape.test.ts[2m > [22mError Shape Consistency (INV-12, TR-7.2, FR-8)[2m > [22mES-3: HTTP status matches errorCode mapping for representative codes[2m > [22m'VALIDATION_ERROR → 400'[32m 7[2mms[22m[39m
+ [32m✓[39m src/routes/error-shape.test.ts[2m > [22mError Shape Consistency (INV-12, TR-7.2, FR-8)[2m > [22mES-3: HTTP status matches errorCode mapping for representative codes[2m > [22m'NOT_FOUND → 404 (service path)'[32m 5[2mms[22m[39m
+ [32m✓[39m src/routes/error-shape.test.ts[2m > [22mError Shape Consistency (INV-12, TR-7.2, FR-8)[2m > [22mES-3: HTTP status matches errorCode mapping for representative codes[2m > [22m'NOT_FOUND → 404 (app 404 handler)'[32m 5[2mms[22m[39m
+ [32m✓[39m src/routes/api-contract.test.ts[2m > [22mAPI Contract Compliance (TR-5.1, INV-10)[2m > [22mAC-4: GET /sessions/:sessionId/artifacts[2m > [22mreturns 200 with OkEnvelope containing artifact array[32m 13[2mms[22m[39m
+ [32m✓[39m src/routes/api-contract.test.ts[2m > [22mAPI Contract Compliance (TR-5.1, INV-10)[2m > [22mAC-5: POST /artifacts/* — create endpoints return 201[2m > [22mPOST /artifacts/plan → 201 OkEnvelope with plan artifact[32m 18[2mms[22m[39m
+ [32m✓[39m src/routes/api-contract.test.ts[2m > [22mAPI Contract Compliance (TR-5.1, INV-10)[2m > [22mAC-5: POST /artifacts/* — create endpoints return 201[2m > [22mPOST /artifacts/critique → 201 OkEnvelope with critique artifact[32m 28[2mms[22m[39m
+ [32m✓[39m src/routes/api-contract.test.ts[2m > [22mAPI Contract Compliance (TR-5.1, INV-10)[2m > [22mAC-5: POST /artifacts/* — create endpoints return 201[2m > [22mPOST /artifacts/decision → 201 OkEnvelope with decision artifact[32m 13[2mms[22m[39m
+ [32m✓[39m src/routes/api-contract.test.ts[2m > [22mAPI Contract Compliance (TR-5.1, INV-10)[2m > [22mAC-6: GET /artifacts/* — retrieval endpoints return 200[2m > [22mGET /artifacts/:id → 200 OkEnvelope with latest version[32m 10[2mms[22m[39m
+ [32m✓[39m src/routes/api-contract.test.ts[2m > [22mAPI Contract Compliance (TR-5.1, INV-10)[2m > [22mAC-6: GET /artifacts/* — retrieval endpoints return 200[2m > [22mGET /artifacts/:id/versions/:v → 200 OkEnvelope with specific version[32m 12[2mms[22m[39m
+ [32m✓[39m src/routes/api-contract.test.ts[2m > [22mAPI Contract Compliance (TR-5.1, INV-10)[2m > [22mAC-7: POST /artifacts/patch — not implemented[2m > [22mreturns 404 (no route registered)[32m 5[2mms[22m[39m
+ [32m✓[39m src/routes/sessions.test.ts[2m > [22mPOST /sessions[2m > [22mpasses metadata through[32m 16[2mms[22m[39m
+ [32m✓[39m src/routes/sessions.test.ts[2m > [22mPOST /sessions[2m > [22mrejects unknown fields with 400[32m 10[2mms[22m[39m
+ [32m✓[39m src/routes/sessions.test.ts[2m > [22mPOST /sessions[2m > [22merror response uses ErrEnvelope shape[32m 13[2mms[22m[39m
+ [32m✓[39m src/routes/sessions.test.ts[2m > [22mGET /sessions/:sessionId[2m > [22mreturns existing session with 200[32m 15[2mms[22m[39m
+ [32m✓[39m src/routes/sessions.test.ts[2m > [22mGET /sessions/:sessionId[2m > [22mresponse wraps session in OkEnvelope[32m 9[2mms[22m[39m
+ [32m✓[39m src/routes/sessions.test.ts[2m > [22mGET /sessions/:sessionId[2m > [22mreturns 404 for non-existent session[32m 10[2mms[22m[39m
+ [32m✓[39m src/routes/sessions.test.ts[2m > [22mGET /sessions/:sessionId[2m > [22m404 response uses ErrEnvelope[32m 5[2mms[22m[39m
+ [32m✓[39m src/routes/sessions.test.ts[2m > [22mGET /sessions/:sessionId[2m > [22m404 error message includes sessionId[32m 8[2mms[22m[39m
+ [32m✓[39m src/routes/sessions.test.ts[2m > [22mapp-level error handling[2m > [22mreturns 404 ErrEnvelope for unknown routes[32m 8[2mms[22m[39m
+ [32m✓[39m src/routes/sessions.test.ts[2m > [22mapp-level error handling[2m > [22mreturns 400 ErrEnvelope for malformed JSON[32m 6[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/plan[2m > [22mnon-existent session returns 404 NOT_FOUND[32m 10[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/plan[2m > [22mclosed session returns 409 SESSION_CLOSED[32m 19[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/plan[2m > [22mduplicate (artifactId, version) returns 409 VERSION_CONFLICT[32m 18[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/plan[2m > [22mpinned error status mapping[2m > [22mexercises all four error paths with correct (statusCode, errorCode) pairs[32m 17[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/plan[2m > [22mEP-VP1: VERSION_CONFLICT returns HTTP 409 for plan (duplicate version)[32m 9[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/plan[2m > [22mall errors use ErrEnvelope shape[32m 8[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/plan[2m > [22mmalformed JSON returns 400 VALIDATION_ERROR in ErrEnvelope[32m 9[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/plan[2m > [22mclosed session with body that would fail schema validation returns 409 SESSION_CLOSED[32m 8[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/plan[2m > [22mclient-supplied createdAt and artifactType rejected with 400 VALIDATION_ERROR[32m 8[2mms[22m[39m
+ [32m✓[39m src/repository/repo-swap.test.ts[2m > [22mWBS 5.2.3: Repository Swap Verification[2m > [22m'InMemory' repos — route-level parity[2m > [22mSWAP-R5: missing resources return 404 NOT_FOUND[32m 18[2mms[22m[39m
+ [32m✓[39m src/repository/repo-swap.test.ts[2m > [22mWBS 5.2.3: Repository Swap Verification[2m > [22m'File-based' repos — route-level parity[2m > [22mSWAP-R1: POST /sessions returns 201 with session envelope[32m 16[2mms[22m[39m
+ [32m✓[39m src/repository/repo-swap.test.ts[2m > [22mWBS 5.2.3: Repository Swap Verification[2m > [22m'File-based' repos — route-level parity[2m > [22mSWAP-R2: POST /artifacts/plan returns 201 with artifact envelope[32m 17[2mms[22m[39m
+ [32m✓[39m src/repository/repo-swap.test.ts[2m > [22mWBS 5.2.3: Repository Swap Verification[2m > [22m'File-based' repos — route-level parity[2m > [22mSWAP-R3: GET /sessions/:id/artifacts returns created artifact[32m 20[2mms[22m[39m
+ [32m✓[39m src/repository/repo-swap.test.ts[2m > [22mWBS 5.2.3: Repository Swap Verification[2m > [22m'File-based' repos — route-level parity[2m > [22mSWAP-R4: GET /artifacts/:id retrieves created artifact[32m 15[2mms[22m[39m
+ [32m✓[39m src/repository/repo-swap.test.ts[2m > [22mWBS 5.2.3: Repository Swap Verification[2m > [22m'File-based' repos — route-level parity[2m > [22mSWAP-R5: missing resources return 404 NOT_FOUND[32m 17[2mms[22m[39m
+ [32m✓[39m src/routes/sessions.test.ts[2m > [22mGET /sessions/:sessionId/artifacts[2m > [22mEP-SA1: returns 200 with ordered artifact list[32m 27[2mms[22m[39m
+ [32m✓[39m src/routes/sessions.test.ts[2m > [22mGET /sessions/:sessionId/artifacts[2m > [22mEP-SA2: returns 404 NOT_FOUND for unknown session[32m 8[2mms[22m[39m
+ [32m✓[39m src/routes/sessions.test.ts[2m > [22mGET /sessions/:sessionId/artifacts[2m > [22mEP-SA3: returns 200 with empty array for session with no artifacts[32m 11[2mms[22m[39m
+ [32m✓[39m src/routes/sessions.test.ts[2m > [22mGET /sessions/:sessionId/artifacts[2m > [22mEP-SA4: returns 400 VALIDATION_ERROR for empty sessionId[32m 9[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/critique[2m > [22mvalid critique returns 201 with OkEnvelope[32m 11[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/critique[2m > [22mresponse has server-set artifactType and createdAt[32m 21[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/critique[2m > [22munknown field rejected with 400 VALIDATION_ERROR[32m 17[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/critique[2m > [22mmissing summary returns 400 VALIDATION_ERROR[32m 7[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/critique[2m > [22mempty findings returns 400 VALIDATION_ERROR[32m 6[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/critique[2m > [22mnon-existent target artifactId returns 400 REFERENCE_INVALID[32m 5[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/critique[2m > [22mnon-existent session returns 404 NOT_FOUND[32m 7[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/critique[2m > [22mclosed session returns 409 SESSION_CLOSED[32m 5[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/critique[2m > [22mduplicate (artifactId, version) returns 409 VERSION_CONFLICT[32m 6[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/critique[2m > [22mall errors use ErrEnvelope shape[32m 6[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/critique[2m > [22mclient-supplied createdAt and artifactType rejected with 400 VALIDATION_ERROR[32m 9[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/critique[2m > [22mEP-VC1: VERSION_CONFLICT returns HTTP 409 for critique (missing prior version)[32m 10[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/decision[2m > [22mvalid decision returns 201 with OkEnvelope[32m 7[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/decision[2m > [22mresponse has server-set artifactType and createdAt[32m 4[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/decision[2m > [22munknown field rejected with 400 VALIDATION_ERROR[32m 4[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/decision[2m > [22mmissing decision field returns 400 VALIDATION_ERROR[32m 8[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/decision[2m > [22mempty considered returns 400 VALIDATION_ERROR[32m 6[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/decision[2m > [22mnon-existent considered artifactId returns 400 REFERENCE_INVALID[32m 6[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/decision[2m > [22mnon-existent session returns 404 NOT_FOUND[32m 7[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/decision[2m > [22mclosed session returns 409 SESSION_CLOSED[32m 5[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/decision[2m > [22mduplicate (artifactId, version) returns 409 VERSION_CONFLICT[32m 10[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/decision[2m > [22merror responses use ErrEnvelope shape and non-201 status[32m 5[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/decision[2m > [22mclient-supplied createdAt and artifactType rejected with 400 VALIDATION_ERROR[32m 4[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/decision[2m > [22mclosesSession=true closes session via API[32m 5[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mPOST /artifacts/decision[2m > [22mEP-VD1: VERSION_CONFLICT returns HTTP 409 for decision (branching supersession)[32m 6[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mGET /artifacts/:artifactId[2m > [22mEP-R1: returns latest version when artifact exists[32m 4[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mGET /artifacts/:artifactId[2m > [22mEP-R2: returns 404 NOT_FOUND for unknown artifactId[32m 2[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mGET /artifacts/:artifactId[2m > [22mEP-R3: returns 400 VALIDATION_ERROR for invalid UUID format[32m 3[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mGET /artifacts/:artifactId/versions/:version[2m > [22mEP-R4: returns specific version when it exists[32m 4[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mGET /artifacts/:artifactId/versions/:version[2m > [22mEP-R5: returns 404 NOT_FOUND for unknown artifactId[32m 3[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mGET /artifacts/:artifactId/versions/:version[2m > [22mEP-R6: returns 404 NOT_FOUND for unknown version[32m 9[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts[2m > [22mGET /artifacts/:artifactId/versions/:version[2m > [22mEP-R7: returns 400 VALIDATION_ERROR for invalid version format[32m 5[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m23 passed[39m[22m[90m (23)[39m
+[2m      Tests [22m [1m[32m439 passed[39m[22m[90m (439)[39m
+[2m   Start at [22m 14:57:13
+[2m   Duration [22m 1.72s[2m (transform 5.77s, setup 0ms, import 12.75s, tests 4.04s, environment 6ms)[22m
+

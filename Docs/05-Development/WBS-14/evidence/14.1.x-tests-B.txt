@@ -1,0 +1,310 @@
+
+> ai-collab-vscode@0.1.0 test
+> vitest run artifact-renderer.test.ts artifact-viewer-base.test.ts
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+2026-02-17T12:36:35.113Z vite:config bundled config file loaded in 145.31ms
+2026-02-17T12:36:35.186Z vite:config using resolved config: {
+  test: {
+    globals: false,
+    environment: 'node',
+    include: [ 'src/**/*.test.ts' ],
+    exclude: [ 'src/test/integration/**' ],
+    coverage: { provider: 'v8', reporter: [Array], exclude: [Array] },
+    setupFiles: [ 'src/test/setup.ts' ],
+    poolOptions: { threads: [Object], forks: [Object] }
+  },
+  logLevel: 'error',
+  configFile: '/home/casey/projects/ai-collab/apps/extension/vitest.config.ts',
+  mode: 'test',
+  plugins: [
+    'vite:watch-package-data',
+    'vite:pre-alias',
+    'alias',
+    'vitest',
+    'vitest:ssr-replacer',
+    'vitest:css-disable',
+    'vitest:resolve-root',
+    'vite:modulepreload-polyfill',
+    'vite:resolve',
+    'vite:html-inline-proxy',
+    'vite:css',
+    'vite:esbuild',
+    'vite:json',
+    'vite:wasm-helper',
+    'vite:worker',
+    'vite:asset',
+    'vitest:coverage-transform',
+    'vitest:normalize-optimizer',
+    'vite:wasm-fallback',
+    'vite:define',
+    'vite:css-post',
+    'vite:worker-import-meta-url',
+    'vite:asset-import-meta-url',
+    'vite:dynamic-import-vars',
+    'vite:import-glob',
+    'vitest:css-empty-post',
+    'vitest:mocks',
+    'vitest:normalize-url',
+    'vite:client-inject',
+    'vite:css-analysis',
+    'vite:import-analysis'
+  ],
+  esbuild: { jsxDev: true, sourcemap: 'external', legalComments: 'inline' },
+  resolve: {
+    mainFields: [],
+    conditions: [ 'node' ],
+    extensions: [
+      '.mjs',  '.js',
+      '.mts',  '.ts',
+      '.jsx',  '.tsx',
+      '.json'
+    ],
+    dedupe: [],
+    preserveSymlinks: false,
+    alias: [ [Object], [Object] ]
+  },
+  server: {
+    preTransformRequests: false,
+    middlewareMode: true,
+    watch: null,
+    open: false,
+    hmr: false,
+    fs: {
+      strict: true,
+      allow: [Array],
+      deny: [Array],
+      cachedChecks: undefined
+    },
+    sourcemapIgnoreList: [Function: isInNodeModules$1]
+  },
+  build: {
+    target: [ 'es2020', 'edge88', 'firefox78', 'chrome87', 'safari14' ],
+    cssTarget: [ 'es2020', 'edge88', 'firefox78', 'chrome87', 'safari14' ],
+    outDir: 'dummy-non-existing-folder',
+    assetsDir: 'assets',
+    assetsInlineLimit: 4096,
+    cssCodeSplit: true,
+    sourcemap: false,
+    rollupOptions: {},
+    minify: 'esbuild',
+    terserOptions: {},
+    write: true,
+    emptyOutDir: false,
+    copyPublicDir: true,
+    manifest: false,
+    lib: false,
+    ssr: false,
+    ssrManifest: false,
+    ssrEmitAssets: false,
+    reportCompressedSize: true,
+    chunkSizeWarningLimit: 500,
+    watch: null,
+    commonjsOptions: { include: [Array], extensions: [Array] },
+    dynamicImportVarsOptions: { warnOnError: true, exclude: [Array] },
+    modulePreload: { polyfill: true },
+    cssMinify: true
+  },
+  ssr: {
+    target: 'node',
+    noExternal: undefined,
+    optimizeDeps: {
+      entries: [],
+      noDiscovery: true,
+      include: [],
+      esbuildOptions: [Object]
+    }
+  },
+  css: {
+    modules: { generateScopedName: [Function (anonymous)] },
+    lightningcss: undefined
+  },
+  cacheDir: '/home/casey/projects/ai-collab/apps/extension/node_modules/.vite',
+  optimizeDeps: {
+    holdUntilCrawlEnd: true,
+    entries: [],
+    noDiscovery: true,
+    include: [],
+    esbuildOptions: { preserveSymlinks: false }
+  },
+  configFileDependencies: [ '/home/casey/projects/ai-collab/apps/extension/vitest.config.ts' ],
+  inlineConfig: {
+    logLevel: 'error',
+    configFile: '/home/casey/projects/ai-collab/apps/extension/vitest.config.ts',
+    mode: 'test',
+    plugins: [
+      [Object], [Object],
+      [Object], [Object],
+      [Object], [Object],
+      [Object], [Object],
+      [Object]
+    ]
+  },
+  root: '/home/casey/projects/ai-collab/apps/extension',
+  base: '/',
+  decodedBase: '/',
+  rawBase: '/',
+  publicDir: '/home/casey/projects/ai-collab/apps/extension/public',
+  command: 'serve',
+  isWorker: false,
+  mainConfig: null,
+  bundleChain: [],
+  isProduction: false,
+  preview: {
+    port: undefined,
+    strictPort: undefined,
+    host: undefined,
+    allowedHosts: undefined,
+    https: undefined,
+    open: false,
+    proxy: undefined,
+    cors: undefined,
+    headers: undefined
+  },
+  envDir: '/home/casey/projects/ai-collab/apps/extension',
+  env: { BASE_URL: '/', MODE: 'test', DEV: true, PROD: false },
+  assetsInclude: [Function: assetsInclude],
+  logger: {
+    hasWarned: false,
+    info: [Function: info],
+    warn: [Function: warn],
+    warnOnce: [Function: warnOnce],
+    error: [Function: error],
+    clearScreen: [Function: clearScreen],
+    hasErrorLogged: [Function: hasErrorLogged]
+  },
+  packageCache: Map(1) {
+    'fnpd_/home/casey/projects/ai-collab/apps/extension' => {
+      dir: '/home/casey/projects/ai-collab/apps/extension',
+      data: [Object],
+      hasSideEffects: [Function: hasSideEffects],
+      webResolvedImports: {},
+      nodeResolvedImports: {},
+      setResolvedCache: [Function: setResolvedCache],
+      getResolvedCache: [Function: getResolvedCache]
+    },
+    set: [Function (anonymous)]
+  },
+  createResolver: [Function: createResolver],
+  worker: { format: 'iife', plugins: '() => plugins', rollupOptions: {} },
+  appType: 'spa',
+  experimental: { importGlobRestoreExtension: false, hmrPartialAccept: false },
+  webSocketToken: 'aP1Q59FNc0E6',
+  additionalAllowedHosts: [],
+  getSortedPlugins: [Function: getSortedPlugins],
+  getSortedPluginHooks: [Function: getSortedPluginHooks]
+}
+Tue, 17 Feb 2026 12:36:35 GMT connect:dispatcher use / viteTimeMiddleware
+Tue, 17 Feb 2026 12:36:35 GMT connect:dispatcher use / viteRejectInvalidRequestMiddleware
+Tue, 17 Feb 2026 12:36:35 GMT connect:dispatcher use / corsMiddleware
+Tue, 17 Feb 2026 12:36:35 GMT connect:dispatcher use / viteHostCheckMiddleware
+Tue, 17 Feb 2026 12:36:35 GMT connect:dispatcher use / viteCachedTransformMiddleware
+Tue, 17 Feb 2026 12:36:35 GMT connect:dispatcher use /__open-in-editor launchEditorMiddleware
+Tue, 17 Feb 2026 12:36:35 GMT connect:dispatcher use / viteHMRPingMiddleware
+Tue, 17 Feb 2026 12:36:35 GMT connect:dispatcher use / viteServePublicMiddleware
+Tue, 17 Feb 2026 12:36:35 GMT connect:dispatcher use / viteTransformMiddleware
+Tue, 17 Feb 2026 12:36:35 GMT connect:dispatcher use / viteServeRawFsMiddleware
+Tue, 17 Feb 2026 12:36:35 GMT connect:dispatcher use / viteServeStaticMiddleware
+Tue, 17 Feb 2026 12:36:35 GMT connect:dispatcher use / viteHtmlFallbackMiddleware
+Tue, 17 Feb 2026 12:36:35 GMT connect:dispatcher use / viteIndexHtmlMiddleware
+Tue, 17 Feb 2026 12:36:35 GMT connect:dispatcher use / vite404Middleware
+Tue, 17 Feb 2026 12:36:35 GMT connect:dispatcher use / viteErrorMiddleware
+
+ RUN  v1.6.1 /home/casey/projects/ai-collab/apps/extension
+
+2026-02-17T12:36:35.407Z vite:resolve 7.65ms vitest -> /home/casey/projects/ai-collab/apps/extension/node_modules/vitest/dist/index.js
+2026-02-17T12:36:41.622Z vite-node:server:request /@vite/env
+2026-02-17T12:36:41.664Z vite:resolve 1.49ms /@vite/env -> /home/casey/projects/ai-collab/apps/extension/node_modules/vite/dist/client/env.mjs
+2026-02-17T12:36:41.719Z vite:load 50.56ms [fs] /@vite/env
+2026-02-17T12:36:41.925Z vite:import-analysis 62.33ms [no imports] node_modules/vite/dist/client/env.mjs
+2026-02-17T12:36:41.926Z vite:transform 200.26ms /@vite/env
+2026-02-17T12:36:42.263Z vite-node:client:execute /@vite/env
+2026-02-17T12:36:42.667Z vite-node:server:request /home/casey/projects/ai-collab/apps/extension/src/test/setup.ts
+2026-02-17T12:36:42.686Z vite:load 1.26ms [fs] src/test/setup.ts
+2026-02-17T12:36:42.271Z vite-node:client:native file:///home/casey/projects/ai-collab/apps/extension/node_modules/vitest/dist/spy.js
+2026-02-17T12:36:42.413Z vite-node:client:native file:///home/casey/projects/ai-collab/apps/extension/node_modules/vitest/dist/runners.js
+2026-02-17T12:36:42.799Z vite:import-analysis 5.50ms [0 imports rewritten] src/test/setup.ts
+2026-02-17T12:36:42.829Z vite:transform 141.66ms src/test/setup.ts
+2026-02-17T12:36:42.867Z vite-node:client:execute /@vite/env
+2026-02-17T12:36:42.917Z vite-node:client:execute /home/casey/projects/ai-collab/apps/extension/src/test/setup.ts
+2026-02-17T12:36:42.934Z vite-node:client:native file:///home/casey/projects/ai-collab/apps/extension/node_modules/vitest/dist/index.js
+2026-02-17T12:36:42.989Z vite:resolve 2.64ms vscode -> null
+2026-02-17T12:36:43.031Z vite-node:server:request /home/casey/projects/ai-collab/apps/extension/src/views/artifact-viewer-base.test.ts
+2026-02-17T12:36:42.871Z vite-node:client:native file:///home/casey/projects/ai-collab/apps/extension/node_modules/vitest/dist/spy.js
+2026-02-17T12:36:42.953Z vite-node:client:native file:///home/casey/projects/ai-collab/apps/extension/node_modules/vitest/dist/runners.js
+2026-02-17T12:36:43.041Z vite:load 9.50ms [fs] src/views/artifact-viewer-base.test.ts
+2026-02-17T12:36:43.039Z vite-node:client:execute /home/casey/projects/ai-collab/apps/extension/src/test/setup.ts
+2026-02-17T12:36:43.065Z vite:resolve 1.42ms ./artifact-viewer-base.js -> /home/casey/projects/ai-collab/apps/extension/src/views/artifact-viewer-base.ts
+2026-02-17T12:36:43.069Z vite:resolve 2.22ms /src/views/artifact-viewer-base.ts -> /home/casey/projects/ai-collab/apps/extension/src/views/artifact-viewer-base.ts
+2026-02-17T12:36:43.070Z vite:import-analysis 9.54ms [2 imports rewritten] src/views/artifact-viewer-base.test.ts
+2026-02-17T12:36:43.073Z vite:transform 30.99ms src/views/artifact-viewer-base.test.ts
+2026-02-17T12:36:43.048Z vite-node:client:native file:///home/casey/projects/ai-collab/apps/extension/node_modules/vitest/dist/index.js
+2026-02-17T12:36:43.156Z vite-node:server:request /home/casey/projects/ai-collab/apps/extension/src/views/artifact-renderer.test.ts
+2026-02-17T12:36:43.172Z vite:load 15.49ms [fs] src/views/artifact-renderer.test.ts
+2026-02-17T12:36:43.173Z vite-node:client:execute /home/casey/projects/ai-collab/apps/extension/src/views/artifact-viewer-base.test.ts
+2026-02-17T12:36:43.196Z vite:resolve 0.45ms ./artifact-renderer.js -> /home/casey/projects/ai-collab/apps/extension/src/views/artifact-renderer.ts
+2026-02-17T12:36:43.197Z vite:resolve 0.22ms /src/views/artifact-renderer.ts -> /home/casey/projects/ai-collab/apps/extension/src/views/artifact-renderer.ts
+2026-02-17T12:36:43.197Z vite:import-analysis 3.93ms [1 imports rewritten] src/views/artifact-renderer.test.ts
+2026-02-17T12:36:43.197Z vite:transform 24.26ms src/views/artifact-renderer.test.ts
+2026-02-17T12:36:43.311Z vite-node:server:request /src/views/artifact-viewer-base.ts
+2026-02-17T12:36:43.315Z vite:load 3.38ms [fs] /src/views/artifact-viewer-base.ts
+2026-02-17T12:36:43.316Z vite-node:client:execute /home/casey/projects/ai-collab/apps/extension/src/views/artifact-renderer.test.ts
+2026-02-17T12:36:43.330Z vite-node:server:request /src/views/artifact-renderer.ts
+2026-02-17T12:36:43.335Z vite:load 4.00ms [fs] /src/views/artifact-renderer.ts
+2026-02-17T12:36:43.341Z vite:resolve 0.98ms ./webview-security.js -> /home/casey/projects/ai-collab/apps/extension/src/views/webview-security.ts
+2026-02-17T12:36:43.341Z vite:resolve 1.33ms ../types/webview-messages.js -> /home/casey/projects/ai-collab/apps/extension/src/types/webview-messages.ts
+2026-02-17T12:36:43.343Z vite:resolve 0.29ms /src/views/webview-security.ts -> /home/casey/projects/ai-collab/apps/extension/src/views/webview-security.ts
+2026-02-17T12:36:43.343Z vite:resolve 0.86ms /src/types/webview-messages.ts -> /home/casey/projects/ai-collab/apps/extension/src/types/webview-messages.ts
+2026-02-17T12:36:43.344Z vite:import-analysis 5.66ms [4 imports rewritten] src/views/artifact-viewer-base.ts
+2026-02-17T12:36:43.344Z vite:transform 23.77ms /src/views/artifact-viewer-base.ts
+2026-02-17T12:36:43.351Z vite:import-analysis 5.30ms [1 imports rewritten] src/views/artifact-renderer.ts
+2026-02-17T12:36:43.351Z vite:transform 15.63ms /src/views/artifact-renderer.ts
+2026-02-17T12:36:43.394Z vite-node:client:execute /home/casey/projects/ai-collab/apps/extension/src/views/artifact-renderer.ts
+2026-02-17T12:36:43.396Z vite-node:client:execute /home/casey/projects/ai-collab/apps/extension/src/views/artifact-viewer-base.ts
+2026-02-17T12:36:43.399Z vite-node:server:request /src/views/webview-security.ts
+2026-02-17T12:36:43.411Z vite-node:client:execute /home/casey/projects/ai-collab/apps/extension/src/views/artifact-renderer.ts
+2026-02-17T12:36:43.429Z vite:load 28.80ms [fs] /src/views/webview-security.ts
+2026-02-17T12:36:43.439Z vite:import-analysis 2.64ms [1 imports rewritten] src/views/webview-security.ts
+2026-02-17T12:36:43.440Z vite:transform 11.24ms /src/views/webview-security.ts
+2026-02-17T12:36:43.457Z vite-node:client:execute /home/casey/projects/ai-collab/apps/extension/src/views/webview-security.ts
+2026-02-17T12:36:43.459Z vite-node:client:execute /home/casey/projects/ai-collab/apps/extension/src/views/webview-security.ts
+2026-02-17T12:36:43.477Z vite-node:client:native crypto
+2026-02-17T12:36:43.477Z vite-node:client:native crypto
+2026-02-17T12:36:43.483Z vite-node:server:request /src/types/webview-messages.ts
+2026-02-17T12:36:43.486Z vite:load 1.98ms [fs] /src/types/webview-messages.ts
+2026-02-17T12:36:43.501Z vite:import-analysis 0.15ms [no imports] src/types/webview-messages.ts
+2026-02-17T12:36:43.502Z vite:transform 15.68ms /src/types/webview-messages.ts
+2026-02-17T12:36:43.524Z vite-node:client:execute /home/casey/projects/ai-collab/apps/extension/src/types/webview-messages.ts
+ ✓ src/views/artifact-renderer.test.ts  (20 tests) 76ms
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > error handling > handles navigation failure with error message
+Artifact navigation failed: Error: Failed to fetch artifact: Network error
+    at ArtifactViewerBase.show (/home/casey/projects/ai-collab/apps/extension/src/views/artifact-viewer-base.ts:36:13)
+
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects message with missing kind field
+Invalid artifact webview message: { artifactId: 'test-002' }
+
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects message with missing required field
+Invalid artifact webview message: { kind: 'navigate' }
+
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects message with extra fields
+Invalid artifact webview message: { kind: 'navigate', artifactId: 'test-002', extra: 'field' }
+
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects message with wrong type for field
+Invalid artifact webview message: { kind: 'navigate', artifactId: 123 }
+
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects null message
+Invalid artifact webview message: null
+
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects non-object message
+Invalid artifact webview message: string message
+
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects message with unknown kind
+Invalid artifact webview message: { kind: 'unknown' }
+
+ ✓ src/views/artifact-viewer-base.test.ts  (19 tests) 339ms
+
+ Test Files  2 passed (2)
+      Tests  39 passed (39)
+   Start at  06:36:35
+   Duration  8.64s (transform 1.22s, setup 372ms, collect 977ms, tests 415ms, environment 1ms, prepare 3.43s)
+

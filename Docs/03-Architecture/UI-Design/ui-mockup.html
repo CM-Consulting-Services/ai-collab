@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Collab Guided Mode Mock</title>
+  <style>
+    :root {
+      --bg: #0f111a;
+      --panel: #151827;
+      --panel2: #191d2e;
+      --text: #e7e9f3;
+      --muted: #a7acc4;
+      --border: #2a2f4a;
+      --accent: #7aa2f7;
+      --good: #9ece6a;
+      --warn: #e0af68;
+      --bad: #f7768e;
+      --shadow: rgba(0,0,0,0.35);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      --r: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      height: 100vh;
+    }
+
+    .sidebar {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      padding: 14px;
+      overflow: auto;
+    }
+
+    .main {
+      display: grid;
+      grid-template-rows: 56px 1fr;
+      height: 100vh;
+    }
+
+    .topbar {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .pill {
+      font-size: 12px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+
+    .content {
+      height: calc(100vh - 56px);
+      overflow: hidden;
+    }
+
+    .panel {
+      padding: 14px;
+      overflow: auto;
+      height: 100%;
+    }
+
+    .card {
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      box-shadow: 0 8px 24px var(--shadow);
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .card h3, .card h4 {
+      margin: 0 0 10px 0;
+      font-size: 14px;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 10px;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+
+    textarea { min-height: 92px; font-family: var(--mono); line-height: 1.35; }
+
+    .row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btnbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      padding: 9px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    button.primary {
+      border-color: rgba(122,162,247,0.6);
+      background: rgba(122,162,247,0.18);
+    }
+
+    button.good {
+      border-color: rgba(158,206,106,0.55);
+      background: rgba(158,206,106,0.15);
+    }
+
+    button.bad {
+      border-color: rgba(247,118,142,0.55);
+      background: rgba(247,118,142,0.15);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 10px 0;
+    }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .step {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      background: rgba(255,255,255,0.02);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .step strong { display: block; font-size: 13px; }
+    .step small { display: block; margin-top: 4px; font-size: 12px; color: var(--muted); }
+    .step.active {
+      border-color: rgba(122,162,247,0.6);
+      background: rgba(122,162,247,0.14);
+    }
+    .step.done {
+      border-color: rgba(158,206,106,0.45);
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.35;
+    }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.02);
+      padding: 10px;
+    }
+    details summary {
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 700;
+      list-style: none;
+    }
+    details summary::-webkit-details-marker { display: none; }
+    details .hint { margin-top: 10px; }
+
+    .optionsGrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .optionCard {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: rgba(0,0,0,0.12);
+    }
+
+    .optionTop {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-size: 12px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .badge.good { border-color: rgba(158,206,106,0.55); color: var(--good); }
+    .badge.warn { border-color: rgba(224,175,104,0.55); color: var(--warn); }
+    .badge.bad { border-color: rgba(247,118,142,0.55); color: var(--bad); }
+
+    .mini {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .bullets {
+      margin: 10px 0 0 0;
+      padding-left: 18px;
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .artifact {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.4;
+      white-space: pre-wrap;
+      background: rgba(0,0,0,0.14);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      color: var(--text);
+      margin-top: 10px;
+      max-height: 240px;
+      overflow: auto;
+    }
+
+    .diffGrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .diffBox {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(0,0,0,0.12);
+    }
+
+    .diffTitle {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      background: rgba(255,255,255,0.02);
+      font-family: var(--mono);
+    }
+
+    .diffBody {
+      padding: 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.45;
+      white-space: pre;
+      overflow: auto;
+      max-height: 380px;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .overlay.show { display: flex; }
+
+    .modal {
+      width: min(760px, 96vw);
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 18px 50px var(--shadow);
+      padding: 14px;
+    }
+
+    .modal h3 { margin: 0 0 8px 0; font-size: 15px; }
+    .modal p { margin: 0 0 10px 0; color: var(--muted); font-size: 13px; line-height: 1.4; }
+
+    .kv {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 8px;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .kv .k { color: var(--muted); }
+    .kv .v { font-family: var(--mono); color: var(--text); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      background: rgba(21,24,39,0.95);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 12px;
+      color: var(--text);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      z-index: 9999;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="card">
+        <h3>Guided Mode</h3>
+        <div class="label">Session</div>
+        <div class="row2">
+          <input id="sessId" type="text" value="sess_118" />
+          <select id="sessStatus">
+            <option>Not started</option>
+            <option>In progress</option>
+            <option>Ready to apply</option>
+            <option>Completed</option>
+          </select>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="label">Steps</div>
+        <div class="stepper">
+          <div class="step active" id="step-problem" onclick="go('problem')">
+            <strong>1. Problem</strong>
+            <small>Capture context</small>
+          </div>
+          <div class="step" id="step-options" onclick="go('options')">
+            <strong>2. Options</strong>
+            <small>Compare approaches</small>
+          </div>
+          <div class="step" id="step-change" onclick="go('change')">
+            <strong>3. Change</strong>
+            <small>Review diff</small>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="label">Safety</div>
+        <div class="mini">
+          Code changes require explicit approval.
+          Only allowlisted commands can run.
+        </div>
+
+        <div class="btnbar">
+          <button onclick="openAllowlist()">Show allowlist</button>
+          <button id="btnRunChecks" class="good" onclick="toast('Checks queued: lint and test')" disabled>Run checks</button>
+        </div>
+
+        <div class="hint">
+          Expert mode views are hidden by default. You can still inspect raw artifacts when needed.
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>History</h3>
+        <div class="mini">Recent sessions</div>
+        <div class="divider"></div>
+        <div class="mini" style="line-height:1.6">
+          sess_118: Auth middleware contract mismatch<br/>
+          sess_117: Navigation route drift<br/>
+          sess_116: Token source of truth
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="brand">
+          <span style="width:10px;height:10px;border-radius:999px;background:var(--accent);display:inline-block"></span>
+          AI Collab
+          <span class="pill" id="viewPill">Problem</span>
+        </div>
+        <div class="pill" id="progressPill">Step 1 of 3</div>
+      </header>
+
+      <section class="content">
+        <div class="panel" id="view-problem">
+          <div class="card">
+            <h3>Problem</h3>
+
+            <div class="label">What do you want to fix</div>
+            <input id="goal" type="text" value="Fix auth middleware validation failure after login" />
+
+            <div style="height:10px"></div>
+
+            <div class="label">What evidence do you have</div>
+            <textarea id="evidence" spellcheck="false">Root cause: field name mismatch
+multiContextAuth.ts reads sessionUser.userId
+session-binder.ts writes session.user.id
+Validation fails when middleware checks userId but session contains id</textarea>
+
+            <div style="height:10px"></div>
+
+            <div class="label">Which files should be included</div>
+            <textarea id="files" spellcheck="false">apps/service/src/auth/multiContextAuth.ts
+apps/service/src/auth/session-binder.ts
+packages/protocol/src/schemas/sessionUser.schema.ts</textarea>
+
+            <div class="btnbar">
+              <button class="primary" onclick="previewContext()">Preview what will be sent</button>
+              <button class="good" id="btnStart" onclick="startSession()">Start</button>
+              <button class="bad" onclick="clearProblem()">Clear</button>
+            </div>
+
+            <details style="margin-top:12px">
+              <summary>Advanced settings</summary>
+              <div class="hint">These defaults are safe. Change only if you know why.</div>
+              <div class="divider"></div>
+              <div class="row2">
+                <div>
+                  <div class="label">Context scope</div>
+                  <select id="scope">
+                    <option>Selected files</option>
+                    <option>Git diff only</option>
+                    <option>Workspace</option>
+                  </select>
+                </div>
+                <div>
+                  <div class="label">Patch permission</div>
+                  <select id="patchPerm">
+                    <option>Propose with diff preview</option>
+                    <option>Propose only</option>
+                    <option>Allow apply after approval</option>
+                  </select>
+                </div>
+              </div>
+            </details>
+
+            <div class="hint">
+              The system will generate two options and test them against your evidence. You stay in control of any changes.
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" id="view-options" style="display:none">
+          <div class="card">
+            <h3>Options</h3>
+            <div class="mini">
+              Two approaches were generated. Each includes strengths and risks derived from cross critique.
+            </div>
+
+            <div style="height:10px"></div>
+
+            <div class="optionsGrid">
+              <div class="optionCard" id="optA">
+                <div class="optionTop">
+                  <div>
+                    <h4 style="margin:0">Option A</h4>
+                    <div class="mini">Unify on <span style="font-family:var(--mono)">session.user.id</span> and add a contract test</div>
+                  </div>
+                  <span class="badge good">Recommended</span>
+                </div>
+
+                <div class="label">Why it might work</div>
+                <ul class="bullets">
+                  <li>Matches the observed session payload field</li>
+                  <li>Keeps scope tight to the failing middleware path</li>
+                  <li>Adds a test to prevent future drift</li>
+                </ul>
+
+                <div class="label" style="margin-top:10px">Risks to watch</div>
+                <ul class="bullets">
+                  <li>Must confirm no downstream consumer expects <span style="font-family:var(--mono)">userId</span></li>
+                  <li>Must verify the protocol schema defines the canonical field</li>
+                </ul>
+
+                <div class="btnbar">
+                  <button class="primary" onclick="selectOption('A')">Select Option A</button>
+                  <button onclick="toggleRaw('A')">Show raw artifacts</button>
+                </div>
+
+                <div class="artifact" id="rawA" style="display:none" aria-label="Raw artifacts A">
+Plan A
+- Hypothesis: schema defines id but middleware expects userId
+- Steps: trace binder payload, unify middleware reads, add contract test
+
+Critique B of Plan A
+- Risk: assumes id is canonical without citing protocol source
+- Required evidence: confirm schema canonical field name and downstream expectations
+                </div>
+              </div>
+
+              <div class="optionCard" id="optB">
+                <div class="optionTop">
+                  <div>
+                    <h4 style="margin:0">Option B</h4>
+                    <div class="mini">Replace all reads of <span style="font-family:var(--mono)">userId</span> and sync schema messaging</div>
+                  </div>
+                  <span class="badge warn">Broader</span>
+                </div>
+
+                <div class="label">Why it might work</div>
+                <ul class="bullets">
+                  <li>Finds and removes stale field usage across code</li>
+                  <li>Improves validation messages for missing fields</li>
+                </ul>
+
+                <div class="label" style="margin-top:10px">Risks to watch</div>
+                <ul class="bullets">
+                  <li>Scope creep if search spans unrelated modules</li>
+                  <li>Could change behavior without proving binder payload first</li>
+                </ul>
+
+                <div class="btnbar">
+                  <button class="primary" onclick="selectOption('B')">Select Option B</button>
+                  <button onclick="toggleRaw('B')">Show raw artifacts</button>
+                </div>
+
+                <div class="artifact" id="rawB" style="display:none" aria-label="Raw artifacts B">
+Plan B
+- Hypothesis: middleware reads old DTO field name
+- Steps: scan for userId reads, replace with id, sync schema, improve error messages
+
+Critique A of Plan B
+- Risk: scan may over broaden scope
+- Required evidence: snapshot binder payload and a failing contract test
+                </div>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <details>
+              <summary>Why Option A is recommended</summary>
+              <div class="hint">
+                The recommendation favors the approach with fewer assumptions and a narrower change set.
+                It also requires contract evidence so a future refactor cannot silently reintroduce the mismatch.
+              </div>
+            </details>
+
+            <div class="btnbar">
+              <button onclick="go('problem')">Back</button>
+              <button class="good" id="btnProceedDiff" onclick="go('change')" disabled>Proceed to diff</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Model Debate Summary</h3>
+            <div class="mini">
+              A readable summary of where both models agreed, disagreed, and what would settle it.
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="row2">
+              <div>
+                <div class="label">Agreement</div>
+                <ul class="bullets">
+                  <li>Failure is caused by a session user identifier field mismatch</li>
+                  <li>Middleware should follow the canonical session shape</li>
+                  <li>A contract test should prevent drift</li>
+                </ul>
+              </div>
+
+              <div>
+                <div class="label">Disagreement</div>
+                <ul class="bullets">
+                  <li>Broad scan for <span style="font-family:var(--mono)">userId</span> usage vs. tight local fix</li>
+                  <li>Allow alias fields vs. enforce <span style="font-family:var(--mono)">id</span> only</li>
+                  <li>How far to extend error message changes in the same patch</li>
+                </ul>
+              </div>
+            </div>
+
+            <div style="height:10px"></div>
+
+            <div class="label">Evidence that resolves the disagreement</div>
+            <ul class="bullets">
+              <li>Runtime snapshot of the session payload after binding</li>
+              <li>Protocol schema reference confirming canonical field name</li>
+              <li>List of all references to <span style="font-family:var(--mono)">userId</span> and their owners</li>
+            </ul>
+
+            <details style="margin-top:12px">
+              <summary>Show supporting excerpts</summary>
+              <div class="hint">
+                These are short excerpts only. The full artifacts remain available under "Show raw artifacts".
+              </div>
+              <div class="artifact">
+Excerpt A
+- "Assumes correct canonical field is id without citing protocol source"
+
+Excerpt B
+- "Step 1 may over broaden scope by scanning entire codebase"
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="panel" id="view-change" style="display:none">
+          <div class="card">
+            <h3>Change</h3>
+            <div class="mini">
+              Review the proposed diff. Nothing is applied until you approve.
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="label">Proposed diff</div>
+            <div class="diffGrid">
+              <div class="diffBox">
+                <div class="diffTitle">apps/service/src/auth/multiContextAuth.ts</div>
+                <div class="diffBody" id="diff1">
+- const userId = sessionUser.userId
++ const userId = session.user.id
+
+- if (!sessionUser.userId) {
+-   throw new ValidationError("Missing userId")
+- }
++ if (!session.user.id) {
++   throw new ValidationError("Missing session.user.id")
++ }
+                </div>
+              </div>
+              <div class="diffBox">
+                <div class="diffTitle">packages/protocol/src/schemas/sessionUser.schema.ts</div>
+                <div class="diffBody" id="diff2">
+- userId: z.string()
++ id: z.string()
+
+- export type SessionUser = { userId: string }
++ export type SessionUser = { id: string }
+                </div>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <details>
+              <summary>Checks that will run</summary>
+              <div class="kv">
+                <div class="k">Allowlisted</div>
+                <div class="v">pnpm lint</div>
+                <div class="k">Allowlisted</div>
+                <div class="v">pnpm test</div>
+                <div class="k">Blocked</div>
+                <div class="v">any other command</div>
+              </div>
+              <div class="hint">
+                If a command is not on the allowlist, the tool must fail with an actionable error message.
+              </div>
+            </details>
+
+            <div class="btnbar">
+              <button onclick="go('options')">Back</button>
+              <button class="good" onclick="openApproval()" id="btnApprove" disabled>Approve and apply</button>
+              <button class="bad" onclick="rejectPatch()">Reject</button>
+            </div>
+
+            <div class="hint">
+              Beginner friendly does not mean skipping safety. Approval is always required.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="modal" role="dialog" aria-modal="true">
+      <h3 id="modalTitle">Approve changes</h3>
+      <p id="modalBody">
+        This will modify files on disk. Your approval will be recorded in the session history.
+      </p>
+
+      <div class="card" style="margin: 10px 0 0 0;">
+        <h4>Summary</h4>
+        <div class="kv">
+          <div class="k">Selected option</div>
+          <div class="v" id="kvOption">Option A</div>
+          <div class="k">Files changed</div>
+          <div class="v">2</div>
+          <div class="k">Commands</div>
+          <div class="v">pnpm lint, pnpm test</div>
+        </div>
+      </div>
+
+      <div class="btnbar">
+        <button class="good" onclick="approveApply()">Approve</button>
+        <button onclick="closeOverlay()">Cancel</button>
+      </div>
+
+      <div class="hint">
+        In the real extension, this would write an audit record, apply the patch, then run allowlisted checks.
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let state = {
+      step: "problem",
+      contextFrozen: false,
+      selectedOption: null
+    };
+
+    function setPills() {
+      const viewPill = document.getElementById("viewPill");
+      const progressPill = document.getElementById("progressPill");
+      const map = {
+        problem: { label: "Problem", step: "Step 1 of 3" },
+        options: { label: "Options", step: "Step 2 of 3" },
+        change:  { label: "Change",  step: "Step 3 of 3" }
+      };
+      viewPill.textContent = map[state.step].label;
+      progressPill.textContent = map[state.step].step;
+    }
+
+    function showView(step) {
+      document.getElementById("view-problem").style.display = step === "problem" ? "block" : "none";
+      document.getElementById("view-options").style.display = step === "options" ? "block" : "none";
+      document.getElementById("view-change").style.display  = step === "change"  ? "block" : "none";
+
+      document.getElementById("step-problem").classList.toggle("active", step === "problem");
+      document.getElementById("step-options").classList.toggle("active", step === "options");
+      document.getElementById("step-change").classList.toggle("active", step === "change");
+
+      document.getElementById("step-problem").classList.toggle("done", state.contextFrozen);
+      document.getElementById("step-options").classList.toggle("done", !!state.selectedOption);
+      document.getElementById("step-change").classList.toggle("done", false);
+
+      setPills();
+    }
+
+    function go(step) {
+      if (step === "options" && !state.contextFrozen) {
+        toast("Start first so the context is frozen.");
+        return;
+      }
+      if (step === "change" && !state.selectedOption) {
+        toast("Select an option first.");
+        return;
+      }
+      state.step = step;
+      showView(step);
+    }
+
+    function previewContext() {
+      const goal = document.getElementById("goal").value.trim();
+      const evidence = document.getElementById("evidence").value.trim();
+      const files = document.getElementById("files").value.trim();
+      if (!goal || !evidence || !files) {
+        toast("Add goal, evidence, and files before preview.");
+        return;
+      }
+      openOverlay(
+        "Context preview",
+        "This is the exact data that will be used to generate options.",
+        `
+          <div class="kv">
+            <div class="k">Goal</div><div class="v">${escapeHtml(goal)}</div>
+            <div class="k">Evidence</div><div class="v">${escapeHtml(shorten(evidence, 220))}</div>
+            <div class="k">Files</div><div class="v">${escapeHtml(shorten(files, 220))}</div>
+          </div>
+          <div class="hint">After you start, this context is immutable for the session.</div>
+        `
+      );
+    }
+
+    function startSession() {
+      const goal = document.getElementById("goal").value.trim();
+      const evidence = document.getElementById("evidence").value.trim();
+      const files = document.getElementById("files").value.trim();
+      if (!goal || !evidence || !files) {
+        toast("Add goal, evidence, and files to start.");
+        return;
+      }
+      state.contextFrozen = true;
+      document.getElementById("sessStatus").value = "In progress";
+      document.getElementById("btnRunChecks").disabled = false;
+      toast("Started. Options generated.");
+      go("options");
+    }
+
+    function clearProblem() {
+      document.getElementById("goal").value = "";
+      document.getElementById("evidence").value = "";
+      document.getElementById("files").value = "";
+      toast("Cleared.");
+    }
+
+    function toggleRaw(which) {
+      const el = document.getElementById(which === "A" ? "rawA" : "rawB");
+      el.style.display = el.style.display === "none" ? "block" : "none";
+    }
+
+    function selectOption(which) {
+      state.selectedOption = which;
+      document.getElementById("btnProceedDiff").disabled = false;
+      document.getElementById("btnApprove").disabled = false;
+
+      const a = document.getElementById("optA");
+      const b = document.getElementById("optB");
+      a.style.outline = which === "A" ? "2px solid rgba(158,206,106,0.6)" : "none";
+      b.style.outline = which === "B" ? "2px solid rgba(158,206,106,0.6)" : "none";
+
+      toast(`Selected Option ${which}.`);
+      document.getElementById("sessStatus").value = "Ready to apply";
+    }
+
+    function openApproval() {
+      if (!state.selectedOption) {
+        toast("Select an option first.");
+        return;
+      }
+      document.getElementById("kvOption").textContent = state.selectedOption === "A" ? "Option A" : "Option B";
+      document.getElementById("overlay").classList.add("show");
+    }
+
+    function openAllowlist() {
+      openOverlay(
+        "Allowlisted commands",
+        "Only commands on this list may run. Everything else must be blocked with an error.",
+        `
+          <div class="kv">
+            <div class="k">Allowed</div><div class="v">pnpm lint</div>
+            <div class="k">Allowed</div><div class="v">pnpm test</div>
+            <div class="k">Allowed</div><div class="v">pnpm build</div>
+            <div class="k">Blocked</div><div class="v">anything not listed</div>
+          </div>
+        `
+      );
+    }
+
+    function approveApply() {
+      closeOverlay();
+      document.getElementById("sessStatus").value = "Completed";
+      toast("Approved. Patch applied. Audit recorded.");
+    }
+
+    function rejectPatch() {
+      document.getElementById("sessStatus").value = "In progress";
+      toast("Rejected. No changes applied.");
+    }
+
+    function closeOverlay() {
+      document.getElementById("overlay").classList.remove("show");
+      resetOverlay();
+    }
+
+    function resetOverlay() {
+      document.getElementById("modalTitle").textContent = "Approve changes";
+      document.getElementById("modalBody").textContent =
+        "This will modify files on disk. Your approval will be recorded in the session history.";
+      const summary = document.querySelector(".modal .card");
+      if (summary) summary.innerHTML = `
+        <h4>Summary</h4>
+        <div class="kv">
+          <div class="k">Selected option</div>
+          <div class="v" id="kvOption">${state.selectedOption === "B" ? "Option B" : "Option A"}</div>
+          <div class="k">Files changed</div>
+          <div class="v">2</div>
+          <div class="k">Commands</div>
+          <div class="v">pnpm lint, pnpm test</div>
+        </div>
+      `;
+    }
+
+    function openOverlay(title, body, html) {
+      document.getElementById("overlay").classList.add("show");
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").textContent = body;
+
+      const summary = document.querySelector(".modal .card");
+      summary.innerHTML = html;
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => { el.style.display = "none"; }, 1600);
+    }
+
+    function shorten(s, n) {
+      if (s.length <= n) return s;
+      return s.slice(0, n) + "…";
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeOverlay();
+    });
+
+    showView("problem");
+    setPills();
+  </script>
+</body>
+</html>

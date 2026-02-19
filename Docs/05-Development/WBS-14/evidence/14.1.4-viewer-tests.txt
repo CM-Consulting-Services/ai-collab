@@ -1,0 +1,36 @@
+WBS 14.1.4: Version Navigation — Viewer Controller Tests Evidence
+Date: 2026-02-19
+
+Command: npm run test -w ai-collab-vscode -- artifact-viewer-base
+
+> ai-collab-vscode@0.1.0 test
+> vitest run artifact-viewer-base
+
+ RUN  v1.6.1 /home/casey/projects/ai-collab/apps/extension
+
+ ✓ src/views/artifact-viewer-base.test.ts  (30 tests) 289ms
+
+ Test Files  1 passed (1)
+      Tests  30 passed (30)
+   Start at  04:12:41
+   Duration  4.20s
+
+Tests included (WBS 14.1.4):
+  - 14.1.4-state-refresh: show(artifactId, 2) stores currentVersion=2; refresh reloads same version
+  - 14.1.4-refresh-noop: refresh does nothing when no artifact shown yet
+  - 14.1.4-version-filter-sort: versionOptions filtered by artifactId, sorted ascending
+  - 14.1.4-version-degrade: versionOptions degrades to single entry on listSessionArtifacts failure
+  - 14.1.4-nav-with-version: navigate message calls show(artifactId, version) with version from message
+
+Tests included (WBS 14.1.3):
+  - 14.1.3-nav-valid: accepts valid navigate message with version
+  - 14.1.3-nav-no-version: rejects navigate missing version field
+  - 14.1.3-nav-extra-field: rejects navigate with extra field
+  - 14.1.3-inv6: show(artifactId, version) calls getArtifactVersion not getArtifact
+  - 14.1.3-no-version: show(artifactId) calls getArtifact not getArtifactVersion
+  - 14.1.3-list-session: listSessionArtifacts called with artifact.sessionId
+  - 14.1.3-list-fail-degrade: knownRefs undefined when listSessionArtifacts fails
+  - 14.1.3-knownrefs-built: knownRefs built from session artifacts on success
+
+Note: stderr outputs are expected (they represent console.warn/console.error calls
+for invalid message rejection and error handling paths being tested).

@@ -1,0 +1,369 @@
+
+> ai-collab-vscode@0.1.0 test
+> vitest run
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v1.6.1 /home/casey/projects/ai-collab/apps/extension
+
+ ✓ src/views/progress-ordering-policy.test.ts  (13 tests) 29ms
+stderr | src/services/workspace-context-builder.test.ts > WorkspaceContextBuilder > Error handling > skips unreadable files
+Failed to read /workspace/unreadable.txt: Error: Permission denied
+    at /home/casey/projects/ai-collab/apps/extension/src/services/workspace-context-builder.test.ts:229:34
+    at file:///home/casey/projects/ai-collab/apps/extension/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///home/casey/projects/ai-collab/apps/extension/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///home/casey/projects/ai-collab/apps/extension/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///home/casey/projects/ai-collab/apps/extension/node_modules/@vitest/runner/dist/index.js:909:15)
+    at runSuite (file:///home/casey/projects/ai-collab/apps/extension/node_modules/@vitest/runner/dist/index.js:909:15)
+    at runSuite (file:///home/casey/projects/ai-collab/apps/extension/node_modules/@vitest/runner/dist/index.js:909:15)
+    at runFiles (file:///home/casey/projects/ai-collab/apps/extension/node_modules/@vitest/runner/dist/index.js:958:5)
+    at startTests (file:///home/casey/projects/ai-collab/apps/extension/node_modules/@vitest/runner/dist/index.js:967:3)
+    at file:///home/casey/projects/ai-collab/apps/extension/node_modules/vitest/dist/chunks/runtime-runBaseTests.oAvMKtQC.js:116:7
+
+ ✓ src/services/orchestration-service.test.ts  (8 tests) 21ms
+ ✓ src/views/bucket-detail-component.test.ts  (14 tests) 15ms
+ ✓ src/services/workspace-context-builder.test.ts  (9 tests) 27ms
+ ✓ src/views/progress-event-handler.test.ts  (26 tests) 30ms
+ ✓ src/views/progress-notifications.test.ts  (23 tests) 53ms
+ ✓ src/test/commands/artifact-quick-open.test.ts  (11 tests) 60ms
+ ✓ src/services/health-check-service.test.ts  (14 tests) 39ms
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > error handling > handles navigation failure with error message
+Artifact navigation failed: Error: Failed to fetch artifact: Network error
+    at ArtifactViewerBase.show (/home/casey/projects/ai-collab/apps/extension/src/views/artifact-viewer-base.ts:52:13)
+
+ ✓ src/views/artifact-renderer.test.ts  (55 tests) 35ms
+ ✓ src/test/views/session-tree-provider.test.ts  (11 tests) 24ms
+ ✓ src/test/views/chain-navigator.test.ts  (22 tests) 32ms
+ ✓ src/config/config-manager.test.ts  (27 tests) 41ms
+ ✓ src/test/views/html-renderer.test.ts  (8 tests) 43ms
+ ✓ src/views/orchestration-form-view.test.ts  (5 tests) 31ms
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > accepts valid refresh message
+Artifact refresh failed: TypeError: Cannot read properties of undefined (reading 'ok')
+    at ArtifactViewerBase.show (/home/casey/projects/ai-collab/apps/extension/src/views/artifact-viewer-base.ts:51:17)
+
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects message with missing kind field
+Invalid artifact webview message: { artifactId: 'test-002' }
+
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects message with missing required field (artifactId)
+Invalid artifact webview message: { kind: 'navigate' }
+
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects navigate message missing version field (14.1.3-nav-no-version)
+Invalid artifact webview message: { kind: 'navigate', artifactId: 'test-002' }
+
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects message with extra fields (14.1.3-nav-extra-field)
+Invalid artifact webview message: {
+  kind: 'navigate',
+  artifactId: 'test-002',
+  version: 1,
+  extra: 'field'
+}
+
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects message with wrong type for field
+Invalid artifact webview message: { kind: 'navigate', artifactId: 123 }
+
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects null message
+Invalid artifact webview message: null
+
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects non-object message
+Invalid artifact webview message: string message
+
+stderr | src/views/artifact-viewer-base.test.ts > ArtifactViewerBase > message validation (Type Boundary Gate) > rejects message with unknown kind
+Invalid artifact webview message: { kind: 'unknown' }
+
+ ✓ src/views/artifact-viewer-base.test.ts  (30 tests) 232ms
+ ✓ src/views/orchestration-progress-view.test.ts  (9 tests) 492ms
+ ✓ src/test/views/session-detail-view.test.ts  (10 tests) 219ms
+ ✓ src/api/artifact-client.test.ts  (14 tests) 39ms
+ ✓ src/api/session-client.test.ts  (11 tests) 79ms
+ ✓ src/api/orchestration-client.test.ts  (19 tests | 2 skipped) 123ms
+ ✓ src/api/validation.test.ts  (22 tests) 23ms
+ ✓ src/components/flow-history-renderer.test.ts  (11 tests) 24ms
+ ✓ src/test/views/chain-visualization.test.ts  (18 tests) 34ms
+ ✓ src/test/components/hunk-selector.test.ts  (17 tests) 34ms
+ ✓ src/views/progress-connection-state.test.ts  (16 tests) 52ms
+ ❯ src/test/commands/apply-patch.test.ts  (5 tests | 2 failed) 88ms
+   ❯ src/test/commands/apply-patch.test.ts > applyPatchCommand > PATCH-CONFLICT-DIALOG-1: shows conflict dialog when conflicts detected
+     → ConflictDetector.formatConflictMessage is not a function
+   ❯ src/test/commands/apply-patch.test.ts > applyPatchCommand > user abort stops application
+     → ConflictDetector.formatConflictMessage is not a function
+ ✓ src/test/views/filter-component.test.ts  (17 tests) 100ms
+ ✓ src/test/utils/hunk-calculator.test.ts  (17 tests) 12ms
+ ✓ src/test/utils/patch-applicator.test.ts  (6 tests) 34ms
+ ❯ src/test/views/patch-preview-view.test.ts  (5 tests | 5 failed) 31ms
+   ❯ src/test/views/patch-preview-view.test.ts > PatchPreviewView > showPreview > PATCH-PREVIEW-READONLY-1: never calls writeFile
+     → Cannot read properties of undefined (reading 'mockResolvedValue')
+   ❯ src/test/views/patch-preview-view.test.ts > PatchPreviewView > showPreview > reads the correct file content
+     → Cannot read properties of undefined (reading 'mockResolvedValue')
+   ❯ src/test/views/patch-preview-view.test.ts > PatchPreviewView > showPreview > shows vscode.diff for each selected file
+     → Cannot read properties of undefined (reading 'mockResolvedValue')
+   ❯ src/test/views/patch-preview-view.test.ts > PatchPreviewView > showPreview > shows warning when file cannot be read and skips to empty original
+     → Cannot read properties of undefined (reading 'mockResolvedValue')
+   ❯ src/test/views/patch-preview-view.test.ts > PatchPreviewView > showPreview > skips files with empty selection
+     → Cannot read properties of undefined (reading 'mockResolvedValue')
+ ✓ src/test/unit/shared/session-ui.test.ts  (22 tests) 21ms
+ ✓ src/test/fixtures.test.ts  (13 tests) 12ms
+ ✓ src/errors/error-messages.test.ts  (19 tests) 22ms
+ ✓ src/errors/error-display.test.ts  (9 tests) 90ms
+ ✓ src/test/test-utils.test.ts  (16 tests) 74ms
+ ✓ src/test/views/timeline-composer.test.ts  (7 tests) 18ms
+ ✓ src/api/http-client.test.ts  (16 tests) 1022ms
+ ✓ src/test/unit/services/notification-service.test.ts  (8 tests) 51ms
+ ✓ src/test/commands/create-session.test.ts  (4 tests) 26ms
+ ✓ src/test/utils/conflict-detector.test.ts  (6 tests) 24ms
+ ✓ src/test/types/webview-messages.test.ts  (18 tests) 13ms
+ ✓ src/utils/file-stats.test.ts  (6 tests) 49ms
+ ✓ src/utils/redaction.test.ts  (6 tests) 12ms
+ ✓ src/types/webview-message.test.ts  (13 tests) 22ms
+ ✓ src/components/flow-status-badge.test.ts  (9 tests) 10ms
+ ❯ src/test/views/patch-review-panel.test.ts  (6 tests | 5 failed) 36ms
+   ❯ src/test/views/patch-review-panel.test.ts > PatchReviewPanel > show > sets webview HTML after creation
+     → expected '' to contain 'Patch Review'
+   ❯ src/test/views/patch-review-panel.test.ts > PatchReviewPanel > show > reveals existing panel instead of creating a new one when already open
+     → expected "spy" to be called at least once
+   ❯ src/test/views/patch-review-panel.test.ts > PatchReviewPanel > show > HTML includes file path from patch
+     → expected '' to contain 'src/test-file.ts'
+   ❯ src/test/views/patch-review-panel.test.ts > PatchReviewPanel > show > HTML includes hunk count
+     → expected '' to contain '2 hunks'
+   ❯ src/test/views/patch-review-panel.test.ts > PatchReviewPanel > show > registers onDidReceiveMessage handler
+     → expected "spy" to be called at least once
+ ❯ src/test/utils/diff-generator.test.ts  (11 tests | 1 failed) 29ms
+   ❯ src/test/utils/diff-generator.test.ts > diff-generator > createVirtualDocument > calls vscode.workspace.openTextDocument with content and language
+     → Cannot read properties of undefined (reading 'mockResolvedValue')
+ ❯ src/test/views/patch-diff-view.test.ts  (12 tests | 2 failed) 23ms
+   ❯ src/test/views/patch-diff-view.test.ts > PatchDiffView > showHunkDiff > PATCH-DIFF-DISPLAY-1: calls vscode.commands.executeCommand with vscode.diff
+     → Cannot read properties of undefined (reading 'mockResolvedValue')
+   ❯ src/test/views/patch-diff-view.test.ts > PatchDiffView > showHunkDiff > uses correct language for typescript files
+     → Cannot read properties of undefined (reading 'mockResolvedValue')
+ ✓ src/test/views/webview-security.test.ts  (14 tests) 14ms
+ ✓ src/test/views/filter-state.test.ts  (6 tests) 36ms
+ ✓ src/api/health-check.test.ts  (6 tests) 659ms
+ ✓ src/api/errors.test.ts  (12 tests) 28ms
+ ✓ src/test/utils/backup-manager.test.ts  (3 tests) 23ms
+ ✓ src/test/views/session-tree-item.test.ts  (6 tests) 15ms
+ ✓ src/types/orchestration-draft.test.ts  (4 tests) 8ms
+ ✓ src/commands/require-online.test.ts  (8 tests) 21ms
+ ✓ src/test/views/cycle-detector.test.ts  (7 tests) 5ms
+ ✓ src/utils/preset-mapper.test.ts  (5 tests) 24ms
+ ✓ src/components/context-picker.test.ts  (4 tests) 39ms
+ ✓ src/test/unit/components/error-guidance.test.ts  (4 tests) 6ms
+ ✓ src/test/unit/components/usage-display.test.ts  (6 tests) 36ms
+ ✓ src/test/utils/artifact-utils.test.ts  (10 tests) 20ms
+ ✓ src/test/utils/time-utils.test.ts  (5 tests) 11ms
+ ✓ src/test/commands/refresh-sessions.test.ts  (2 tests) 21ms
+ ✓ src/config/schema-defaults.test.ts  (1 test) 4ms
+ ✓ src/test/utils/string-utils.test.ts  (6 tests) 6ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/test/commands/apply-patch.test.ts > applyPatchCommand > PATCH-CONFLICT-DIALOG-1: shows conflict dialog when conflicts detected
+TypeError: ConflictDetector.formatConflictMessage is not a function
+ ❯ Module.applyPatchCommand src/commands/apply-patch.ts:26:38
+     24| 
+     25|   if (conflicts.length > 0) {
+     26|     const message = ConflictDetector.formatConflictMessage(conflicts);
+       |                                      ^
+     27|     const choice = await vscode.window.showWarningMessage(
+     28|       `Conflicts detected in ${conflicts.length} file(s).`,
+ ❯ src/test/commands/apply-patch.test.ts:110:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  src/test/commands/apply-patch.test.ts > applyPatchCommand > user abort stops application
+TypeError: ConflictDetector.formatConflictMessage is not a function
+ ❯ Module.applyPatchCommand src/commands/apply-patch.ts:26:38
+     24| 
+     25|   if (conflicts.length > 0) {
+     26|     const message = ConflictDetector.formatConflictMessage(conflicts);
+       |                                      ^
+     27|     const choice = await vscode.window.showWarningMessage(
+     28|       `Conflicts detected in ${conflicts.length} file(s).`,
+ ❯ src/test/commands/apply-patch.test.ts:138:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  src/test/utils/diff-generator.test.ts > diff-generator > createVirtualDocument > calls vscode.workspace.openTextDocument with content and language
+TypeError: Cannot read properties of undefined (reading 'mockResolvedValue')
+ ❯ src/test/utils/diff-generator.test.ts:93:89
+     91|     it('calls vscode.workspace.openTextDocument with content and langu…
+     92|       const mockDoc = { uri: { fsPath: 'untitled:1' }, getText: vi.fn(…
+     93|       vi.mocked(vscode.workspace.openTextDocument as unknown as Return…
+       |                                                                                         ^
+     94| 
+     95|       // Import dynamically to pick up mocks
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  src/test/views/patch-diff-view.test.ts > PatchDiffView > showHunkDiff > PATCH-DIFF-DISPLAY-1: calls vscode.commands.executeCommand with vscode.diff
+TypeError: Cannot read properties of undefined (reading 'mockResolvedValue')
+ ❯ src/test/views/patch-diff-view.test.ts:33:89
+     31| 
+     32|       const mockDoc = { uri: vscode.Uri.file('/tmp/doc'), getText: vi.…
+     33|       vi.mocked(vscode.workspace.openTextDocument as unknown as Return…
+       |                                                                                         ^
+     34|         .mockResolvedValue(mockDoc);
+     35|       vi.mocked(vscode.commands.executeCommand).mockResolvedValue(unde…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+ FAIL  src/test/views/patch-diff-view.test.ts > PatchDiffView > showHunkDiff > uses correct language for typescript files
+TypeError: Cannot read properties of undefined (reading 'mockResolvedValue')
+ ❯ src/test/views/patch-diff-view.test.ts:53:89
+     51| 
+     52|       const mockDoc = { uri: vscode.Uri.file('/tmp/doc'), getText: vi.…
+     53|       vi.mocked(vscode.workspace.openTextDocument as unknown as Return…
+       |                                                                                         ^
+     54|         .mockResolvedValue(mockDoc);
+     55|       vi.mocked(vscode.commands.executeCommand).mockResolvedValue(unde…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
+
+ FAIL  src/test/views/patch-preview-view.test.ts > PatchPreviewView > showPreview > PATCH-PREVIEW-READONLY-1: never calls writeFile
+TypeError: Cannot read properties of undefined (reading 'mockResolvedValue')
+ ❯ src/test/views/patch-preview-view.test.ts:43:89
+     41|       // Mock openTextDocument
+     42|       const mockDoc = { uri: vscode.Uri.file('/tmp/doc'), getText: vi.…
+     43|       vi.mocked(vscode.workspace.openTextDocument as unknown as Return…
+       |                                                                                         ^
+     44|         .mockResolvedValue(mockDoc);
+     45|       vi.mocked(vscode.commands.executeCommand).mockResolvedValue(unde…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
+
+ FAIL  src/test/views/patch-preview-view.test.ts > PatchPreviewView > showPreview > reads the correct file content
+TypeError: Cannot read properties of undefined (reading 'mockResolvedValue')
+ ❯ src/test/views/patch-preview-view.test.ts:65:89
+     63| 
+     64|       const mockDoc = { uri: vscode.Uri.file('/tmp/doc'), getText: vi.…
+     65|       vi.mocked(vscode.workspace.openTextDocument as unknown as Return…
+       |                                                                                         ^
+     66|         .mockResolvedValue(mockDoc);
+     67|       vi.mocked(vscode.commands.executeCommand).mockResolvedValue(unde…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+
+ FAIL  src/test/views/patch-preview-view.test.ts > PatchPreviewView > showPreview > shows vscode.diff for each selected file
+TypeError: Cannot read properties of undefined (reading 'mockResolvedValue')
+ ❯ src/test/views/patch-preview-view.test.ts:86:89
+     84| 
+     85|       const mockDoc = { uri: vscode.Uri.file('/tmp/doc'), getText: vi.…
+     86|       vi.mocked(vscode.workspace.openTextDocument as unknown as Return…
+       |                                                                                         ^
+     87|         .mockResolvedValue(mockDoc);
+     88|       vi.mocked(vscode.commands.executeCommand).mockResolvedValue(unde…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+
+ FAIL  src/test/views/patch-preview-view.test.ts > PatchPreviewView > showPreview > shows warning when file cannot be read and skips to empty original
+TypeError: Cannot read properties of undefined (reading 'mockResolvedValue')
+ ❯ src/test/views/patch-preview-view.test.ts:113:89
+    111| 
+    112|       const mockDoc = { uri: vscode.Uri.file('/tmp/doc'), getText: vi.…
+    113|       vi.mocked(vscode.workspace.openTextDocument as unknown as Return…
+       |                                                                                         ^
+    114|         .mockResolvedValue(mockDoc);
+    115|       vi.mocked(vscode.commands.executeCommand).mockResolvedValue(unde…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯
+
+ FAIL  src/test/views/patch-preview-view.test.ts > PatchPreviewView > showPreview > skips files with empty selection
+TypeError: Cannot read properties of undefined (reading 'mockResolvedValue')
+ ❯ src/test/views/patch-preview-view.test.ts:134:89
+    132| 
+    133|       const mockDoc = { uri: vscode.Uri.file('/tmp/doc'), getText: vi.…
+    134|       vi.mocked(vscode.workspace.openTextDocument as unknown as Return…
+       |                                                                                         ^
+    135|         .mockResolvedValue(mockDoc);
+    136|       vi.mocked(vscode.commands.executeCommand).mockResolvedValue(unde…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/15]⎯
+
+ FAIL  src/test/views/patch-review-panel.test.ts > PatchReviewPanel > show > sets webview HTML after creation
+AssertionError: expected '' to contain 'Patch Review'
+
+- Expected
++ Received
+
+- Patch Review
+
+ ❯ src/test/views/patch-review-panel.test.ts:87:38
+     85|       await PatchReviewPanel.show(patch, mockContext, mockOutputChanne…
+     86| 
+     87|       expect(mockPanel.webview.html).toContain('Patch Review');
+       |                                      ^
+     88|     });
+     89| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/15]⎯
+
+ FAIL  src/test/views/patch-review-panel.test.ts > PatchReviewPanel > show > reveals existing panel instead of creating a new one when already open
+AssertionError: expected "spy" to be called at least once
+ ❯ src/test/views/patch-review-panel.test.ts:104:32
+    102| 
+    103|       expect(secondCallCount).toBe(firstCallCount); // No new panel cr…
+    104|       expect(mockPanel.reveal).toHaveBeenCalled();
+       |                                ^
+    105|     });
+    106| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/15]⎯
+
+ FAIL  src/test/views/patch-review-panel.test.ts > PatchReviewPanel > show > HTML includes file path from patch
+AssertionError: expected '' to contain 'src/test-file.ts'
+
+- Expected
++ Received
+
+- src/test-file.ts
+
+ ❯ src/test/views/patch-review-panel.test.ts:113:38
+    111|       await PatchReviewPanel.show(patch, mockContext, mockOutputChanne…
+    112| 
+    113|       expect(mockPanel.webview.html).toContain('src/test-file.ts');
+       |                                      ^
+    114|     });
+    115| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/15]⎯
+
+ FAIL  src/test/views/patch-review-panel.test.ts > PatchReviewPanel > show > HTML includes hunk count
+AssertionError: expected '' to contain '2 hunks'
+
+- Expected
++ Received
+
+- 2 hunks
+
+ ❯ src/test/views/patch-review-panel.test.ts:123:38
+    121| 
+    122|       // Patch has 2 hunks
+    123|       expect(mockPanel.webview.html).toContain('2 hunks');
+       |                                      ^
+    124|     });
+    125| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/15]⎯
+
+ FAIL  src/test/views/patch-review-panel.test.ts > PatchReviewPanel > show > registers onDidReceiveMessage handler
+AssertionError: expected "spy" to be called at least once
+ ❯ src/test/views/patch-review-panel.test.ts:132:53
+    130|       await PatchReviewPanel.show(patch, mockContext, mockOutputChanne…
+    131| 
+    132|       expect(mockPanel.webview.onDidReceiveMessage).toHaveBeenCalled();
+       |                                                     ^
+    133|     });
+    134|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/15]⎯
+
+ Test Files  5 failed | 61 passed (66)
+      Tests  15 failed | 766 passed | 2 skipped (783)
+   Start at  06:39:02
+   Duration  5.23s (transform 9.53s, setup 5.09s, collect 21.55s, tests 4.63s, environment 53ms, prepare 21.69s)
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /home/casey/projects/ai-collab/apps/extension
+npm error workspace ai-collab-vscode@0.1.0
+npm error location /home/casey/projects/ai-collab/apps/extension
+npm error command failed
+npm error command sh -c vitest run

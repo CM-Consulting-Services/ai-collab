@@ -1,5 +1,3 @@
-export * from './schemas/plan.js';
-export * from './schemas/critique.js';
-export * from './schemas/decision.js';
-export * from './schemas/patch.js';
+// Protocol v1 - Canonical Zod Schemas
+export * from './schemas/index.js';
 export * from './types.js';

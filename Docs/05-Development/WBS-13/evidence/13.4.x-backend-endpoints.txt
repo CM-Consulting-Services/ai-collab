@@ -1,0 +1,37 @@
+# Gate 0.55: Backend Contract Verification
+# Evidence File 1: Endpoint Existence
+
+## Verification Method
+Backend endpoints verified via code inspection and automated tests.
+
+## Endpoints Verified
+
+### 1. GET /sessions/:sessionId/flows
+- Location: apps/service/src/routes/flows.ts:23-32
+- Handler: getSessionFlows from flow-service.ts
+- Returns: OkEnvelope<OrchestrationFlowSummary[]>
+- Test coverage: flows.test.ts lines 37-144
+- Status: ✅ EXISTS
+
+### 2. GET /flows/:flowId
+- Location: apps/service/src/routes/flows.ts:34-44
+- Handler: getFlowDetail from flow-service.ts
+- Returns: OkEnvelope<OrchestrationFlowDetail>
+- Test coverage: flows.test.ts lines 146-286
+- Status: ✅ EXISTS
+
+## Test Results
+All backend flow route tests passed: 8/8 tests ✅
+
+Test execution:
+```
+cd apps/service && npm test -- src/routes/flows.test.ts
+
+✓ src/routes/flows.test.ts (8 tests) 681ms
+  Test Files  1 passed (1)
+  Tests       8 passed (8)
+```
+
+## Conclusion
+Both required endpoints exist and are tested.
+Gate 0.55 Step 1: ✅ PASSED

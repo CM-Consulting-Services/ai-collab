@@ -1,0 +1,53 @@
+{
+  "comment": "Gate 0.55 Step 4: Flow Summary Shape Verification",
+  "source": "apps/service/src/service/flow-service.ts:13-22",
+  
+  "interface_definition": {
+    "flowId": "string",
+    "sessionId": "string",
+    "status": "'running' | 'completed' | 'partial' | 'failed' | 'cancelled'",
+    "startTime": "string (ISO 8601)",
+    "endTime": "string | null (ISO 8601, null if running)",
+    "problemDescription": "string | null",
+    "artifactCount": "number | undefined",
+    "errorMessage": "string | null"
+  },
+  
+  "required_fields": [
+    "flowId",
+    "sessionId",
+    "status",
+    "startTime"
+  ],
+  
+  "optional_fields": [
+    "endTime",
+    "problemDescription",
+    "artifactCount",
+    "errorMessage"
+  ],
+  
+  "example_from_test": {
+    "flowId": "f1111111-1111-1111-1111-111111111111",
+    "sessionId": "s1234567-1234-1234-1234-123456789012",
+    "status": "completed",
+    "startTime": "2026-02-16T07:00:00.000Z",
+    "endTime": "2026-02-16T07:05:00.000Z",
+    "problemDescription": "API test problem",
+    "artifactCount": 2,
+    "errorMessage": null
+  },
+  
+  "verification_notes": [
+    "flowId is uuid string format",
+    "sessionId is uuid string format",
+    "startTime is ISO 8601 datetime",
+    "endTime is ISO 8601 datetime or null for running flows",
+    "status is one of the 5 enum values",
+    "artifactCount is numeric count of artifacts in result",
+    "errorMessage extracted from first error in result.errors array"
+  ],
+  
+  "verification_status": "✅ PASSED",
+  "test_reference": "flows.test.ts lines 70-120"
+}

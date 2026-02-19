@@ -1,0 +1,12 @@
+186:      providers: {
+
+Protocol requires: plan, critique, decision, patch (all optional)
+Implementation provides: plan, decision, patch (critique uses backend default)
+
+Provider assignments at line 186-191:
+      providers: {
+        plan: presetConfig.modelRef,
+        decision: presetConfig.modelRef,
+        patch: presetConfig.modelRef,
+        // critique: intentionally omitted (backend uses default)
+      },

@@ -1,0 +1,32 @@
+
+> @ai-collab/service@1.0.0 test
+> vitest run orchestration-service.test.ts
+
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/home/casey/projects/ai-collab/apps/service[39m
+
+[90mstderr[2m | src/service/orchestration-service.test.ts[2m > [22m[2morchestration-service[2m > [22m[2mORCH-SVC-LOCK-1: Flow lock enforcement[2m > [22m[2mdoes not throw if lock release fails
+[22m[39mFailed to release session flow lock Error: Lock release failed
+    at Object.<anonymous> [90m(/home/casey/projects/ai-collab/apps/service/[39msrc/service/orchestration-service.test.ts:316:15[90m)[39m
+    at Object.Mock [as release] (file:///home/casey/projects/ai-collab/node_modules/[4m@vitest/spy[24m/dist/index.js:285:34)
+    at startOrchestration [90m(/home/casey/projects/ai-collab/apps/service/[39msrc/service/orchestration-service.ts:212:23[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:105:5)[39m
+    at [90m/home/casey/projects/ai-collab/apps/service/[39msrc/service/orchestration-service.test.ts:319:22
+    at file:///home/casey/projects/ai-collab/node_modules/[4m@vitest/runner[24m/dist/index.js:915:20
+
+[90mstderr[2m | src/service/orchestration-service.test.ts[2m > [22m[2morchestration-service[2m > [22m[2mORCH-SVC-STATE-PERSIST-ERR-1: State persistence error handling[2m > [22m[2msucceeds even if state persistence fails
+[22m[39mFailed to persist flow state with idempotency key Error: State store failure
+    at Object.<anonymous> [90m(/home/casey/projects/ai-collab/apps/service/[39msrc/service/orchestration-service.test.ts:408:15[90m)[39m
+    at Object.Mock [as setFlowWithIdempotencyKey] (file:///home/casey/projects/ai-collab/node_modules/[4m@vitest/spy[24m/dist/index.js:285:34)
+    at startOrchestration [90m(/home/casey/projects/ai-collab/apps/service/[39msrc/service/orchestration-service.ts:190:24[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:105:5)[39m
+    at [90m/home/casey/projects/ai-collab/apps/service/[39msrc/service/orchestration-service.test.ts:411:22
+    at file:///home/casey/projects/ai-collab/node_modules/[4m@vitest/runner[24m/dist/index.js:915:20
+
+ [32m✓[39m src/service/orchestration-service.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 73[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m22 passed[39m[22m[90m (22)[39m
+[2m   Start at [22m 14:43:46
+[2m   Duration [22m 537ms[2m (transform 136ms, setup 0ms, import 187ms, tests 73ms, environment 0ms)[22m
+

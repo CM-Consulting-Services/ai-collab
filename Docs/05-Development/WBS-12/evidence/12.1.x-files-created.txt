@@ -1,0 +1,15 @@
+WBS 12.1.x - Files Created Verification
+Generated: 2026-02-11
+
+Production Code Files:
+-rw-r--r-- 1 casey casey 1.7K Feb 11 18:06 /home/casey/projects/ai-collab/apps/extension/src/views/session-tree-item.ts
+-rw-r--r-- 1 casey casey 5.0K Feb 11 18:04 /home/casey/projects/ai-collab/apps/extension/src/views/session-tree-provider.ts
+-rw-r--r-- 1 casey casey 2.0K Feb 11 18:08 /home/casey/projects/ai-collab/apps/extension/src/commands/create-session.ts
+-rw-r--r-- 1 casey casey  442 Feb 11 18:04 /home/casey/projects/ai-collab/apps/extension/src/commands/refresh-sessions.ts
+-rw-r--r-- 1 casey casey 5.0K Feb 11 18:08 /home/casey/projects/ai-collab/apps/extension/src/commands/session-commands.ts
+
+Test Files:
+-rw-r--r-- 1 casey casey 2.6K Feb 11 18:07 /home/casey/projects/ai-collab/apps/extension/src/test/views/session-tree-item.test.ts
+-rw-r--r-- 1 casey casey 8.2K Feb 11 18:08 /home/casey/projects/ai-collab/apps/extension/src/test/views/session-tree-provider.test.ts
+-rw-r--r-- 1 casey casey 4.4K Feb 11 18:08 /home/casey/projects/ai-collab/apps/extension/src/test/commands/create-session.test.ts
+-rw-r--r-- 1 casey casey 1.3K Feb 11 18:08 /home/casey/projects/ai-collab/apps/extension/src/test/commands/refresh-sessions.test.ts

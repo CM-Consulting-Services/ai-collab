@@ -1,0 +1,114 @@
+
+> @ai-collab/protocol@0.1.0 test
+> vitest run --reporter=verbose src/schemas/orchestration.test.ts
+
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/home/casey/projects/ai-collab/packages/protocol[39m
+
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mFlowPolicy[2m > [22mvalidates with default values[32m 3[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mFlowPolicy[2m > [22mvalidates with all fields[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mFlowPolicy[2m > [22mrejects negative maxFlowTokens[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mFlowPolicy[2m > [22mrejects invalid onDisconnect value[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mFlowPolicy[2m > [22mrejects unknown fields[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mProviderAssignments[2m > [22mvalidates empty assignments[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mProviderAssignments[2m > [22mvalidates with partial assignments[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mProviderAssignments[2m > [22mrejects invalid model ref[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mProviderAssignments[2m > [22mrejects unknown artifact types[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mModelConfigOverrides[2m > [22mvalidates empty config[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mModelConfigOverrides[2m > [22mvalidates with all fields[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mModelConfigOverrides[2m > [22mrejects temperature below 0[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mModelConfigOverrides[2m > [22mrejects temperature above 2[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mModelConfigOverrides[2m > [22mrejects negative maxTokens[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mWorkspaceContext[2m > [22mvalidates empty context[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mWorkspaceContext[2m > [22mvalidates with files[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mWorkspaceContext[2m > [22mvalidates with metadata[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mWorkspaceContext[2m > [22mrejects empty file path[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mWorkspaceContext[2m > [22mrejects unknown fields[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationRequest[2m > [22mvalidates minimal valid request[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationRequest[2m > [22mvalidates complete request with all optional fields[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationRequest[2m > [22mrejects empty sessionId[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationRequest[2m > [22mrejects empty problemDescription[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationRequest[2m > [22mrejects whitespace-only problemDescription[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationRequest[2m > [22mrejects empty idempotencyKey[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationRequest[2m > [22mrejects unknown fields[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationRequest[2m > [22mrejects invalid nested objects[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mArtifactSummary[2m > [22mvalidates valid artifact summary[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mArtifactSummary[2m > [22mrejects invalid UUID[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mArtifactSummary[2m > [22mrejects invalid artifact type[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mArtifactSummary[2m > [22mrejects version 0[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mArtifactSummary[2m > [22mrejects negative version[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mStepError[2m > [22mvalidates valid step error[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mStepError[2m > [22mvalidates with details[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mStepError[2m > [22mrejects empty stepId[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mStepError[2m > [22mrejects empty message[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mTokenUsage[2m > [22mvalidates valid token usage[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mTokenUsage[2m > [22mvalidates zero values[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mTokenUsage[2m > [22mrejects negative totalInputTokens[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mTokenUsage[2m > [22mrejects negative totalOutputTokens[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mTokenUsage[2m > [22mrejects negative totalLatencyMs[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationResponse[2m > [22mvalidates valid completed response[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationResponse[2m > [22mvalidates partial response with errors[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationResponse[2m > [22mvalidates failed response with no artifacts[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationResponse[2m > [22mvalidates cancelled response[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationResponse[2m > [22mrejects invalid flowId[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationResponse[2m > [22mrejects invalid status[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationResponse[2m > [22mrejects missing required fields[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationResponse[2m > [22mrejects unknown fields[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationStreamEvent[2m > [22mprogress event[2m > [22mvalidates valid progress event[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationStreamEvent[2m > [22mprogress event[2m > [22mrejects missing phase[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationStreamEvent[2m > [22mprogress event[2m > [22mrejects missing message[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationStreamEvent[2m > [22martifact event[2m > [22mvalidates valid artifact event[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationStreamEvent[2m > [22martifact event[2m > [22mvalidates all artifact types[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationStreamEvent[2m > [22martifact event[2m > [22mrejects invalid artifact type[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationStreamEvent[2m > [22martifact event[2m > [22mrejects invalid artifactId UUID[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationStreamEvent[2m > [22merror event[2m > [22mvalidates valid error event[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationStreamEvent[2m > [22merror event[2m > [22mvalidates error event with details[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationStreamEvent[2m > [22merror event[2m > [22mrejects invalid error code[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationStreamEvent[2m > [22merror event[2m > [22mrejects empty message[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationStreamEvent[2m > [22mdone event[2m > [22mvalidates done event with success true[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationStreamEvent[2m > [22mdone event[2m > [22mvalidates done event with success false[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationStreamEvent[2m > [22mdone event[2m > [22mrejects missing success field[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationStreamEvent[2m > [22mheartbeat event[2m > [22mvalidates heartbeat event with empty data[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationStreamEvent[2m > [22mheartbeat event[2m > [22mrejects heartbeat with extra fields in data[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationStreamEvent[2m > [22mcommon fields[2m > [22mrejects negative seq[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationStreamEvent[2m > [22mcommon fields[2m > [22mrejects invalid timestamp[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationStreamEvent[2m > [22mcommon fields[2m > [22mrejects invalid flowId UUID[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationStreamEvent[2m > [22mcommon fields[2m > [22mrejects invalid sessionId UUID[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationStreamEvent[2m > [22mcommon fields[2m > [22mrejects unknown kind[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationStreamEvent[2m > [22mdiscriminated union[2m > [22mcorrectly discriminates by kind field[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mOrchestrationStreamEvent[2m > [22mdiscriminated union[2m > [22mrejects mismatched kind and data shape[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mRunState[2m > [22maccepts all valid states[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mRunState[2m > [22mrejects unknown state strings[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mRunState[2m > [22mrejects empty string[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mVerificationRunRequest[2m > [22mvalidates a valid minimal request[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mVerificationRunRequest[2m > [22mvalidates a request with optional timeoutMs[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mVerificationRunRequest[2m > [22mvalidates a request with maximum allowed commands[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mVerificationRunRequest[2m > [22mrejects a request with 0 commands[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mVerificationRunRequest[2m > [22mrejects a request with more than 10 commands[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mVerificationRunRequest[2m > [22mrejects decisionVersion of 0[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mVerificationRunRequest[2m > [22mrejects timeoutMs below minimum (999 ms)[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mVerificationRunRequest[2m > [22mrejects timeoutMs above maximum (300001 ms)[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mVerificationRunRequest[2m > [22mrejects an invalid decisionArtifactId (non-UUID)[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mVerificationRunRequest[2m > [22mrejects unknown fields[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mRunResult[2m > [22mvalidates a valid successful RunResult[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mRunResult[2m > [22mvalidates a RunResult with state "failure" and no errorCode (errorCode is optional)[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mRunResult[2m > [22mvalidates a RunResult with state "failure" and an errorCode[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mRunResult[2m > [22mvalidates a RunResult with state "timeout" and completedAt[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mRunResult[2m > [22mrejects an invalid errorCode (unregistered string)[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mRunResult[2m > [22mrejects stdout exceeding 50000 characters[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mRunResult[2m > [22mrejects stderr exceeding 50000 characters[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mRunResult[2m > [22maccepts stdout exactly at the 50000 character bound[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mRunResult[2m > [22mrejects a negative durationMs[32m 1[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mRunResult[2m > [22mrejects an invalid runId (non-UUID)[32m 6[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mRunResult[2m > [22mrejects an invalid state[32m 0[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts[2m > [22mRunResult[2m > [22mrejects unknown fields[32m 0[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m97 passed[39m[22m[90m (97)[39m
+[2m   Start at [22m 06:41:03
+[2m   Duration [22m 425ms[2m (transform 122ms, setup 0ms, import 207ms, tests 56ms, environment 0ms)[22m
+
+
+> @ai-collab/protocol@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+

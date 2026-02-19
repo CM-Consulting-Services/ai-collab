@@ -1,0 +1,50 @@
+
+> ai-collab@1.0.0 test
+> npm -ws run test
+
+
+> @ai-collab/service@1.0.0 test
+> vitest run
+
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/home/casey/projects/ai-collab/apps/service[39m
+
+ [32m✓[39m src/routes/shared.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/repository/session-repository.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts [2m([22m[2m35 tests[22m[2m)[22m[32m 114[2mms[22m[39m
+ [32m✓[39m src/service/reference-service.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m src/service/artifact-service.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m src/service/version-service.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 51[2mms[22m[39m
+ [32m✓[39m src/service/session-service.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 60[2mms[22m[39m
+ [32m✓[39m src/service/plan-service.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 77[2mms[22m[39m
+ [32m✓[39m src/service/critique-service.test.ts [2m([22m[2m24 tests[22m[2m)[22m[32m 84[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts [2m([22m[2m27 tests[22m[2m)[22m[32m 106[2mms[22m[39m
+ [32m✓[39m src/routes/health.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 279[2mms[22m[39m
+ [32m✓[39m src/routes/sessions.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 437[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts [2m([22m[2m46 tests[22m[2m)[22m[33m 871[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m13 passed[39m[22m[90m (13)[39m
+[2m      Tests [22m [1m[32m244 passed[39m[22m[90m (244)[39m
+[2m   Start at [22m 06:31:51
+[2m   Duration [22m 2.49s[2m (transform 5.46s, setup 0ms, import 9.92s, tests 2.17s, environment 6ms)[22m
+
+
+> @ai-collab/protocol@0.1.0 test
+> vitest run
+
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/home/casey/projects/ai-collab/packages/protocol[39m
+
+ [32m✓[39m src/schemas/session.test.ts [2m([22m[2m39 tests[22m[2m)[22m[32m 72[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts [2m([22m[2m37 tests[22m[2m)[22m[32m 98[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts [2m([22m[2m41 tests[22m[2m)[22m[32m 118[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts [2m([22m[2m56 tests[22m[2m)[22m[32m 201[2mms[22m[39m
+ [32m✓[39m src/schemas/index.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 104[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts [2m([22m[2m162 tests[22m[2m)[22m[33m 484[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts [2m([22m[2m55 tests[22m[2m)[22m[32m 134[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m      Tests [22m [1m[32m412 passed[39m[22m[90m (412)[39m
+[2m   Start at [22m 06:31:55
+[2m   Duration [22m 2.11s[2m (transform 3.13s, setup 0ms, import 6.94s, tests 1.21s, environment 3ms)[22m
+

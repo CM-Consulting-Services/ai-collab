@@ -1,0 +1,41 @@
+
+> @ai-collab/service@1.0.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/home/casey/projects/ai-collab[39m
+
+ [32m✓[39m apps/service/src/service/verification-traceability.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m apps/service/src/service/decision-service.test.ts [2m([22m[2m49 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m apps/service/src/routes/verification-runs.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 128[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m90 passed[39m[22m[90m (90)[39m
+[2m   Start at [22m 12:35:26
+[2m   Duration [22m 539ms[2m (transform 489ms, setup 0ms, import 785ms, tests 176ms, environment 0ms)[22m
+
+
+> @ai-collab/protocol@0.1.0 test
+> vitest run
+
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/home/casey/projects/ai-collab/packages/protocol[39m
+
+ [32m✓[39m src/schemas/traceability.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m src/schemas/decision-update.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m src/schemas/session.test.ts [2m([22m[2m39 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts [2m([22m[2m41 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts [2m([22m[2m62 tests[22m[2m)[22m[32m 45[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts [2m([22m[2m171 tests[22m[2m)[22m[32m 78[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts [2m([22m[2m37 tests[22m[2m)[22m[32m 35[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts [2m([22m[2m55 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts [2m([22m[2m56 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m src/schemas/index.test.ts [2m([22m[2m27 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts [2m([22m[2m101 tests[22m[2m)[22m[32m 45[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts [2m([22m[2m37 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+[2m      Tests [22m [1m[32m657 passed[39m[22m[90m (657)[39m
+[2m   Start at [22m 12:35:29
+[2m   Duration [22m 450ms[2m (transform 954ms, setup 0ms, import 2.42s, tests 384ms, environment 2ms)[22m
+

@@ -1,0 +1,8 @@
+41:  public getServiceUrl(): string {
+49:  public getTimeout(): number {
+57:  public getAutoRefresh(): boolean {
+65:  public getMaxContextFiles(): number {
+75:      serviceUrl: this.getServiceUrl(),
+76:      timeout: this.getTimeout(),
+77:      autoRefresh: this.getAutoRefresh(),
+78:      maxContextFiles: this.getMaxContextFiles(),

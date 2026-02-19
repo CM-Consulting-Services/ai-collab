@@ -15,10 +15,33 @@
   ],
   "main": "./dist/extension.js",
   "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "ai-collab-sidebar",
+          "title": "AI Collaboration",
+          "icon": "$(rocket)"
+        }
+      ]
+    },
+    "views": {
+      "ai-collab-sidebar": [
+        {
+          "id": "ai-collab-sessions",
+          "name": "Sessions"
+        }
+      ]
+    },
     "commands": [
       {
         "command": "ai-collab.createSession",
-        "title": "AI Collab: Create Session"
+        "title": "AI Collab: Create Session",
+        "icon": "$(add)"
+      },
+      {
+        "command": "ai-collab.refreshSessions",
+        "title": "AI Collab: Refresh Sessions",
+        "icon": "$(refresh)"
       },
       {
         "command": "ai-collab.startOrchestration",
@@ -29,14 +52,78 @@
         "title": "AI Collab: View Artifact"
       },
       {
+        "command": "ai-collab.openPatchReview",
+        "title": "AI Collab: Review & Apply Patch"
+      },
+      {
         "command": "ai-collab.applyPatch",
         "title": "AI Collab: Apply Patch"
       },
       {
+        "command": "ai-collab.previewPatch",
+        "title": "AI Collab: Preview Patch"
+      },
+      {
         "command": "ai-collab.showConnectionStatus",
         "title": "AI Collab: Show Connection Status"
+      },
+      {
+        "command": "ai-collab.viewSessionDetails",
+        "title": "View Details"
+      },
+      {
+        "command": "ai-collab.closeSession",
+        "title": "Close Session"
+      },
+      {
+        "command": "ai-collab.copySessionId",
+        "title": "Copy Session ID"
+      },
+      {
+        "command": "ai-collab.quickOpenArtifact",
+        "title": "AI Collab: Quick Open Artifact"
+      },
+      {
+        "command": "ai-collab.startVerificationRun",
+        "title": "AI Collab: Start Verification Run"
       }
     ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "ai-collab.createSession",
+          "when": "view == ai-collab-sessions",
+          "group": "navigation"
+        },
+        {
+          "command": "ai-collab.refreshSessions",
+          "when": "view == ai-collab-sessions",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "ai-collab.viewSessionDetails",
+          "when": "view == ai-collab-sessions && viewItem == session",
+          "group": "navigation"
+        },
+        {
+          "command": "ai-collab.closeSession",
+          "when": "view == ai-collab-sessions && viewItem == session",
+          "group": "actions@1"
+        },
+        {
+          "command": "ai-collab.copySessionId",
+          "when": "view == ai-collab-sessions && viewItem == session",
+          "group": "clipboard"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "ai-collab.startVerificationRun"
+        }
+      ]
+    },
     "configuration": {
       "title": "AI Code Collaboration",
       "properties": {
@@ -59,6 +146,73 @@
           "type": "number",
           "default": 20,
           "description": "Maximum number of context files to include in orchestration requests"
+        },
+        "ai-collab.orchestrationTimeout": {
+          "type": "number",
+          "default": 60000,
+          "minimum": 1000,
+          "maximum": 600000,
+          "description": "Orchestration timeout in milliseconds (1s-10min)"
+        },
+        "ai-collab.maxContextBytes": {
+          "type": "number",
+          "default": 1048576,
+          "minimum": 1024,
+          "maximum": 10485760,
+          "description": "Maximum workspace context size in bytes (1KB-10MB)"
+        },
+        "ai-collab.maxBytesPerFile": {
+          "type": "number",
+          "default": 524288,
+          "minimum": 1024,
+          "maximum": 5242880,
+          "description": "Maximum bytes per file (1KB-5MB)"
+        },
+        "ai-collab.defaultProviders": {
+          "type": "object",
+          "default": {
+            "plan": { "vendor": "anthropic", "name": "claude-3-5-sonnet" },
+            "critique": { "vendor": "openai", "name": "gpt-4-turbo" },
+            "decision": { "vendor": "anthropic", "name": "claude-3-5-sonnet" },
+            "patch": { "vendor": "anthropic", "name": "claude-3-5-sonnet" }
+          },
+          "description": "Default model assignments per artifact type"
+        },
+        "ai-collab.modelConfig": {
+          "type": "object",
+          "default": {
+            "temperature": 0.7,
+            "maxTokens": 4000
+          },
+          "description": "Default model configuration overrides"
+        },
+        "aiCollab.patch.backupBeforeApply": {
+          "type": "boolean",
+          "default": true,
+          "description": "Create a backup of files before applying a patch"
+        },
+        "ai-collab.contextIncludeExtensions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [".ts", ".tsx", ".js", ".jsx", ".json", ".md", ".py", ".rs", ".go"],
+          "description": "File extensions to include in workspace context capture"
+        },
+        "ai-collab.contextExcludePatterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": ["**/node_modules/**", "**/dist/**", "**/.git/**"],
+          "description": "Glob patterns to exclude from workspace context capture"
+        },
+        "ai-collab.contextCaptureTimeoutMs": {
+          "type": "number",
+          "default": 5000,
+          "minimum": 1000,
+          "maximum": 30000,
+          "description": "Timeout in milliseconds for workspace context capture"
         }
       }
     }

@@ -1,0 +1,37 @@
+Debug Mode ON - Detailed Logging Output
+
+Scenario: User opens orchestration form, selects files, submits request
+Log output with debug enabled:
+
+[OrchestrationForm] Opened for session: sess-123
+[OrchestrationForm] Submitting orchestration: {
+  "sessionId": "sess-123",
+  "problemDescriptionBytes": 42,
+  "fileCount": 3,
+  "totalFileBytes": 1024,
+  "modelConfig": {
+    "temperature": 0.7,
+    "maxTokens": 4000
+  },
+  "providersCount": 3,
+  "hasIdempotencyKey": true,
+  "flowPolicy": null
+}
+[OrchestrationForm] Orchestration started: flow-456
+
+Characteristics:
+- Session ID logged (safe)
+- Request summary logged with REDACTED data (safe)
+- problemDescriptionBytes: byte count only, NOT actual text
+- totalFileBytes: byte count only, NOT actual content
+- fileCount: safe metadata
+- modelConfig: safe configuration
+- providersCount: safe count
+- Flow ID logged after success (safe)
+
+Line count: 4 log entries (including multi-line JSON)
+
+CRITICAL: NO SENSITIVE DATA IN DEBUG LOGS
+- Problem description text: NOT PRESENT
+- File content: NOT PRESENT
+- Only byte counts and metadata

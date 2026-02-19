@@ -1,0 +1,141 @@
+Contradiction Scan Results for WBS 14.1.x
+==========================================
+
+Date: 2026-02-17
+Scan Type: Final implementation verification
+Scope: All files created/modified in WBS 14.1.x
+
+Files Scanned:
+--------------
+1. apps/extension/src/types/webview-messages.ts (modified)
+2. apps/extension/src/views/artifact-renderer.ts (created)
+3. apps/extension/src/views/artifact-renderer.test.ts (created)
+4. apps/extension/src/views/artifact-viewer-base.ts (created)
+5. apps/extension/src/views/artifact-viewer-base.test.ts (created)
+6. apps/extension/src/views/index.ts (modified)
+
+Contradiction Categories Checked:
+----------------------------------
+[✓] Type signatures match plan specifications
+[✓] Message validation follows Type Boundary Gate requirements
+[✓] Renderer dispatch uses switch-based narrowing (Correction A)
+[✓] CSP generation uses generateCsp() utility (Correction D)
+[✓] Renderer purity verified (no VS Code types) (Correction E)
+[✓] Error handling matches documented patterns
+[✓] Test coverage matches completion criteria
+[✓] ApiResult uses 'data' not 'value' (implementation detail)
+
+Findings:
+---------
+
+RESOLVED CONTRADICTIONS (Fixed During Implementation):
+1. Initial implementation used ApiResult.value instead of ApiResult.data
+   - Fixed in: artifact-viewer-base.ts and artifact-viewer-base.test.ts
+   - Status: ✓ RESOLVED
+
+2. Test XSS validation initially checked for absence of "javascript:" string
+   - Issue: escapeHtml escapes but doesn't remove the string
+   - Fixed: Changed assertion to verify escaped form &quot;javascript:void(0)&quot;
+   - Status: ✓ RESOLVED
+
+VERIFICATION CHECKS:
+--------------------
+
+1. Switch-Based Dispatch (Correction A):
+   ✓ renderArtifactContent uses switch on artifact.artifactType
+   ✓ No casts in switch cases
+   ✓ TypeScript narrows types automatically in each case
+   ✓ Default case has exhaustiveness check: const _exhaustive: never = artifact
+   ✓ No TYPE_RENDERERS map (map-based dispatch removed per plan)
+
+2. Type Guard Validation (Correction B):
+   ✓ isArtifactWebviewMessage implements runtime type guard
+   ✓ Returns type predicate: x is ArtifactWebviewMessage
+   ✓ Validates message shape and rejects unknown fields
+   ✓ handleMessage calls type guard before processing
+   ✓ No casting from unknown to typed message
+
+3. Type Boundary Gate (Correction C):
+   ✓ Step 0.65 applied to webview messages
+   ✓ Type guard tests cover valid/invalid message shapes
+   ✓ Tests verify rejection of:
+     - Missing required fields
+     - Extra fields
+     - Wrong field types
+     - Null/non-object messages
+     - Unknown message kinds
+   ✓ Test suite: artifact-viewer-base.test.ts "message validation" section
+
+4. CSP Utility Usage (Correction D):
+   ✓ renderArtifactHtml calls generateCsp(nonce, cspSource)
+   ✓ No hand-assembled CSP strings in artifact-renderer.ts
+   ✓ CSP test verifies utility usage
+   ✓ Import: import { generateCsp } from './webview-security.js'
+
+5. Renderer Purity (Correction E):
+   ✓ artifact-renderer.ts has NO vscode imports
+   ✓ renderArtifactHtml accepts cspSource: string parameter
+   ✓ All renderer functions are pure (deterministic given inputs)
+   ✓ No side effects in renderer module
+   ✓ VS Code types only in artifact-viewer-base.ts (controller)
+
+6. Interface Contracts:
+   ✓ ArtifactViewerBase.show(artifactId: string): Promise<void>
+   ✓ ArtifactViewerBase.dispose(): void
+   ✓ renderArtifactHtml(cspSource: string, artifact: Artifact, nonce: string): string
+   ✓ renderArtifactContent(artifact: Artifact): string
+   ✓ Type-specific renderers match plan signatures
+
+7. Validation Ownership:
+   ✓ artifactId validation: owned by ArtifactClient (not re-validated in viewer)
+   ✓ artifact schema validation: owned by ArtifactClient
+   ✓ ArtifactWebviewMessage validation: owned by viewer (isArtifactWebviewMessage)
+   ✓ No duplicate validation across boundaries
+
+8. Error Handling:
+   ✓ API client errors propagate as exceptions
+   ✓ Invalid messages logged and rejected (no crash)
+   ✓ Navigate failures handled with .catch() and user notification
+   ✓ No unhandled promise rejections
+
+9. Test Coverage:
+   ✓ 20 renderer tests (all 4 artifact types + XSS + dispatch + CSP)
+   ✓ 19 viewer tests (lifecycle + errors + message validation + rendering)
+   ✓ Type Boundary Gate tests (8 invalid message cases)
+   ✓ XSS prevention tests for all artifact types
+   ✓ CSP generation verification
+   ✓ Exhaustiveness not runtime-tested (enforced at compile time)
+
+10. DRY Compliance:
+    ✓ Uses existing escapeHtml utility
+    ✓ Uses existing generateNonce utility
+    ✓ Uses existing generateCsp utility
+    ✓ No duplication of HTML escaping logic
+    ✓ No duplication of CSP generation logic
+
+UNRESOLVED CONTRADICTIONS:
+--------------------------
+None found.
+
+DEFERRED ITEMS (Per Plan):
+---------------------------
+1. Command registration (WBS 14.4.x)
+2. Session view integration (WBS 14.4.x)
+3. Refresh message implementation (WBS 14.1.4)
+4. html-renderer.ts CSP utility refactor (UF-14.1-5 follow-up)
+
+COMPLIANCE SUMMARY:
+-------------------
+✓ All 5 corrections (A-E) applied and verified
+✓ Type Boundary Gate 0.65 implemented with test coverage
+✓ Zero casts in renderer dispatch
+✓ Renderer purity verified (no vscode imports)
+✓ Message validation at untrusted boundary
+✓ CSP utility usage enforced
+✓ All interface contracts match plan
+✓ All tests pass (39/39)
+✓ TypeScript compiles (0 errors in extension)
+
+SCAN STATUS: ✓ COMPLETE — 0 unresolved contradictions
+
+Recommendation: Implementation ready for verification and completion summary.

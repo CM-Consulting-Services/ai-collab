@@ -1,0 +1,157 @@
+/**
+ * Styles for orchestration form webview.
+ */
+
+body {
+  padding: 20px;
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+  color: var(--vscode-foreground);
+  background-color: var(--vscode-editor-background);
+}
+
+.form-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 1.5em;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: var(--vscode-foreground);
+}
+
+.form-section {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--vscode-foreground);
+}
+
+textarea, select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--vscode-input-border);
+  background-color: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+  box-sizing: border-box;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+textarea:focus, select:focus {
+  outline: 1px solid var(--vscode-focusBorder);
+}
+
+.field-hint {
+  font-size: 0.9em;
+  color: var(--vscode-descriptionForeground);
+  margin-top: 4px;
+}
+
+.field-error {
+  display: none;
+  color: var(--vscode-errorForeground);
+  font-size: 0.9em;
+  margin-top: 4px;
+}
+
+button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 2px;
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+  cursor: pointer;
+}
+
+.primary-btn {
+  background-color: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+}
+
+.primary-btn:hover {
+  background-color: var(--vscode-button-hoverBackground);
+}
+
+.secondary-btn {
+  background-color: var(--vscode-button-secondaryBackground);
+  color: var(--vscode-button-secondaryForeground);
+  margin-left: 8px;
+}
+
+.secondary-btn:hover {
+  background-color: var(--vscode-button-secondaryHoverBackground);
+}
+
+.form-actions {
+  margin-top: 24px;
+  display: flex;
+  gap: 8px;
+}
+
+#context-preview {
+  margin-top: 12px;
+  padding: 12px;
+  background-color: var(--vscode-editor-background);
+  border: 1px solid var(--vscode-panel-border);
+  border-radius: 2px;
+  min-height: 60px;
+}
+
+.preview-empty {
+  color: var(--vscode-descriptionForeground);
+  font-style: italic;
+}
+
+.preview-summary {
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--vscode-panel-border);
+}
+
+.preview-warning {
+  color: var(--vscode-editorWarning-foreground);
+}
+
+.preview-file-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.preview-file-list li {
+  padding: 4px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.file-path {
+  font-family: var(--vscode-editor-font-family);
+  font-size: 0.9em;
+}
+
+.file-meta {
+  color: var(--vscode-descriptionForeground);
+  font-size: 0.85em;
+}
+
+.submission-error {
+  padding: 12px;
+  margin-bottom: 16px;
+  background-color: var(--vscode-inputValidation-errorBackground);
+  border: 1px solid var(--vscode-inputValidation-errorBorder);
+  color: var(--vscode-errorForeground);
+  border-radius: 2px;
+}

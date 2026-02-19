@@ -1,0 +1,81 @@
+=== WBS 8.1.x Evidence Collection ===
+Date: 2026-02-10
+
+=== npm run typecheck ===
+> ai-collab@1.0.0 typecheck
+> npm -ws run typecheck
+
+> @ai-collab/service@1.0.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+> @ai-collab/prompts@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+> @ai-collab/protocol@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+RESULT: 0 TypeScript errors across all packages
+
+=== npx vitest run apps/service/src/provider/ ===
+ RUN  v4.0.18 /home/casey/projects/ai-collab
+
+ ✓ apps/service/src/provider/types.test.ts (14 tests) 18ms
+ ✓ apps/service/src/provider/registry.test.ts (15 tests) 18ms
+ ✓ apps/service/src/provider/errors.test.ts (10 tests) 18ms
+
+ Test Files  3 passed (3)
+      Tests  39 passed (39)
+
+=== npm test (full suite) ===
+ Service:  501 passed (501)  -- 462 existing + 39 new provider tests
+ Prompts:  174 passed (174)
+ Protocol: 516 passed (516)
+ TOTAL:    1,191 passed, 0 failed
+
+=== RenderedPrompt import analysis ===
+grep -n 'RenderedPrompt' apps/service/src/provider/types.ts:
+  2:import type { RenderedPrompt } from '@ai-collab/prompts';
+  8:export type { RenderedPrompt } from '@ai-collab/prompts';
+  111:  generate(prompt: RenderedPrompt, config: ModelConfig): Promise<ProviderResult<string>>;
+RESULT: RenderedPrompt imported from @ai-collab/prompts. No local interface definition.
+
+=== Vendor SDK import scan ===
+grep -r "anthropic|openai|@anthropic-ai|import.*openai" apps/service/src/provider/*.ts
+Source files (types.ts, registry.ts, errors.ts, index.ts): 0 vendor SDK imports
+Test files: vendor strings appear only as test data (mock vendor names and vendor-specific error messages for leak prevention tests)
+RESULT: No vendor imports found in source files
+
+=== Vendor leak analysis (error.message in errors.ts) ===
+grep -n 'error.message' apps/service/src/provider/errors.ts
+RESULT: No error.message assignment found - PASS
+ServiceError.message uses stable client-safe strings from CATEGORY_TO_CLIENT_MESSAGE map.
+ProviderError.message is never copied to ServiceError.message.
+
+=== Definition of Done Verification ===
+[x] ModelProvider interface compiles with no vendor SDK type imports
+[x] RenderedPrompt imported directly from @ai-collab/prompts -- NO local placeholder
+[x] ModelConfig, ProviderResult<T>, ProviderUsage, ProviderError, ProviderErrorCategory types defined
+[x] ProviderRegistry registers, looks up, and enumerates providers
+[x] ProviderRegistry.getProvider() returns undefined for missing provider
+[x] ProviderRegistry.requireProvider() throws typed ProviderRegistryError for missing provider
+[x] ProviderRegistryError extends Error, carries ModelRefType ref, and supports instanceof checks
+[x] ProviderError covers all 5 error categories
+[x] mapProviderErrorToServiceError() maps all categories to valid ErrorCode values
+[x] mapProviderErrorToServiceError() uses stable client-safe message strings -- vendor messages do NOT appear in ServiceError.message
+[x] mapProviderErrorToServiceError() preserves vendor data in ServiceError.details for logging
+[x] No vendor SDK imports anywhere in provider/types.ts, provider/registry.ts, or provider/errors.ts
+[x] All new code covered by tests
+[x] npm run typecheck passes
+[x] All tests pass
+
+=== Files Created ===
+apps/service/src/provider/types.ts       -- WBS 8.1.1: Provider interface types
+apps/service/src/provider/types.test.ts   -- WBS 8.1.1: Type compilation tests (14 tests)
+apps/service/src/provider/registry.ts     -- WBS 8.1.2: ProviderRegistry + ProviderRegistryError
+apps/service/src/provider/registry.test.ts -- WBS 8.1.2: Registry behavior tests (15 tests)
+apps/service/src/provider/errors.ts       -- WBS 8.1.3: Error mapping with client-safe messages
+apps/service/src/provider/errors.test.ts  -- WBS 8.1.3: Error mapping + vendor leak tests (10 tests)
+apps/service/src/provider/index.ts        -- Barrel exports
+
+=== Files Modified ===
+apps/service/package.json                 -- Added @ai-collab/prompts dependency

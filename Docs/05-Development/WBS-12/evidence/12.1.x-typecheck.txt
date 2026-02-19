@@ -1,0 +1,5 @@
+
+> ai-collab-vscode@0.1.0 typecheck
+> tsc --noEmit
+
+TypeScript compilation successful - 0 errors

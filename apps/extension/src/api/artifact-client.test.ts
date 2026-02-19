@@ -63,12 +63,20 @@ describe('ArtifactClient', () => {
     createdAt: '2024-01-01T00:00:00Z',
     model: { vendor: 'test', name: 'model' },
     tags: [],
-    hypothesis: {
-      problem: 'Test problem',
-      approach: 'Test approach',
-      alternatives: [],
-      risks: []
-    },
+    problemSummary: 'Test problem',
+    assumptions: [],
+    unknowns: [],
+    hypotheses: [
+      {
+        id: 'h1',
+        statement: 'Test hypothesis',
+        falsification: {
+          test: 'Test it',
+          expectedIfTrue: 'Success',
+          expectedIfFalse: 'Failure'
+        }
+      }
+    ],
     steps: []
   };
 
@@ -78,7 +86,7 @@ describe('ArtifactClient', () => {
         createResponse(200, { ok: true, data: mockPlanArtifact })
       ]);
 
-      const result = await client.getArtifact('test-artifact-id');
+      const result = await client.getArtifact('550e8400-e29b-41d4-a716-446655440001');
 
       expect(result.ok).toBe(true);
       if (result.ok) {
@@ -132,9 +140,83 @@ describe('ArtifactClient', () => {
       if (result.ok) {
         // Type guard on discriminated union
         if (result.data.artifactType === 'plan') {
-          expect(result.data.hypothesis).toBeDefined();
+          expect(result.data.hypotheses).toBeDefined();
           expect(result.data.steps).toBeDefined();
         }
+      }
+    });
+  });
+
+  describe('getArtifactVersion', () => {
+    it('retrieves artifact by ID and version — calls correct URL path (14.1.3-url-path)', async () => {
+      mockTransport.setResponses([
+        createResponse(200, { ok: true, data: mockPlanArtifact })
+      ]);
+
+      const result = await client.getArtifactVersion('550e8400-e29b-41d4-a716-446655440001', 2);
+
+      expect(result.ok).toBe(true);
+      if (result.ok) {
+        expect(result.data.artifactId).toBe('550e8400-e29b-41d4-a716-446655440001');
+      }
+
+      // Assert exact URL path
+      expect(mockTransport.requestCalls[0].url).toContain(
+        '/artifacts/550e8400-e29b-41d4-a716-446655440001/versions/2'
+      );
+    });
+
+    it('returns validation error for empty artifactId without fetching (14.1.3-empty-id)', async () => {
+      const result = await client.getArtifactVersion('', 1);
+
+      expect(result.ok).toBe(false);
+      if (!result.ok) {
+        expect(result.error.errorCode).toBe('VALIDATION_ERROR');
+        expect(result.error.message).toContain('artifactId is required');
+      }
+
+      expect(mockTransport.requestCalls.length).toBe(0); // No request made
+    });
+
+    it('returns validation error for version=0 without fetching (14.1.3-version-zero)', async () => {
+      const result = await client.getArtifactVersion('550e8400-e29b-41d4-a716-446655440001', 0);
+
+      expect(result.ok).toBe(false);
+      if (!result.ok) {
+        expect(result.error.errorCode).toBe('VALIDATION_ERROR');
+        expect(result.error.message).toContain('version must be a positive integer');
+      }
+
+      expect(mockTransport.requestCalls.length).toBe(0); // No request made
+    });
+
+    it('returns validation error for negative version without fetching (14.1.3-version-negative)', async () => {
+      const result = await client.getArtifactVersion('550e8400-e29b-41d4-a716-446655440001', -1);
+
+      expect(result.ok).toBe(false);
+      if (!result.ok) {
+        expect(result.error.errorCode).toBe('VALIDATION_ERROR');
+      }
+
+      expect(mockTransport.requestCalls.length).toBe(0); // No request made
+    });
+
+    it('handles NOT_FOUND for non-existent version (14.1.3-not-found)', async () => {
+      mockTransport.setResponses([
+        createResponse(404, {
+          ok: false,
+          error: {
+            errorCode: 'NOT_FOUND',
+            message: 'Artifact version not found'
+          }
+        }, false)
+      ]);
+
+      const result = await client.getArtifactVersion('550e8400-e29b-41d4-a716-446655440001', 99);
+
+      expect(result.ok).toBe(false);
+      if (!result.ok) {
+        expect(result.error.errorCode).toBe('NOT_FOUND');
       }
     });
   });

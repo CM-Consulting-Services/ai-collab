@@ -1,0 +1,8 @@
+apps/extension/src/views/orchestration-progress-view.test.ts:48:  public messages: any[] = [];
+apps/extension/src/views/orchestration-progress-view.test.ts:49:  private messageHandlers: Array<(message: any) => void> = [];
+apps/extension/src/views/orchestration-progress-view.test.ts:53:  public webview: any;
+apps/extension/src/views/orchestration-progress-view.test.ts:65:      postMessage: vi.fn((message: any) => {
+apps/extension/src/views/orchestration-progress-view.test.ts:68:      onDidReceiveMessage: vi.fn((handler: (message: any) => void) => {
+apps/extension/src/views/orchestration-progress-view.test.ts:91:  simulateMessage(message: any) {
+apps/extension/src/views/orchestration-progress-view.ts:81:        async (message: any) => {
+apps/extension/src/views/orchestration-progress-view.ts:193:    message: any,

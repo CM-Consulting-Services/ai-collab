@@ -1,0 +1,85 @@
+WBS 14.1.4: Version Navigation — Full Test Suite Evidence
+Date: 2026-02-19
+
+Command: npm run test -w ai-collab-vscode
+
+> ai-collab-vscode@0.1.0 test
+> vitest run
+
+ RUN  v1.6.1 /home/casey/projects/ai-collab/apps/extension
+
+ ✓ src/services/workspace-context-builder.test.ts  (9 tests) 22ms
+ ✓ src/services/orchestration-service.test.ts  (8 tests) 34ms
+ ✓ src/test/commands/artifact-quick-open.test.ts  (11 tests) 77ms
+ ✓ src/views/progress-ordering-policy.test.ts  (13 tests) 25ms
+ ✓ src/views/bucket-detail-component.test.ts  (14 tests) 19ms
+ ✓ src/services/health-check-service.test.ts  (14 tests) 48ms
+ ✓ src/views/progress-notifications.test.ts  (23 tests) 65ms
+ ✓ src/config/config-manager.test.ts  (27 tests) 48ms
+ ✓ src/test/views/html-renderer.test.ts  (8 tests) 36ms
+ ✓ src/views/progress-event-handler.test.ts  (26 tests) 59ms
+ ✓ src/views/artifact-renderer.test.ts  (55 tests) 64ms
+ ✓ src/test/views/session-tree-provider.test.ts  (11 tests) 54ms
+ ✓ src/test/views/chain-navigator.test.ts  (22 tests) 40ms
+ ✓ src/views/orchestration-form-view.test.ts  (5 tests) 86ms
+ ✓ src/views/artifact-viewer-base.test.ts  (30 tests) 404ms
+ ✓ src/test/views/session-detail-view.test.ts  (10 tests) 151ms
+ ✓ src/views/orchestration-progress-view.test.ts  (9 tests) 559ms
+ ✓ src/api/artifact-client.test.ts  (14 tests) 183ms
+ ✓ src/api/orchestration-client.test.ts  (19 tests | 2 skipped) 231ms
+ ✓ src/api/session-client.test.ts  (11 tests) 108ms
+ ✓ src/test/utils/patch-applicator.test.ts  (6 tests) 20ms
+ ✓ src/test/components/hunk-selector.test.ts  (17 tests) 20ms
+ ✓ src/test/views/filter-component.test.ts  (17 tests) 82ms
+ ✓ src/test/views/chain-visualization.test.ts  (18 tests) 61ms
+ ✓ src/api/validation.test.ts  (22 tests) 51ms
+ ✓ src/test/commands/apply-patch.test.ts  (6 tests) 443ms
+ ✓ src/errors/error-display.test.ts  (9 tests) 42ms
+ ✓ src/components/flow-history-renderer.test.ts  (11 tests) 43ms
+ ✓ src/errors/error-messages.test.ts  (19 tests) 17ms
+ ✓ src/views/progress-connection-state.test.ts  (16 tests) 24ms
+ ✓ src/test/utils/hunk-calculator.test.ts  (17 tests) 24ms
+ ✓ src/test/fixtures.test.ts  (13 tests) 21ms
+ ✓ src/api/http-client.test.ts  (16 tests) 1117ms
+ ✓ src/test/views/patch-preview-view.test.ts  (5 tests) 100ms
+ ✓ src/test/unit/shared/session-ui.test.ts  (22 tests) 102ms
+ ✓ src/test/test-utils.test.ts  (16 tests) 82ms
+ ✓ src/test/views/patch-review-panel.test.ts  (6 tests) 85ms
+ ✓ src/test/views/timeline-composer.test.ts  (7 tests) 35ms
+ ✓ src/test/unit/services/notification-service.test.ts  (8 tests) 114ms
+ ✓ src/api/health-check.test.ts  (6 tests) 697ms
+ ✓ src/test/commands/create-session.test.ts  (4 tests) 43ms
+ ✓ src/test/utils/conflict-detector.test.ts  (6 tests) 80ms
+ ✓ src/utils/file-stats.test.ts  (6 tests) 127ms
+ ✓ src/test/types/webview-messages.test.ts  (18 tests) 12ms
+ ✓ src/types/webview-message.test.ts  (13 tests) 32ms
+ ✓ src/utils/redaction.test.ts  (6 tests) 18ms
+ ✓ src/test/utils/diff-generator.test.ts  (11 tests) 61ms
+ ✓ src/test/views/patch-diff-view.test.ts  (12 tests) 143ms
+ ✓ src/components/flow-status-badge.test.ts  (9 tests) 75ms
+ ✓ src/test/views/filter-state.test.ts  (6 tests) 56ms
+ ✓ src/test/views/webview-security.test.ts  (14 tests) 85ms
+ ✓ src/test/commands/preview-patch.test.ts  (3 tests) 50ms
+ ✓ src/types/orchestration-draft.test.ts  (4 tests) 76ms
+ ✓ src/api/errors.test.ts  (12 tests) 21ms
+ ✓ src/test/views/session-tree-item.test.ts  (6 tests) 120ms
+ ✓ src/test/utils/backup-manager.test.ts  (3 tests) 21ms
+ ✓ src/test/views/cycle-detector.test.ts  (7 tests) 22ms
+ ✓ src/commands/require-online.test.ts  (8 tests) 32ms
+ ✓ src/test/unit/components/usage-display.test.ts  (6 tests) 8ms
+ ✓ src/components/context-picker.test.ts  (4 tests) 28ms
+ ✓ src/test/unit/components/error-guidance.test.ts  (4 tests) 11ms
+ ✓ src/utils/preset-mapper.test.ts  (5 tests) 87ms
+ ✓ src/test/utils/artifact-utils.test.ts  (10 tests) 35ms
+ ✓ src/test/utils/string-utils.test.ts  (6 tests) 16ms
+ ✓ src/test/commands/refresh-sessions.test.ts  (2 tests) 18ms
+ ✓ src/test/utils/time-utils.test.ts  (5 tests) 113ms
+ ✓ src/config/schema-defaults.test.ts  (1 test) 68ms
+
+ Test Files  67 passed (67)
+      Tests  785 passed | 2 skipped (787)
+   Start at  04:12:54
+   Duration  8.34s
+
+Note: stderr outputs (console.warn for invalid messages, console.error for error
+handling paths) are expected test behavior — all 785 tests pass.

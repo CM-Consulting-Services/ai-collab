@@ -1,0 +1,77 @@
+WBS 16.3.x: Architectural Governance — Gate Readiness Audit
+Execution Date: 2026-02-19
+Executor: Session 89
+
+=== PREDECESSOR GATE STATUS ===
+
+[x] 16.1.x COMPLETE — FR-11, FR-12, TR-10.1, SR-9.1 added; RTM updated; acceptance matrix published
+[x] 16.2.x COMPLETE — RunState (PROTO-019), VerificationRunRequest (PROTO-020), RunResult (PROTO-021) schemas added; DecisionArtifact.runResultId added; 618 tests passing; 0 TS errors; API contract updated
+[x] ADR template accessible at Docs/03-Architecture/09-decision-records/adr-001-template.md
+[x] INV-1, INV-10, INV-11, INV-12, INV-13, INV-16 confirmed in architecture-invariants.md
+[x] Four Laws document accessible
+[x] ADR index accessible with room for new entry
+
+=== ADR-002 REVIEW CHECKLIST ===
+
+[x] ADR-002 drafted at Docs/03-Architecture/09-decision-records/adr-002-runner-execution-boundary.md
+[x] Status: Accepted
+[x] Decision covers allowlist gate placement (domain layer, not handler layer)
+[x] Decision covers working directory constraint (workspace root only)
+[x] Decision covers timeout enforcement (default 60s, max 300s, deterministic)
+[x] Decision covers output capture bounds (50 KB each, matches PROTO-021 schema)
+[x] Decision covers RunResult immutability (write-once, repository-layer persistence)
+[x] All seven invariants (INV-1, INV-4, INV-10, INV-11, INV-12, INV-13, INV-16) addressed
+[x] All Four Laws addressed
+[x] Rejected options documented with rationale
+[x] No implementation code in ADR
+[x] adr-000-index.md updated with ADR-002 entry
+
+=== FAILURE MODE AUDIT ===
+
+FM-16.3-1 (ADR ambiguity): CLEAR — ADR follows template structure; all decisions are specific and falsifiable
+FM-16.3-2 (Scope creep): CLEAR — only files in Section 2.5 scope lock were modified (ADR-002, adr-000-index.md, evidence artifact)
+FM-16.3-3 (Premature phase start): CLEAR — this gate artifact is the evidence that Phase 17 may proceed
+FM-16.3-4 (Predecessor phases incomplete): CLEAR — both 16.1.x and 16.2.x confirmed complete above
+
+=== PHASE 17 READINESS ASSESSMENT ===
+
+Protocol foundation (Law 1):
+  [x] RunResult schema (PROTO-021) defined before implementation
+  [x] VerificationRunRequest schema (PROTO-020) defined before implementation
+  [x] RunState enum (PROTO-019) defined before implementation
+  [x] DecisionArtifact.runResultId field defined (evidence linkage)
+
+Requirements coverage:
+  [x] FR-11 (Run Lifecycle States) — explicit state machine defined
+  [x] FR-12 (Runner Error Classification) — five error classes defined with HTTP mappings
+  [x] TR-10.1 (Timeout and Determinism) — timeout bounds and behavior specified
+  [x] SR-9.1 (Command Execution Audit Log) — audit requirements specified
+
+Architectural governance:
+  [x] ADR-002 accepted — runner execution boundary decisions recorded
+  [x] Allowlist gate: domain-layer owned
+  [x] Working directory: workspace root only
+  [x] Timeout: 60s default, 300s max, terminates with timeout state
+  [x] Output bounds: 50 KB stdout/stderr, matches schema
+  [x] RunResult: write-once, repository-layer persistence
+
+Test and type baseline:
+  [x] 618 protocol tests passing
+  [x] 0 TypeScript errors
+  [x] 27 new tests covering RunState, VerificationRunRequest, RunResult
+
+PHASE 17 GATE: OPEN — all prerequisites met
+
+=== SCOPE LOCK VERIFICATION (Section 2.5 of WBS 16.3.x) ===
+
+In-scope files modified:
+  [x] Docs/03-Architecture/09-decision-records/adr-002-runner-execution-boundary.md — CREATED
+  [x] Docs/03-Architecture/09-decision-records/adr-000-index.md — UPDATED
+  [x] Docs/05-Development/WBS-16/evidence/16.3.governance-ready-gate.txt — CREATED (this file)
+
+Out-of-scope files NOT modified:
+  [x] apps/** — no changes
+  [x] packages/protocol/** — owned by 16.2.x (complete)
+  [x] Docs/05-Development/WBS-17/** through WBS-19/** — not modified (those plans do not yet exist)
+
+WBS 16.3.x: COMPLETE

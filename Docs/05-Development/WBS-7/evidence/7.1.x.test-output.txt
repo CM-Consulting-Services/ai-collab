@@ -1,0 +1,62 @@
+
+> @ai-collab/prompts@0.1.0 test
+> vitest run --reporter=verbose
+
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/home/casey/projects/ai-collab/packages/prompts[39m
+
+ [32m✓[39m src/types.test.ts[2m > [22mFieldDescription type[2m > [22maccepts conforming object[32m 1[2mms[22m[39m
+ [32m✓[39m src/types.test.ts[2m > [22mFieldDescription type[2m > [22maccepts optional description[32m 0[2mms[22m[39m
+ [32m✓[39m src/types.test.ts[2m > [22mSchemaDescription type[2m > [22maccepts conforming object with constraints[32m 0[2mms[22m[39m
+ [32m✓[39m src/types.test.ts[2m > [22mSchemaDescription type[2m > [22maccepts empty constraints array[32m 0[2mms[22m[39m
+ [32m✓[39m src/types.test.ts[2m > [22mSchemaDescription type[2m > [22mconstraints field exists and is required[32m 0[2mms[22m[39m
+ [32m✓[39m src/types.test.ts[2m > [22mSessionContext type[2m > [22maccepts conforming object[32m 0[2mms[22m[39m
+ [32m✓[39m src/types.test.ts[2m > [22mArtifactContext type[2m > [22maccepts conforming object[32m 0[2mms[22m[39m
+ [32m✓[39m src/types.test.ts[2m > [22mWorkspaceFile type[2m > [22maccepts conforming object with redaction metadata[32m 0[2mms[22m[39m
+ [32m✓[39m src/types.test.ts[2m > [22mWorkspaceFile type[2m > [22maccepts redacted file with language[32m 0[2mms[22m[39m
+ [32m✓[39m src/types.test.ts[2m > [22mWorkspaceContext type[2m > [22maccepts structured file entries[32m 0[2mms[22m[39m
+ [32m✓[39m src/types.test.ts[2m > [22mWorkspaceContext type[2m > [22maccepts with optional constraints[32m 0[2mms[22m[39m
+ [32m✓[39m src/types.test.ts[2m > [22mPromptContext type[2m > [22maccepts conforming object with structured workspace files[32m 0[2mms[22m[39m
+ [32m✓[39m src/types.test.ts[2m > [22mPromptContext type[2m > [22maccepts empty artifacts array[32m 0[2mms[22m[39m
+ [32m✓[39m src/types.test.ts[2m > [22mPromptTemplate type[2m > [22maccepts conforming object[32m 0[2mms[22m[39m
+ [32m✓[39m src/types.test.ts[2m > [22mPromptTemplate type[2m > [22muser function receives PromptContext and returns string[32m 0[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mz.toJSONSchema canary[2m > [22mz.toJSONSchema exists and is a function[32m 1[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mz.toJSONSchema canary[2m > [22mz.toJSONSchema returns { type: "object" } for a trivial object schema[32m 0[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() with simple schemas[2m > [22mdescribes a flat object schema[32m 1[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() with simple schemas[2m > [22mdistinguishes required from optional fields[32m 0[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() with simple schemas[2m > [22mdescribes enum fields[32m 0[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() with simple schemas[2m > [22mdescribes literal fields[32m 0[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() with simple schemas[2m > [22mdescribes nested object fields[32m 0[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() with simple schemas[2m > [22mdescribes array of objects with nested fields[32m 0[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() with simple schemas[2m > [22mincludes min/max constraints[32m 1[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() with simple schemas[2m > [22mincludes uuid format constraint[32m 0[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() $ref resolution[2m > [22mresolves $ref through a shared schema (ArtifactRef pattern)[32m 1[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() allOf handling for safeExtend[2m > [22mArtifactBase fields appear for a safeExtend schema (PlanArtifact)[32m 1[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() determinism and ordering[2m > [22msame input produces identical output[32m 2[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() determinism and ordering[2m > [22mcontainer fields appear before children[32m 0[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() error handling[2m > [22mnever throws — returns failure constraint on error[32m 0[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() error handling[2m > [22mreturns empty fields for non-object schema[32m 0[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() with PlanArtifact[2m > [22mincludes ArtifactBase fields[32m 0[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() with PlanArtifact[2m > [22martifactType discriminator is literal plan[32m 0[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() with PlanArtifact[2m > [22mrepresentative nested field: hypotheses[].statement[32m 0[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() with PlanArtifact[2m > [22mrepresentative constraint: artifactId has uuid[32m 0[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() with CritiqueArtifact[2m > [22mincludes ArtifactBase fields[32m 0[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() with CritiqueArtifact[2m > [22martifactType discriminator is literal critique[32m 0[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() with CritiqueArtifact[2m > [22mrepresentative nested field: target.artifactId (via shared ArtifactRef)[32m 0[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() with CritiqueArtifact[2m > [22mrepresentative constraint: findings is array with min items[32m 0[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() with DecisionArtifact[2m > [22mincludes ArtifactBase fields[32m 0[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() with DecisionArtifact[2m > [22martifactType discriminator is literal decision[32m 0[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() with DecisionArtifact[2m > [22mrepresentative nested field: considered[].artifactId (via shared ArtifactRef)[32m 0[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() with DecisionArtifact[2m > [22mrepresentative constraint: considered is array with min items[32m 0[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() with PatchArtifact[2m > [22mincludes ArtifactBase fields[32m 0[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() with PatchArtifact[2m > [22martifactType discriminator is literal patch[32m 0[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() with PatchArtifact[2m > [22mrepresentative nested field: targetFiles[].path[32m 0[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() with PatchArtifact[2m > [22mrepresentative constraint: targetFiles has max items[32m 0[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() cross-cutting[2m > [22mall artifact schemas include artifactId and sessionId[32m 1[2mms[22m[39m
+ [32m✓[39m src/describe-schema.test.ts[2m > [22mdescribeSchema() cross-cutting[2m > [22mall artifact schemas have distinct artifactType discriminators[32m 1[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m49 passed[39m[22m[90m (49)[39m
+[2m   Start at [22m 15:33:09
+[2m   Duration [22m 252ms[2m (transform 130ms, setup 0ms, import 201ms, tests 19ms, environment 0ms)[22m
+

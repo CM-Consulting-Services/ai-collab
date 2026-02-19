@@ -1,5 +1,13 @@
 import * as vscode from 'vscode';
 
+// Export new command registrations
+export { registerCreateSessionCommand } from './create-session.js';
+export { registerRefreshSessionsCommand } from './refresh-sessions.js';
+export { registerStartOrchestrationCommand } from './start-orchestration.js';
+export { artifactQuickOpen } from './artifact-quick-open.js';
+export { registerStartVerificationRunCommand } from './start-verification-run.js';
+export { registerCreateDecisionUpdateFromRunCommand } from './create-decision-update-from-run.js';
+
 /**
  * Command definition for table-driven registration
  */

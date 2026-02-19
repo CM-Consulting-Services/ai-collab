@@ -1,0 +1,37 @@
+Redaction Proof - No Sensitive Data in Logs
+
+Test: ORC-LOG-REDACT-1 (from utils/redaction.test.ts)
+
+Test verifies:
+1. Problem description NOT logged (only byte count)
+2. File contents NOT logged (only total bytes)
+3. Multi-byte characters counted correctly
+4. Non-sensitive metadata IS included
+
+Test cases:
+✓ should redact problem description and return byte count
+✓ should redact file contents and return byte count
+✓ should include non-sensitive metadata
+✓ should handle request without workspace context
+✓ should handle request without idempotency key
+✓ should calculate bytes correctly for multi-byte characters
+
+Redaction implementation (apps/extension/src/utils/redaction.ts):
+- Returns problemDescriptionBytes (number) - NOT actual text
+- Returns totalFileBytes (number) - NOT actual content
+- Uses Buffer.byteLength() for accurate byte counting
+- Includes safe metadata: sessionId, fileCount, modelConfig, providersCount
+
+Usage in form view (line 196):
+const redacted = redactForLogging(request);
+this.outputChannel.appendLine(
+  `[OrchestrationForm] Submitting orchestration: ${JSON.stringify(redacted, null, 2)}`
+);
+
+Test output verification:
+- JSON.stringify(redacted) does NOT contain 'secret data'
+- JSON.stringify(redacted) does NOT contain 'file content'
+- JSON.stringify(redacted) DOES contain 'problemDescriptionBytes'
+- JSON.stringify(redacted) DOES contain 'totalFileBytes'
+
+PASS: Redaction function works correctly - no sensitive data in logs

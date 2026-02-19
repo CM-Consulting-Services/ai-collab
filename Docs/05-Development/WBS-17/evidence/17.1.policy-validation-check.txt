@@ -1,0 +1,135 @@
+WBS 17.1.x — Command Policy and Input Validation
+Evidence Artifact: 17.1.policy-validation-check.txt
+Generated: 2026-02-19
+
+================================================================================
+1. PROTOCOL TYPECHECK (npm -w @ai-collab/protocol run typecheck)
+================================================================================
+
+> @ai-collab/protocol@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+Exit code: 0 (clean — no errors)
+
+================================================================================
+2. SERVICE TESTS — NEW FILES ONLY
+   npm -w @ai-collab/service run test -- verification-policy verification-request-validator
+================================================================================
+
+> @ai-collab/service@1.0.0 test
+> vitest run verification-policy verification-request-validator
+
+ RUN  v4.0.18 /home/casey/projects/ai-collab/apps/service
+
+ ✓ src/service/verification-policy.test.ts (35 tests) 6ms
+ ✓ src/service/verification-request-validator.test.ts (26 tests) 11ms
+
+ Test Files  2 passed (2)
+       Tests  61 passed (61)
+    Start at  09:54:18
+    Duration  195ms (transform 115ms, setup 0ms, import 148ms, tests 17ms, environment 0ms)
+
+Exit code: 0 (all 61 tests pass)
+
+================================================================================
+3. VALIDATION OWNERSHIP MATRIX
+================================================================================
+
+| Rule ID | Rule Description                             | Owner Layer      | Implemented In                    | Test Coverage Reference                    |
+|---------|----------------------------------------------|------------------|-----------------------------------|--------------------------------------------|
+| VR-1    | VerificationRunRequest schema validation     | Route (HTTP      | verification-runs.ts route handler| verification-runs.test.ts                  |
+|         | (shape, required fields, bounds)             | boundary)        |                                   |                                            |
+| VR-2    | Allowlist policy evaluation                  | Service/Domain   | verification-policy.ts            | verification-policy.test.ts                |
+|         | (command permitted?)                         |                  |                                   |                                            |
+| VR-3    | decisionArtifactId UUID format               | Route (Zod       | VerificationRunRequest schema     | orchestration.test.ts                      |
+|         |                                              | schema)          | in orchestration.ts               |                                            |
+| VR-4    | commands array bounds (1–10 items)           | Route (Zod       | VerificationRunRequest schema     | orchestration.test.ts                      |
+|         |                                              | schema)          | in orchestration.ts               |                                            |
+| VR-5    | timeoutMs bounds (1000–300000)               | Route (Zod       | VerificationRunRequest schema     | orchestration.test.ts                      |
+|         |                                              | schema)          | in orchestration.ts               |                                            |
+| VR-6    | Command canonicalization before policy check | Service/Domain   | verification-request-validator.ts | verification-request-validator.test.ts     |
+
+================================================================================
+4. DENIAL-PATH RUNRESULT PERSISTENCE — CHECKLIST CONFIRMATION
+================================================================================
+
+[PASS] Test: "persists exactly one RunResult on denial (ADR-002 §5 Rule 5)"
+       File: src/service/verification-request-validator.test.ts
+       Assertion: savedResults has length 1 after a denied request
+       Result: PASSING
+
+[PASS] Test: "denial RunResult has state: failure"
+       File: src/service/verification-request-validator.test.ts
+       Assertion: savedResults[0].state === 'failure'
+       Result: PASSING
+
+[PASS] Test: "denial RunResult has errorCode: POLICY_DENIED"
+       File: src/service/verification-request-validator.test.ts
+       Assertion: savedResults[0].errorCode === 'POLICY_DENIED'
+       Result: PASSING
+
+[PASS] Test: "denial RunResult contains the commands from the request"
+       File: src/service/verification-request-validator.test.ts
+       Assertion: savedResults[0].commands === ['cargo build']
+       Result: PASSING
+
+[PASS] Test: "denial RunResult has startedAt timestamp"
+       File: src/service/verification-request-validator.test.ts
+       Assertion: savedResults[0].startedAt is set
+       Result: PASSING
+
+[PASS] Test: "denial RunResult has completedAt timestamp"
+       File: src/service/verification-request-validator.test.ts
+       Assertion: savedResults[0].completedAt is defined and is a string
+       Result: PASSING
+
+[PASS] Test: "RunResult is persisted before the error is returned to the caller"
+       File: src/service/verification-request-validator.test.ts
+       Assertion: persistOrder contains 'persisted' when result.ok is false
+       Result: PASSING
+
+[PASS] Test: "repo.save is called exactly once on denial"
+       File: src/service/verification-request-validator.test.ts
+       Assertion: saveSpy.toHaveBeenCalledTimes(1)
+       Result: PASSING
+
+[PASS] Test: "repo.save is never called when request is permitted"
+       File: src/service/verification-request-validator.test.ts
+       Assertion: saveSpy not called on successful validation
+       Result: PASSING
+
+ADR-002 §5 Rule 5 compliance: CONFIRMED
+Policy-denied run requests produce exactly one persisted RunResult with:
+  - state: 'failure'
+  - errorCode: 'POLICY_DENIED'
+  - commands: from the original request
+  - startedAt: timestamp at validator entry
+  - completedAt: timestamp at denial time
+
+================================================================================
+5. GATE STATUS
+================================================================================
+
+G-1: POLICY_DENIED, EVIDENCE_WRITE_ERROR, RUN_NOT_FOUND in ErrorCode enum — COMPLETE
+G-2: HTTP 403 mapped for POLICY_DENIED in ERROR_CODE_TO_STATUS (routes/shared.ts) — COMPLETE
+     Also added: EXECUTION_FAILED→500, EVIDENCE_WRITE_ERROR→500, RUN_NOT_FOUND→404
+G-3: RunResult.outputs[].truncated field present — COMPLETE (pre-existing)
+G-4: RunState 'timeout' canonical value confirmed — COMPLETE (pre-existing)
+G-5: denied runs use state:'failure' + errorCode:'POLICY_DENIED' — COMPLETE (pre-existing)
+
+================================================================================
+6. FILES CREATED / MODIFIED IN THIS WBS
+================================================================================
+
+CREATED:
+  apps/service/src/service/verification-policy.ts
+  apps/service/src/service/verification-policy.test.ts
+  apps/service/src/service/verification-request-validator.ts
+  apps/service/src/service/verification-request-validator.test.ts
+  Docs/05-Development/WBS-17/evidence/17.1.policy-validation-check.txt (this file)
+
+MODIFIED:
+  apps/service/src/routes/shared.ts       — added POLICY_DENIED:403, EXECUTION_FAILED:500, EVIDENCE_WRITE_ERROR:500, RUN_NOT_FOUND:404
+  apps/service/src/routes/error-mapping.ts — added same 4 entries to satisfy Record<ErrorCode, number>
+  apps/service/src/service/index.ts       — exported AllowlistEntry, AllowlistPolicy, PolicyResult, evaluatePolicy,
+                                            RunResultRepository, ValidatedRunRequest, ValidatorOptions, validateRunRequest

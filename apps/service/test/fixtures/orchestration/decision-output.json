@@ -1,0 +1,26 @@
+{
+  "artifactId": "550e8400-e29b-41d4-a716-446655440003",
+  "artifactType": "decision",
+  "sessionId": "session-1",
+  "version": 1,
+  "createdAt": "2024-01-01T00:02:00.000Z",
+  "model": {
+    "vendor": "anthropic",
+    "name": "claude-sonnet-4",
+    "version": "20250101"
+  },
+  "tags": [],
+  "decision": "Proceed with orchestration integration implementation as planned, adding concurrent flow test as identified by critique.",
+  "rationale": "The plan is sound and comprehensive. The critique identified a valid gap (concurrent flow testing) that should be addressed. The other findings are minor and do not block implementation. The hypothesis falsification approach provides strong confidence in test design. Adding concurrent flow testing strengthens the test suite without requiring significant rework of the core plan.",
+  "considered": [
+    {
+      "artifactId": "550e8400-e29b-41d4-a716-446655440001",
+      "version": 1
+    },
+    {
+      "artifactId": "550e8400-e29b-41d4-a716-446655440002",
+      "version": 1
+    }
+  ],
+  "closesSession": false
+}

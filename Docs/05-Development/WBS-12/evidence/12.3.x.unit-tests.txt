@@ -1,0 +1,16 @@
+
+> ai-collab-vscode@0.1.0 test
+> vitest run src/test/unit/shared/session-ui.test.ts src/test/unit/services/notification-service.test.ts
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v1.6.1 /home/casey/projects/ai-collab/apps/extension
+
+ ✓ src/test/unit/shared/session-ui.test.ts  (22 tests) 10ms
+ ✓ src/test/unit/services/notification-service.test.ts  (8 tests) 17ms
+
+ Test Files  2 passed (2)
+      Tests  30 passed (30)
+   Start at  18:12:29
+   Duration  908ms (transform 243ms, setup 77ms, collect 216ms, tests 27ms, environment 1ms, prepare 423ms)
+

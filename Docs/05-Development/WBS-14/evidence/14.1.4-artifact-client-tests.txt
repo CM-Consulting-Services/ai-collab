@@ -1,0 +1,27 @@
+WBS 14.1.4: Version Navigation — Artifact Client Tests Evidence
+Date: 2026-02-19
+
+Command: npm run test -w ai-collab-vscode -- artifact-client
+
+> ai-collab-vscode@0.1.0 test
+> vitest run artifact-client
+
+ RUN  v1.6.1 /home/casey/projects/ai-collab/apps/extension
+
+ ✓ src/api/artifact-client.test.ts  (14 tests) 45ms
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  04:12:49
+   Duration  1.60s
+
+Tests for getArtifactVersion (WBS 14.1.4):
+  - 14.1.3-url-path: calls correct URL path /artifacts/<id>/versions/<version>
+  - 14.1.3-empty-id: validation error for empty artifactId, no fetch
+  - 14.1.3-version-zero: validation error for version=0, no fetch
+  - 14.1.3-version-negative: validation error for negative version, no fetch
+  - 14.1.3-not-found: handles NOT_FOUND for non-existent version
+
+Validation helpers (from validation.ts, tested in validation.test.ts):
+  - validateVersion type predicate: 22 tests covering valid/invalid cases
+  - validateVersionInput helper: tested with zero, negative, float inputs

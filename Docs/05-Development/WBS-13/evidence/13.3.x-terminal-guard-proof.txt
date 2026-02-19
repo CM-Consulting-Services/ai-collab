@@ -1,0 +1,96 @@
+WBS 13.3.x Terminal State Guard - Idempotent Done Handling Proof
+==================================================================
+
+UF-13.3-10: Duplicate done-event handling risk - FIXED
+
+Terminal state guard prevents duplicate state transitions in both CompletionView and PartialView.
+
+Evidence from orchestration-completion-view.ts:
+================================================
+
+Line 38: Documentation: "isTerminal prevents duplicate done-event handling"
+Line 44: private isTerminal = false;
+Line 55: Documentation: "UF-13.3-10: Idempotent -- guarded by isTerminal"
+Line 63: if (this.isTerminal) {
+Line 64-67: Log duplicate call and return early
+Line 69: this.isTerminal = true;
+
+Full implementation pattern (orchestration-completion-view.ts):
+================================================================
+
+async show(response: OrchestrationResponseType): Promise<void> {
+  // UF-13.3-10: Terminal state guard
+  if (this.isTerminal) {
+    this.outputChannel.appendLine(
+      `[CompletionView] Duplicate show() call ignored (already terminal) for flow: ${response.flowId}`
+    );
+    return;
+  }
+  this.isTerminal = true;
+
+  // ... rest of implementation
+}
+
+Evidence from orchestration-partial-view.ts:
+=============================================
+
+Line 38: Documentation: "isTerminal prevents duplicate done-event handling"
+Line 44: private isTerminal = false;
+Line 55: Documentation: "UF-13.3-10: Idempotent -- guarded by isTerminal"
+Line 63: if (this.isTerminal) {
+Line 64-67: Log duplicate call and return early
+Line 69: this.isTerminal = true;
+
+Full implementation pattern (orchestration-partial-view.ts):
+=============================================================
+
+async show(response: OrchestrationResponseType): Promise<void> {
+  // UF-13.3-10: Terminal state guard
+  if (this.isTerminal) {
+    this.outputChannel.appendLine(
+      `[PartialView] Duplicate show() call ignored (already terminal) for flow: ${response.flowId}`
+    );
+    return;
+  }
+  this.isTerminal = true;
+
+  // ... rest of implementation
+}
+
+Idempotency Guarantees:
+========================
+
+1. First call:
+   - isTerminal is false
+   - Guard check passes
+   - State transition proceeds
+   - isTerminal set to true
+   - Webview created/updated
+
+2. Subsequent calls:
+   - isTerminal is true
+   - Guard check fails
+   - Early return with log
+   - No state changes
+   - No duplicate webview creation
+
+Benefits:
+=========
+
+✓ Prevents race conditions from multiple done events
+✓ Prevents webview duplication
+✓ Prevents state corruption
+✓ Diagnostic logging for troubleshooting
+✓ Clean terminal state semantics
+
+State Transition Flow:
+=======================
+
+Progress View → First done event → show() called → isTerminal=false → Proceed
+                                                                    → isTerminal=true
+                                                                    → Create webview
+
+              → Second done event → show() called → isTerminal=true → Early return
+                                                                     → Log duplicate
+
+CONCLUSION: Terminal state guard successfully prevents duplicate done-event handling.

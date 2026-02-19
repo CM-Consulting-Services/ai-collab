@@ -1,0 +1,278 @@
+/* Session Detail View Styles */
+/* Uses VS Code CSS variables for theme compatibility */
+
+body {
+  padding: 0;
+  margin: 0;
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+  color: var(--vscode-foreground);
+  background-color: var(--vscode-editor-background);
+}
+
+.session-detail {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header */
+.session-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--vscode-panel-border);
+}
+
+.session-header h1 {
+  margin: 0;
+  font-size: 1.5em;
+  font-weight: normal;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.session-header code {
+  font-family: var(--vscode-editor-font-family);
+  background: var(--vscode-textCodeBlock-background);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.session-state {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.9em;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.session-state-open {
+  background: var(--vscode-testing-iconPassed);
+  color: var(--vscode-editor-background);
+}
+
+.session-state-closed {
+  background: var(--vscode-testing-iconQueued);
+  color: var(--vscode-editor-background);
+}
+
+/* Metadata */
+.session-metadata {
+  margin-bottom: 20px;
+  padding: 15px;
+  background: var(--vscode-editor-inactiveSelectionBackground);
+  border-radius: 4px;
+}
+
+.metadata-item {
+  margin-bottom: 8px;
+}
+
+.metadata-item:last-child {
+  margin-bottom: 0;
+}
+
+.metadata-details {
+  margin-top: 10px;
+}
+
+.metadata-details summary {
+  cursor: pointer;
+  font-weight: 500;
+  user-select: none;
+}
+
+.metadata-details summary:hover {
+  color: var(--vscode-textLink-foreground);
+}
+
+.metadata-json {
+  margin-top: 10px;
+  padding: 10px;
+  background: var(--vscode-textCodeBlock-background);
+  border-radius: 3px;
+  overflow-x: auto;
+  font-family: var(--vscode-editor-font-family);
+  font-size: 0.9em;
+}
+
+/* Actions */
+.session-actions {
+  margin-bottom: 30px;
+  display: flex;
+  gap: 10px;
+}
+
+.action-btn {
+  padding: 8px 16px;
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  border: none;
+  cursor: pointer;
+  border-radius: 2px;
+  font-size: 0.9em;
+}
+
+.action-btn:hover {
+  background: var(--vscode-button-hoverBackground);
+}
+
+.action-btn:active {
+  opacity: 0.8;
+}
+
+/* Artifact List */
+.artifact-list {
+  margin-bottom: 30px;
+}
+
+.artifact-list h2 {
+  font-size: 1.2em;
+  font-weight: 500;
+  margin-bottom: 15px;
+  color: var(--vscode-foreground);
+}
+
+.warning {
+  padding: 10px;
+  margin-bottom: 15px;
+  background: var(--vscode-inputValidation-warningBackground);
+  border: 1px solid var(--vscode-inputValidation-warningBorder);
+  border-radius: 4px;
+  color: var(--vscode-inputValidation-warningForeground);
+}
+
+.empty-state {
+  padding: 40px;
+  text-align: center;
+  color: var(--vscode-descriptionForeground);
+  font-size: 1.1em;
+}
+
+.artifact-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+.artifact-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--vscode-editor-inactiveSelectionBackground);
+  border: 1px solid var(--vscode-panel-border);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.artifact-card:hover {
+  background: var(--vscode-list-hoverBackground);
+  border-color: var(--vscode-focusBorder);
+}
+
+.artifact-card:active {
+  transform: scale(0.98);
+}
+
+.artifact-icon {
+  font-size: 2em;
+  line-height: 1;
+}
+
+.artifact-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.artifact-type {
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.artifact-id {
+  margin-bottom: 4px;
+}
+
+.artifact-id code {
+  font-family: var(--vscode-editor-font-family);
+  font-size: 0.85em;
+  color: var(--vscode-descriptionForeground);
+}
+
+.artifact-timestamp {
+  font-size: 0.85em;
+  color: var(--vscode-descriptionForeground);
+}
+
+/* Timeline */
+.timeline {
+  margin-bottom: 30px;
+}
+
+.timeline h2 {
+  font-size: 1.2em;
+  font-weight: 500;
+  margin-bottom: 15px;
+  color: var(--vscode-foreground);
+}
+
+.timeline-track {
+  position: relative;
+  padding-left: 30px;
+}
+
+.timeline-track::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--vscode-panel-border);
+}
+
+.timeline-event {
+  position: relative;
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.timeline-event:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-icon {
+  position: absolute;
+  left: -22px;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--vscode-editor-background);
+  border: 2px solid var(--vscode-panel-border);
+  border-radius: 50%;
+  font-size: 1em;
+}
+
+.timeline-content {
+  flex: 1;
+  padding: 8px 0;
+}
+
+.timeline-description {
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.timeline-timestamp {
+  font-size: 0.85em;
+  color: var(--vscode-descriptionForeground);
+}

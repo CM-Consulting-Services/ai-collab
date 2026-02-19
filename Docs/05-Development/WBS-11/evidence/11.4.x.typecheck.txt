@@ -2,11 +2,3 @@
 > ai-collab-vscode@0.1.0 typecheck
 > tsc --noEmit
 
-src/api/health-check.ts(18,14): error TS2554: Expected 2-3 arguments, but got 1.
-npm error Lifecycle script `typecheck` failed with error:
-npm error code 2
-npm error path /home/casey/projects/ai-collab/apps/extension
-npm error workspace ai-collab-vscode@0.1.0
-npm error location /home/casey/projects/ai-collab/apps/extension
-npm error command failed
-npm error command sh -c tsc --noEmit

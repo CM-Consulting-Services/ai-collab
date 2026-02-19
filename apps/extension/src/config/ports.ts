@@ -11,6 +11,15 @@ export interface ConfigReader {
   getString(key: string, defaultValue: string): string;
   getNumber(key: string, defaultValue: number): number;
   getBoolean(key: string, defaultValue: boolean): boolean;
+
+  /**
+   * Get object configuration value.
+   * Returns deep copy to prevent mutation of config state.
+   * @param key Configuration key
+   * @param defaultValue Default value if key not found
+   * @returns Configuration object value
+   */
+  getObject<T>(key: string, defaultValue: T): T;
 }
 
 /**

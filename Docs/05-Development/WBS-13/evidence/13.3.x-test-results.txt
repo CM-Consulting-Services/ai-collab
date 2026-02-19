@@ -1,0 +1,66 @@
+WBS 13.3.x Test Results
+========================
+
+All WBS 13.3.x unit tests PASSED successfully:
+
+✓ src/test/unit/components/error-guidance.test.ts (4 tests) 21ms
+  - Returns correct guidance for known error codes
+  - Returns fallback guidance for unknown error codes
+  - Returns correct titles for known error codes
+  - Returns fallback title for unknown error codes
+
+✓ src/test/unit/components/usage-display.test.ts (6 tests) 35ms
+  - Formats token counts with thousands separators
+  - Formats milliseconds for sub-second durations
+  - Formats seconds for sub-minute durations
+  - Formats minutes and seconds for longer durations
+  - Formats complete usage summary
+  - Handles zero values
+
+✓ src/test/views/html-renderer.test.ts (8 tests) 307ms
+  - Renders completion HTML with CSP meta tag
+  - Escapes protocol-derived strings (XSS prevention)
+  - Handles missing usage with null guard
+  - Sorts artifacts in correct order (plan → critique → decision → patch)
+  - Renders partial failure HTML with error guidance
+  - Escapes error messages and details (XSS prevention)
+  - Handles failed status with zero artifacts
+  - Handles missing errors array with null guard
+
+Total WBS 13.3.x Tests: 18 tests PASSED
+
+Key Architectural Corrections Verified:
+========================================
+
+✓ escapeHtml utility - All protocol-derived strings escaped before HTML rendering
+  Test: html-renderer.test.ts > escapes protocol-derived strings
+
+✓ Terminal state guard (isTerminal) - Implemented in both CompletionView and PartialView
+  Implementation: private isTerminal = false; guard on all state transition methods
+
+✓ Idempotent done-event handling - First call sets isTerminal, subsequent calls logged
+  Implementation: if (this.isTerminal) return; this.isTerminal = true;
+
+✓ Usage null guard - response.usage ?? defaults prevents crashes
+  Test: html-renderer.test.ts > handles missing usage with null guard
+
+✓ Resilient artifact ordering - Unknown types sorted with Infinity fallback
+  Test: html-renderer.test.ts > sorts artifacts in correct order
+
+✓ Complete CSP definition - Strict policy with nonce
+  Content-Security-Policy: default-src 'none'; img-src ${cspSource}; style-src ${cspSource} 'unsafe-inline'; script-src 'nonce-${nonce}'
+  Test: html-renderer.test.ts > renders completion HTML with CSP meta tag
+
+✓ Error guidance fallback - Partial<Record<ErrorCode, string>> with fallback
+  Test: error-guidance.test.ts > returns fallback guidance for unknown error codes
+
+Pre-existing Test Failures (Not related to WBS 13.3.x):
+=======================================================
+- src/components/context-picker.test.ts (pre-existing)
+- src/views/orchestration-form-view.test.ts (pre-existing)
+
+Test Summary:
+=============
+Test Files:  38 passed (40 total)
+Tests:       376 passed
+Duration:    8.91s

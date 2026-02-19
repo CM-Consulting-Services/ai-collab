@@ -1,0 +1,12 @@
+
+> ai-collab@1.0.0 typecheck
+> npm -ws run typecheck
+
+
+> @ai-collab/service@1.0.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> @ai-collab/protocol@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+

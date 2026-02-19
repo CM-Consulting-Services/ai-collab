@@ -1,0 +1,30 @@
+
+> @ai-collab/service@1.0.0 test
+> vitest run
+
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/home/casey/projects/ai-collab/apps/service[39m
+
+ [32m✓[39m src/routes/shared.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/repository/session-repository.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m src/service/version-service.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 49[2mms[22m[39m
+ [32m✓[39m src/repository/artifact-repository.test.ts [2m([22m[2m35 tests[22m[2m)[22m[32m 92[2mms[22m[39m
+ [32m✓[39m src/service/reference-service.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m src/service/artifact-service.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m src/repository/durability.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 325[2mms[22m[39m
+ [32m✓[39m src/repository/file-session-repository.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 499[2mms[22m[39m
+ [32m✓[39m src/service/plan-service.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 127[2mms[22m[39m
+ [32m✓[39m src/service/session-service.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 130[2mms[22m[39m
+ [32m✓[39m src/service/critique-service.test.ts [2m([22m[2m27 tests[22m[2m)[22m[32m 156[2mms[22m[39m
+ [32m✓[39m src/service/decision-service.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 171[2mms[22m[39m
+ [32m✓[39m src/repository/file-artifact-repository.test.ts [2m([22m[2m48 tests[22m[2m)[22m[33m 824[2mms[22m[39m
+ [32m✓[39m src/routes/health.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 225[2mms[22m[39m
+ [32m✓[39m src/routes/sessions.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 487[2mms[22m[39m
+ [32m✓[39m src/repository/repo-swap.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 545[2mms[22m[39m
+ [32m✓[39m src/routes/artifacts.test.ts [2m([22m[2m46 tests[22m[2m)[22m[33m 930[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m17 passed[39m[22m[90m (17)[39m
+[2m      Tests [22m [1m[32m363 passed[39m[22m[90m (363)[39m
+[2m   Start at [22m 06:09:46
+[2m   Duration [22m 2.95s[2m (transform 8.75s, setup 0ms, import 14.39s, tests 4.66s, environment 14ms)[22m
+

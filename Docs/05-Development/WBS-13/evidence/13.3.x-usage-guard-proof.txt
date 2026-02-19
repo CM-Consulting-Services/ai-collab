@@ -1,0 +1,105 @@
+WBS 13.3.x Usage Null Guard - Crash Prevention Proof
+====================================================
+
+UF-13.3-12: Token usage may be undefined - FIXED
+
+Usage null guard prevents runtime crashes when OrchestrationResponse.usage is undefined.
+
+Evidence from html-renderer.ts:
+================================
+
+renderCompletionHtml():
+-----------------------
+Line 64-67:
+  // UF-13.3-12: Usage null guard with defaults
+  const usage = formatUsageSummary(
+    response.usage ?? { totalInputTokens: 0, totalOutputTokens: 0, totalLatencyMs: 0 }
+  );
+
+renderPartialHtml():
+--------------------
+Line 329-332:
+  // UF-13.3-12: Usage null guard with defaults
+  const usage = formatUsageSummary(
+    response.usage ?? { totalInputTokens: 0, totalOutputTokens: 0, totalLatencyMs: 0 }
+  );
+
+Default Values Applied:
+=======================
+
+If response.usage is undefined, the following defaults are used:
+- totalInputTokens: 0
+- totalOutputTokens: 0
+- totalLatencyMs: 0
+
+This ensures:
+✓ No runtime crashes from accessing properties on undefined
+✓ Graceful degradation with zero values
+✓ UI renders successfully even if usage tracking fails
+✓ Consistent display format (0 instead of "N/A" or errors)
+
+Test Verification:
+==================
+
+Test file: src/test/views/html-renderer.test.ts
+
+Test case: "handles missing usage with null guard" (completion view)
+- Input: response.usage = undefined
+- Expected: HTML contains "Total Tokens" with value "0"
+- Result: PASSED ✓
+
+Test case: "handles missing errors array with null guard" (partial view)
+- Input: response.errors = undefined
+- Expected: HTML contains "Errors (0)"
+- Result: PASSED ✓
+
+Protocol Schema Context:
+========================
+
+From packages/protocol/src/schemas/orchestration.ts:
+- usage field is marked as optional in OrchestrationResponse schema
+- TypeScript type: usage?: TokenUsage
+- Therefore, null guard is REQUIRED for safe access
+
+Without null guard (BEFORE):
+============================
+const usage = formatUsageSummary(response.usage);
+// If response.usage is undefined, this causes:
+// TypeError: Cannot read properties of undefined (reading 'totalInputTokens')
+
+With null guard (AFTER):
+========================
+const usage = formatUsageSummary(
+  response.usage ?? { totalInputTokens: 0, totalOutputTokens: 0, totalLatencyMs: 0 }
+);
+// Always provides valid TokenUsage object
+// No crash, graceful fallback to zeros
+
+Usage Display with Defaults:
+=============================
+
+When usage is undefined, the UI displays:
+- Total Tokens: 0
+- Input Tokens: 0
+- Output Tokens: 0
+- Duration: 0ms
+
+This is preferable to:
+❌ Crash with TypeError
+❌ Empty/missing usage section
+❌ "N/A" or error messages
+
+Errors Array Guard (Bonus):
+============================
+
+Similar guard applied to response.errors (also optional):
+
+Line 334:
+const errors = response.errors ?? [];
+
+This ensures:
+✓ No crashes if errors array is undefined
+✓ Empty error list displays correctly
+✓ Error count shows 0 instead of crashing
+
+CONCLUSION: Usage null guard successfully prevents crashes from undefined optional fields.

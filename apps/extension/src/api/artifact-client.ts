@@ -2,7 +2,7 @@ import type { Artifact } from '@ai-collab/protocol';
 import { Artifact as ArtifactSchema } from '@ai-collab/protocol';
 import { HttpClient } from './http-client.js';
 import type { ApiResult } from './errors.js';
-import { validateArtifactId, validateSessionId } from './validation.js';
+import { validateArtifactId, validateSessionId, validateVersionInput } from './validation.js';
 import { z } from 'zod';
 
 /**
@@ -25,6 +25,24 @@ export class ArtifactClient {
       return validationError;
     }
     return this.http.get(`/artifacts/${artifactId}`, ArtifactSchema);
+  }
+
+  /**
+   * Retrieves a specific version of an artifact by ID and version number.
+   * @param artifactId - The ID of the artifact to retrieve
+   * @param version - The version number (positive integer)
+   * @returns ApiResult with the artifact data
+   */
+  async getArtifactVersion(artifactId: string, version: number): Promise<ApiResult<Artifact>> {
+    const artifactValidation = validateArtifactId(artifactId);
+    if (artifactValidation) {
+      return artifactValidation;
+    }
+    const versionValidation = validateVersionInput(version);
+    if (versionValidation) {
+      return versionValidation;
+    }
+    return this.http.get(`/artifacts/${artifactId}/versions/${version}`, ArtifactSchema);
   }
 
   /**

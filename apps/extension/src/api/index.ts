@@ -31,6 +31,7 @@ export {
 export { SessionClient } from './session-client.js';
 export { ArtifactClient } from './artifact-client.js';
 export { OrchestrationClient } from './orchestration-client.js';
+export { VerificationRunClient } from './verification-run-client.js';
 
 // Health check
 export type { HealthStatus } from './health-check.js';

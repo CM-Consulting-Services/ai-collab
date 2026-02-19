@@ -1,17 +1,22 @@
 import type {
   OrchestrationRequestType,
   OrchestrationResponseType,
-  OrchestrationStreamEventType
+  OrchestrationStreamEventType,
+  OrchestrationFlowSummaryType,
+  OrchestrationFlowDetailType
 } from '@ai-collab/protocol';
 import {
   OrchestrationRequest,
   OrchestrationResponse,
-  OrchestrationStreamEvent
+  OrchestrationStreamEvent,
+  OrchestrationFlowSummary,
+  OrchestrationFlowDetail
 } from '@ai-collab/protocol';
 import { HttpClient } from './http-client.js';
 import type { ApiResult } from './errors.js';
 import { createApiError } from './errors.js';
-import { validateSessionId } from './validation.js';
+import { validateSessionId, validateFlowId } from './validation.js';
+import { z } from 'zod';
 
 /**
  * Orchestration client with Node-compatible SSE support (UF-1).
@@ -24,14 +29,16 @@ export class OrchestrationClient {
    * Starts orchestration with SSE stream.
    * UF-1: Node-compatible streaming using async iteration over fetch ReadableStream.
    * @param request - Orchestration request
+   * @param options - Optional parameters including abort signal
    * @yields OrchestrationStreamEvent objects
    */
   async *startOrchestrationSSE(
-    request: OrchestrationRequestType
+    request: OrchestrationRequestType,
+    options?: { signal?: AbortSignal }
   ): AsyncIterable<OrchestrationStreamEventType> {
     // Validate request
     const validationError = validateSessionId(request.sessionId);
-    if (validationError) {
+    if (validationError && !validationError.ok) {
       yield {
         kind: 'error',
         seq: 0,
@@ -74,6 +81,7 @@ export class OrchestrationClient {
           'Accept': 'text/event-stream',
         },
         body: JSON.stringify(request),
+        signal: options?.signal,
       });
 
       if (!response.ok) {
@@ -115,6 +123,11 @@ export class OrchestrationClient {
         while (true) {
           const { done, value } = await reader.read();
           if (done) break;
+
+          // Check if aborted
+          if (options?.signal?.aborted) {
+            break;
+          }
 
           // Decode chunk and add to buffer
           buffer += decoder.decode(value, { stream: true });
@@ -194,6 +207,45 @@ export class OrchestrationClient {
     }
 
     return this.http.post('/orchestrate/sync', request, OrchestrationResponse);
+  }
+
+  /**
+   * WBS 13.4.x: Lists all flows for a session.
+   * Used by flow history UI.
+   * @param sessionId - Session to query
+   * @returns ApiResult with array of flow summaries
+   */
+  async listFlows(
+    sessionId: string
+  ): Promise<ApiResult<OrchestrationFlowSummaryType[]>> {
+    // Validate session ID
+    const validationError = validateSessionId(sessionId);
+    if (validationError) {
+      return validationError;
+    }
+
+    return this.http.get(
+      `/sessions/${sessionId}/flows`,
+      z.array(OrchestrationFlowSummary)
+    );
+  }
+
+  /**
+   * WBS 13.4.x: Gets detailed flow information including original request.
+   * Used by re-orchestration feature.
+   * @param flowId - Flow to query
+   * @returns ApiResult with flow detail
+   */
+  async getFlow(
+    flowId: string
+  ): Promise<ApiResult<OrchestrationFlowDetailType>> {
+    // Validate flow ID
+    const validationError = validateFlowId(flowId);
+    if (validationError) {
+      return validationError;
+    }
+
+    return this.http.get(`/flows/${flowId}`, OrchestrationFlowDetail);
   }
 
   /**

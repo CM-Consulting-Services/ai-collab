@@ -1,0 +1,1 @@
+PASS: no fs/promises import found

@@ -1,0 +1,76 @@
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/home/casey/projects/ai-collab[39m
+
+ [32m✓[39m apps/service/src/routes/error-mapping.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m apps/service/src/service/decision-service.test.ts [2m([22m[2m43 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m apps/service/src/routes/artifacts.test.ts [2m([22m[2m70 tests[22m[2m)[22m[33m 400[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m138 passed[39m[22m[90m (138)[39m
+[2m   Start at [22m 12:05:20
+[2m   Duration [22m 1.02s[2m (transform 629ms, setup 0ms, import 972ms, tests 445ms, environment 0ms)[22m
+
+
+> @ai-collab/service@1.0.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> @ai-collab/service@1.0.0 test
+> vitest run --reporter=verbose src/service/version-service.test.ts src/service/reference-service.test.ts
+
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/home/casey/projects/ai-collab/apps/service[39m
+
+ [32m✓[39m src/service/reference-service.test.ts[2m > [22mvalidateReferencesInSession[2m > [22mGroup 1: Single reference[2m > [22m1: returns ok for valid reference in same session[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/reference-service.test.ts[2m > [22mvalidateReferencesInSession[2m > [22mGroup 1: Single reference[2m > [22m2: rejects nonexistent artifactId with REFERENCE_INVALID and details[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/reference-service.test.ts[2m > [22mvalidateReferencesInSession[2m > [22mGroup 1: Single reference[2m > [22m3: rejects existing artifactId with wrong version[32m 0[2mms[22m[39m
+ [32m✓[39m src/service/reference-service.test.ts[2m > [22mvalidateReferencesInSession[2m > [22mGroup 1: Single reference[2m > [22m4: rejects cross-session reference with session mismatch details[32m 0[2mms[22m[39m
+ [32m✓[39m src/service/reference-service.test.ts[2m > [22mvalidateReferencesInSession[2m > [22mGroup 1: Single reference[2m > [22m5: nonexistence precedes session check — returns not-found error, not session mismatch[32m 0[2mms[22m[39m
+ [32m✓[39m src/service/reference-service.test.ts[2m > [22mvalidateReferencesInSession[2m > [22mGroup 2: Multiple references — first-failure[2m > [22m6: returns ok when all references are valid in same session[32m 0[2mms[22m[39m
+ [32m✓[39m src/service/reference-service.test.ts[2m > [22mvalidateReferencesInSession[2m > [22mGroup 2: Multiple references — first-failure[2m > [22m7: first-failure — rejects on first missing ref, does not reach second[32m 0[2mms[22m[39m
+ [32m✓[39m src/service/reference-service.test.ts[2m > [22mvalidateReferencesInSession[2m > [22mGroup 2: Multiple references — first-failure[2m > [22m8: first-failure — first ref passes, rejects on second missing ref[32m 0[2mms[22m[39m
+ [32m✓[39m src/service/reference-service.test.ts[2m > [22mvalidateReferencesInSession[2m > [22mGroup 2: Multiple references — first-failure[2m > [22m9: first-failure — first ref passes, rejects second ref cross-session[32m 0[2mms[22m[39m
+ [32m✓[39m src/service/reference-service.test.ts[2m > [22mvalidateReferencesInSession[2m > [22mGroup 3: Edge case[2m > [22m10: returns ok for empty refs array[32m 0[2mms[22m[39m
+ [32m✓[39m src/service/version-service.test.ts[2m > [22mvalidateVersioning[2m > [22mv1 passes when no versions exist[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/version-service.test.ts[2m > [22mvalidateVersioning[2m > [22mv1 fails when v1 already exists[32m 2[2mms[22m[39m
+ [32m✓[39m src/service/version-service.test.ts[2m > [22mvalidateVersioning[2m > [22mv2 fails when v2 already exists[32m 1[2mms[22m[39m
+ [32m✓[39m src/service/version-service.test.ts[2m > [22mvalidateVersioning[2m > [22mv2 superseding v1 passes when v1 exists[32m 0[2mms[22m[39m
+ [32m✓[39m src/service/version-service.test.ts[2m > [22mvalidateVersioning[2m > [22mv2 fails when superseded version does not exist[32m 0[2mms[22m[39m
+ [32m✓[39m src/service/version-service.test.ts[2m > [22mvalidateVersioning[2m > [22mv3 superseding v2 passes for linear chain[32m 0[2mms[22m[39m
+ [32m✓[39m src/service/version-service.test.ts[2m > [22mvalidateVersioning[2m > [22mv3 superseding v1 fails when v2 already supersedes v1 (branching)[32m 0[2mms[22m[39m
+ [32m✓[39m src/service/version-service.test.ts[2m > [22mvalidateVersioning[2m > [22mv3 superseding v1 passes when only v1 exists (gap allowed)[32m 0[2mms[22m[39m
+ [32m✓[39m src/service/version-service.test.ts[2m > [22mvalidateVersioning[2m > [22mfull linear chain v1→v2→v3 validates successfully[32m 0[2mms[22m[39m
+ [32m✓[39m src/service/version-service.test.ts[2m > [22mvalidateVersioning[2m > [22mv1 skips chain checks when supersedesVersion is undefined[32m 0[2mms[22m[39m
+ [32m✓[39m src/service/version-service.test.ts[2m > [22mvalidateVersioning[2m > [22mduplicate check precedes prior version check[32m 0[2mms[22m[39m
+ [32m✓[39m src/service/version-service.test.ts[2m > [22mvalidateVersioning[2m > [22mdifferent artifactId chains do not interfere[32m 0[2mms[22m[39m
+ [32m✓[39m src/service/version-service.test.ts[2m > [22mvalidateVersioning[2m > [22monly returns VERSION_CONFLICT for controlled failures[32m 0[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m23 passed[39m[22m[90m (23)[39m
+[2m   Start at [22m 12:05:33
+[2m   Duration [22m 365ms[2m (transform 203ms, setup 0ms, import 318ms, tests 16ms, environment 0ms)[22m
+
+
+> @ai-collab/protocol@0.1.0 test
+> vitest run
+
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/home/casey/projects/ai-collab/packages/protocol[39m
+
+ [32m✓[39m src/schemas/session.test.ts [2m([22m[2m39 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+ [32m✓[39m src/schemas/decision-update.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m src/schemas/decision.test.ts [2m([22m[2m37 tests[22m[2m)[22m[32m 36[2mms[22m[39m
+ [32m✓[39m src/schemas/critique.test.ts [2m([22m[2m56 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+ [32m✓[39m src/schemas/artifact-base.test.ts [2m([22m[2m41 tests[22m[2m)[22m[32m 35[2mms[22m[39m
+ [32m✓[39m src/schemas/plan.test.ts [2m([22m[2m55 tests[22m[2m)[22m[32m 54[2mms[22m[39m
+ [32m✓[39m src/schemas/common.test.ts [2m([22m[2m171 tests[22m[2m)[22m[32m 100[2mms[22m[39m
+ [32m✓[39m src/schemas/patch.test.ts [2m([22m[2m62 tests[22m[2m)[22m[32m 67[2mms[22m[39m
+ [32m✓[39m src/schemas/orchestration.test.ts [2m([22m[2m101 tests[22m[2m)[22m[32m 72[2mms[22m[39m
+ [32m✓[39m src/schemas/index.test.ts [2m([22m[2m27 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m src/schemas/fail-closed.test.ts [2m([22m[2m37 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2m      Tests [22m [1m[32m640 passed[39m[22m[90m (640)[39m
+[2m   Start at [22m 12:05:37
+[2m   Duration [22m 640ms[2m (transform 1.82s, setup 0ms, import 3.41s, tests 531ms, environment 2ms)[22m
+

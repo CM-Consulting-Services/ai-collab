@@ -1,0 +1,45 @@
+
+> ai-collab@1.0.0 typecheck
+> npm -ws run typecheck
+
+npm warn -ws is not a valid single-hyphen cli flag and will be removed in the future
+
+> ai-collab-vscode@0.1.0 typecheck
+> tsc --noEmit
+
+
+> @ai-collab/service@1.0.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+src/routes/orchestrate-sse.test.ts(163,9): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/routes/orchestrate-sse.test.ts(164,9): error TS2322: Type 'null' is not assignable to type 'string | undefined'.
+src/routes/orchestrate-sse.test.ts(195,9): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/routes/orchestrate-sse.test.ts(196,9): error TS2322: Type 'null' is not assignable to type 'string | undefined'.
+src/routes/orchestrate-sse.test.ts(225,9): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/routes/orchestrate-sse.test.ts(226,9): error TS2322: Type 'null' is not assignable to type 'string | undefined'.
+src/routes/orchestrate-sse.test.ts(308,9): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/routes/orchestrate-sse.test.ts(309,9): error TS2322: Type 'null' is not assignable to type 'string | undefined'.
+src/routes/orchestrate-sse.test.ts(357,9): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/routes/orchestrate-sse.test.ts(358,9): error TS2322: Type 'null' is not assignable to type 'string | undefined'.
+src/routes/orchestrate-sse.test.ts(402,9): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/routes/orchestrate-sse.test.ts(403,9): error TS2322: Type 'null' is not assignable to type 'string | undefined'.
+src/routes/orchestrate-sse.test.ts(482,9): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/routes/orchestrate-sse.test.ts(483,9): error TS2322: Type 'null' is not assignable to type 'string | undefined'.
+src/routes/orchestrate-sse.test.ts(680,9): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/routes/orchestrate-sse.test.ts(681,9): error TS2322: Type 'null' is not assignable to type 'string | undefined'.
+npm error Lifecycle script `typecheck` failed with error:
+npm error code 2
+npm error path /home/casey/projects/ai-collab/apps/service
+npm error workspace @ai-collab/service@1.0.0
+npm error location /home/casey/projects/ai-collab/apps/service
+npm error command failed
+npm error command sh -c tsc -p tsconfig.json --noEmit
+
+
+> @ai-collab/prompts@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> @ai-collab/protocol@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+

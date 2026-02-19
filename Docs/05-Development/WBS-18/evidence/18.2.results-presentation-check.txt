@@ -1,0 +1,20 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v1.6.1 /home/casey/projects/ai-collab/apps/extension
+
+ ✓ src/test/unit/verification-run-state-model.test.ts  (49 tests) 183ms
+ ✓ src/views/verification-run-detail-view.test.ts  (23 tests) 80ms
+ ✓ src/views/verification-run-list-view.test.ts  (20 tests) 96ms
+ ✓ src/api/verification-run-client.test.ts  (17 tests) 113ms
+
+ Test Files  4 passed (4)
+      Tests  109 passed (109)
+   Start at  11:37:22
+   Duration  8.16s (transform 2.22s, setup 1.20s, collect 3.35s, tests 472ms, environment 4ms, prepare 5.85s)
+
+Exit: 0
+
+> ai-collab-vscode@0.1.0 typecheck
+> tsc --noEmit
+
+Typecheck Exit: 0

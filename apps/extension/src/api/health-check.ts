@@ -15,7 +15,7 @@ export interface HealthStatus {
 const HealthStatusSchema = z.object({
   healthy: z.boolean(),
   timestamp: z.string().optional(),
-  details: z.record(z.unknown()).optional(),
+  details: z.record(z.string(), z.unknown()).optional(),
 });
 
 /**

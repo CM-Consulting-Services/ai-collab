@@ -10,6 +10,7 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'json', 'html'],
       exclude: ['src/test/**', 'dist/**']
-    }
+    },
+    setupFiles: ['src/test/setup.ts']
   }
 });

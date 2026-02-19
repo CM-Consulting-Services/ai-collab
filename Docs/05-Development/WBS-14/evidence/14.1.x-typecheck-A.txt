@@ -1,0 +1,56 @@
+
+> ai-collab@1.0.0 typecheck
+> npm -ws run typecheck
+
+npm warn -ws is not a valid single-hyphen cli flag and will be removed in the future
+
+> ai-collab-vscode@0.1.0 typecheck
+> tsc --noEmit
+
+src/views/artifact-viewer-base.ts(39,29): error TS2339: Property 'value' does not exist on type '{ readonly ok: true; readonly data: { artifactId: string; sessionId: string; version: number; createdAt: string; model: { vendor: string; name: string; version?: string | undefined; }; tags: string[]; artifactType: "plan"; ... 6 more ...; metadata?: Record<...> | undefined; } | { ...; } | { ...; } | { ...; }; }'.
+npm error Lifecycle script `typecheck` failed with error:
+npm error code 2
+npm error path /home/casey/projects/ai-collab/apps/extension
+npm error workspace ai-collab-vscode@0.1.0
+npm error location /home/casey/projects/ai-collab/apps/extension
+npm error command failed
+npm error command sh -c tsc --noEmit
+
+
+> @ai-collab/service@1.0.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+src/routes/orchestrate-sse.test.ts(163,9): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/routes/orchestrate-sse.test.ts(164,9): error TS2322: Type 'null' is not assignable to type 'string | undefined'.
+src/routes/orchestrate-sse.test.ts(195,9): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/routes/orchestrate-sse.test.ts(196,9): error TS2322: Type 'null' is not assignable to type 'string | undefined'.
+src/routes/orchestrate-sse.test.ts(225,9): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/routes/orchestrate-sse.test.ts(226,9): error TS2322: Type 'null' is not assignable to type 'string | undefined'.
+src/routes/orchestrate-sse.test.ts(308,9): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/routes/orchestrate-sse.test.ts(309,9): error TS2322: Type 'null' is not assignable to type 'string | undefined'.
+src/routes/orchestrate-sse.test.ts(357,9): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/routes/orchestrate-sse.test.ts(358,9): error TS2322: Type 'null' is not assignable to type 'string | undefined'.
+src/routes/orchestrate-sse.test.ts(402,9): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/routes/orchestrate-sse.test.ts(403,9): error TS2322: Type 'null' is not assignable to type 'string | undefined'.
+src/routes/orchestrate-sse.test.ts(482,9): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/routes/orchestrate-sse.test.ts(483,9): error TS2322: Type 'null' is not assignable to type 'string | undefined'.
+src/routes/orchestrate-sse.test.ts(680,9): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/routes/orchestrate-sse.test.ts(681,9): error TS2322: Type 'null' is not assignable to type 'string | undefined'.
+src/service/orchestration-service.ts(98,15): error TS2322: Type 'FlowResult | { flowId: string; sessionId: string; status: "completed" | "failed" | "cancelled" | "partial"; artifacts: { artifactId: string; artifactType: "plan" | "critique" | "decision" | "patch"; version: number; }[]; usage: { ...; }; errors?: { ...; }[] | undefined; }' is not assignable to type 'FlowResult'.
+  Property 'completedSteps' is missing in type '{ flowId: string; sessionId: string; status: "completed" | "failed" | "cancelled" | "partial"; artifacts: { artifactId: string; artifactType: "plan" | "critique" | "decision" | "patch"; version: number; }[]; usage: { ...; }; errors?: { ...; }[] | undefined; }' but required in type 'FlowResult'.
+npm error Lifecycle script `typecheck` failed with error:
+npm error code 2
+npm error path /home/casey/projects/ai-collab/apps/service
+npm error workspace @ai-collab/service@1.0.0
+npm error location /home/casey/projects/ai-collab/apps/service
+npm error command failed
+npm error command sh -c tsc -p tsconfig.json --noEmit
+
+
+> @ai-collab/prompts@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> @ai-collab/protocol@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+

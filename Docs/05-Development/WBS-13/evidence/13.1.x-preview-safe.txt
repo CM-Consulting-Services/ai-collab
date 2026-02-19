@@ -1,0 +1,13 @@
+133:      await this.updateContextPreview();
+253:  private async updateContextPreview(): Promise<void> {
+268:      command: 'updateContextPreview',
+12:import { getFileStats } from '../utils/file-stats.js';
+25: * - Preview uses getFileStats() - stats only, NO content reads
+260:    const { fileStats, summary } = await getFileStats(
+
+Expected: updateContextPreview calls getFileStats (stats only), NOT workspaceContextBuilder.build()
+
+Proof:
+- Line 253: updateContextPreview method definition
+- Line 260: Calls getFileStats (metadata only, NO content reads)
+- Line 174: workspaceContextBuilder.build() called ONLY in handleSubmit (content reads)

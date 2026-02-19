@@ -1,0 +1,78 @@
+{
+  "comment": "Gate 0.55 Step 2: Response Envelope Verification",
+  "verification_method": "Verified via test assertions in flows.test.ts",
+  
+  "success_envelope_flow_list": {
+    "shape": "{ ok: true, data: OrchestrationFlowSummary[] }",
+    "example": {
+      "ok": true,
+      "data": [
+        {
+          "flowId": "f1111111-1111-1111-1111-111111111111",
+          "sessionId": "s1234567-1234-1234-1234-123456789012",
+          "status": "completed",
+          "startTime": "2026-02-16T07:00:00.000Z",
+          "endTime": "2026-02-16T07:05:00.000Z",
+          "problemDescription": "API test problem",
+          "artifactCount": 2,
+          "errorMessage": null
+        }
+      ]
+    },
+    "verified_by": "flows.test.ts lines 122-143"
+  },
+  
+  "success_envelope_flow_detail": {
+    "shape": "{ ok: true, data: OrchestrationFlowDetail }",
+    "example": {
+      "ok": true,
+      "data": {
+        "flowId": "f3333333-3333-3333-3333-333333333333",
+        "sessionId": "s1234567-1234-1234-1234-123456789012",
+        "status": "completed",
+        "startTime": "2026-02-16T07:00:00.000Z",
+        "endTime": "2026-02-16T07:05:00.000Z",
+        "problemDescription": "Detail API test",
+        "artifactCount": 1,
+        "errorMessage": null,
+        "request": {
+          "sessionId": "s1234567-1234-1234-1234-123456789012",
+          "problemDescription": "Detail API test",
+          "workspaceContext": {
+            "files": [{ "path": "test.ts", "content": "test" }]
+          }
+        }
+      }
+    },
+    "verified_by": "flows.test.ts lines 242-285"
+  },
+  
+  "error_envelope": {
+    "shape": "{ ok: false, error: ApiError }",
+    "example_not_found": {
+      "ok": false,
+      "error": {
+        "errorCode": "NOT_FOUND",
+        "message": "Flow f0000000-0000-0000-0000-000000000000 not found",
+        "details": { "flowId": "f0000000-0000-0000-0000-000000000000" }
+      }
+    },
+    "example_internal_error": {
+      "ok": false,
+      "error": {
+        "errorCode": "INTERNAL_ERROR",
+        "message": "Flow request data not available",
+        "details": { "flowId": "f2222222-2222-2222-2222-222222222222" }
+      }
+    },
+    "verified_by": "flows.test.ts lines 58-68, 147-157, 159-181"
+  },
+  
+  "verification_status": "✅ PASSED",
+  "notes": [
+    "Success envelopes match OkEnvelope<T> shape from protocol",
+    "Error envelopes match ErrEnvelope shape from protocol",
+    "No unexpected envelope shapes found",
+    "All error codes are from protocol ErrorCode enum"
+  ]
+}

@@ -1,0 +1,41 @@
+=== WBS 19.3.x E2E Loop Check Evidence ===
+Date: 2026-02-19T18:44:49Z
+
+=== PART 1: Extension command tests ===
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v1.6.1 /home/casey/projects/ai-collab/apps/extension
+
+ ✓ src/test/commands/create-decision-update-from-run.test.ts  (10 tests) 34ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  12:44:50
+   Duration  1.28s (transform 208ms, setup 59ms, collect 340ms, tests 34ms, environment 0ms, prepare 206ms)
+
+
+=== PART 2: Service integration tests ===
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/home/casey/projects/ai-collab[39m
+
+ [32m✓[39m apps/service/src/routes/verification-decision-loop-integration.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 503[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+[2m   Start at [22m 12:44:52
+[2m   Duration [22m 1.73s[2m (transform 620ms, setup 0ms, import 1.02s, tests 503ms, environment 0ms)[22m
+
+
+=== PART 3: Extension TypeScript typecheck ===
+
+> ai-collab-vscode@0.1.0 typecheck
+> tsc --noEmit
+
+Extension typecheck: 0 errors
+
+=== PART 4: Service TypeScript typecheck ===
+
+> @ai-collab/service@1.0.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+Service typecheck: 0 errors

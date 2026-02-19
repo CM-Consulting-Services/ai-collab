@@ -1,0 +1,63 @@
+{
+  "artifactId": "550e8400-e29b-41d4-a716-446655440001",
+  "artifactType": "plan",
+  "sessionId": "session-1",
+  "version": 1,
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "model": {
+    "vendor": "anthropic",
+    "name": "claude-sonnet-4",
+    "version": "20250101"
+  },
+  "tags": [],
+  "problemSummary": "Implement orchestration integration tests to verify end-to-end flow execution with logging and artifact creation.",
+  "assumptions": [
+    "Flow executor interface is stable and matches documented signature",
+    "Protocol schemas validate all artifact types correctly",
+    "Test fixtures can simulate realistic provider outputs"
+  ],
+  "unknowns": [
+    "Real provider latency characteristics in production",
+    "Resource constraints on concurrent flow execution"
+  ],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "End-to-end orchestration flow will produce 4 artifacts in correct dependency order",
+      "falsification": {
+        "test": "Execute full dual-model flow with valid fixtures and count artifacts",
+        "expectedIfTrue": "Exactly 4 artifacts created: Plan, Critique, Decision, Patch",
+        "expectedIfFalse": "Fewer than 4 artifacts created or artifacts in wrong order"
+      }
+    },
+    {
+      "id": "h2",
+      "statement": "Orchestration logging redacts all model content while preserving observability",
+      "falsification": {
+        "test": "Inspect log output for presence of model prompts or responses",
+        "expectedIfTrue": "Log contains only IDs, types, counts, timings; no content fields",
+        "expectedIfFalse": "Log contains model prompts, responses, or workspace content"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Create logging infrastructure",
+      "details": "Implement OrchestrationLogger interface and pure event builders",
+      "produces": ["logging.ts", "logging.test.ts"]
+    },
+    {
+      "id": "s2",
+      "title": "Instrument flow executor",
+      "details": "Add logger injection and emit events at lifecycle points",
+      "produces": ["flow-executor.ts updates"]
+    },
+    {
+      "id": "s3",
+      "title": "Create integration tests",
+      "details": "E2E, partial failure, and cancellation test suites",
+      "produces": ["orchestration-e2e.test.ts", "orchestration-partial-failure.test.ts", "orchestration-disconnect.test.ts"]
+    }
+  ]
+}

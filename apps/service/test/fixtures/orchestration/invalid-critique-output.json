@@ -1,0 +1,19 @@
+{
+  "artifactId": "550e8400-e29b-41d4-a716-446655440002",
+  "artifactType": "critique",
+  "sessionId": "session-1",
+  "version": 1,
+  "createdAt": "2024-01-01T00:01:00.000Z",
+  "model": {
+    "vendor": "anthropic",
+    "name": "claude-opus-4",
+    "version": "20250101"
+  },
+  "tags": [],
+  "target": {
+    "artifactId": "550e8400-e29b-41d4-a716-446655440001",
+    "version": 1
+  },
+  "summary": "This critique is invalid because it is missing the required findings array.",
+  "_comment": "This fixture is intentionally invalid - missing 'findings' field which is required and must have min 1 element"
+}

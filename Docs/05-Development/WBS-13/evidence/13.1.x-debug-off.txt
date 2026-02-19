@@ -1,0 +1,17 @@
+Debug Mode OFF - Minimal Logging Output
+
+Scenario: User opens orchestration form, selects files, submits request
+Log output with debug disabled:
+
+[OrchestrationForm] Opened for session: sess-123
+[OrchestrationForm] Orchestration started: flow-456
+
+Characteristics:
+- Session ID logged (safe)
+- Flow ID logged after success (safe)
+- NO request details
+- NO redacted summary
+- NO file counts or byte sizes
+- Minimal verbosity for production use
+
+Line count: 2 log entries
